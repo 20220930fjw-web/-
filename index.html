@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V10 天地盒 · 结构预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192533;font:14px system-ui,"Microsoft Yahei",sans-serif}header,nav,footer,.row{display:flex;align-items:center;gap:10px}header{height:68px;padding:0 4vw;background:white;border-bottom:1px solid #dee4eb}strong{font-size:18px}b{background:#173666;color:white;padding:6px 10px;border-radius:8px;letter-spacing:1px}small{color:#62738a;font-size:12px}header small{margin-left:auto}main{height:calc(100dvh - 68px);display:grid;grid-template-rows:auto minmax(260px,1fr) auto auto;padding:20px 4vw 16px;gap:12px}nav{justify-content:space-between;flex-wrap:wrap}.group{padding:4px;border-radius:12px;background:#e4e9ef;display:flex}button{font:inherit;cursor:pointer;border:0;border-radius:9px;background:transparent;color:#465871;padding:9px 16px}button.on{background:white;color:#174fc2;box-shadow:0 1px 4px #1232;font-weight:600}button:hover{color:#165dde}#stage{position:relative;background:radial-gradient(ellipse,#fff,#e8edf4);border:1px solid #dbe2ed;border-radius:20px;overflow:hidden}canvas{touch-action:none;position:absolute;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}#size,#hint,#zoom{position:absolute;pointer-events:none}#size{top:18px;left:20px;font:13px/1.8 monospace;color:#536880}#hint{bottom:12px;width:100%;text-align:center}#zoom{right:14px;top:14px;display:grid;background:white;border-radius:12px;pointer-events:auto}#zoom button{font-size:18px;padding:7px 12px}footer{background:white;padding:18px 22px;border-radius:16px;gap:24px;flex-wrap:wrap}label{flex:1;display:grid;grid-template-columns:auto 1fr 48px;align-items:center;gap:12px;min-width:205px}input{width:100%;accent-color:#215ad3}output{text-align:right;color:#1852c9;font-variant-numeric:tabular-nums}#play{background:#2057c6;color:white}button:disabled{opacity:.45;cursor:default}.row{justify-content:space-between;flex-wrap:wrap}i{display:inline-block;width:18px;border-bottom:2px solid #2360d8;vertical-align:middle;margin:0 5px}i+i{border-bottom:2px dashed #dc4960} [hidden]{display:none!important}
+@media(max-width:680px){header{height:52px}main{height:calc(100dvh - 52px);gap:8px;padding:10px}button{padding:8px 10px;font-size:13px}footer{padding:12px;gap:10px}label{flex-basis:100%}#size{font-size:11px;left:10px;top:8px}#zoom{top:8px;right:8px}#hint{font-size:11px}header small{font-size:10px}.row small{font-size:10px}}
+</style>
+<header><b>V10</b><strong>天地盒</strong><small>结构预览　/　V3 · 耳片内折</small></header>
+<main><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div></nav>
+<div id=stage><canvas></canvas><div id=size></div><div id=zoom><button title="放大">＋</button><button title="缩小">−</button><button title="复位视角">↺</button></div><small id=hint></small></div>
+<footer id=bar><button id=play>▶ 折叠演示</button><label>折叠<input id=fold type=range value=100><output id=fo></output></label><label id=lidctrl>开盖<input id=lift type=range value=56><output id=lo></output></label><button id=closeBox>合盖</button></footer>
+<div class=row><small id=legend></small><small id=note></small></div></main>
+<script>
+const data=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
+let part=0,flat=false,yaw=-.53,pitch=.53,scale=1,dx=0,dy=0,run=0,W,H
+const selected=()=>part?[part-1]:[0,1],pi=Math.PI,clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
+function draw(){
+ W=cv.clientWidth;H=cv.clientHeight;let d=Math.min(devicePixelRatio,2)
+ cv.width=W*d;cv.height=H*d;ctx.scale(d,d);ctx.translate(W/2+dx,H/2+dy+6)
+ let t=+$('fold').value/100,u=+$('lift').value/100
+ $('fo').textContent=Math.round(t*100)+'%';$('lo').textContent=Math.round(u*100)+'%'
+ $('size').innerHTML=selected().map(i=>(i?'盖　':'底　')+(flat?dims[i].slice(3):dims[i].slice(0,3)).join(' × ')+' mm').join('<br>')
+ if(flat){
+ let wide=W/H>1.52, k=scale*Math.min((W-44)/(part?440:wide?915:440),(H-92)/(part||wide?308:622))
+ for(let i of selected()){
+ let [,,,w,h]=dims[i];ctx.save();ctx.translate(!part&&wide?(i?227:-227)*k:0,!part&&!wide?(i?155:-155)*k:0)
+ ctx.fillStyle='#415675';ctx.textAlign='center';ctx.fillText(i?'盒盖':'底盒',0,-h*k/2-8)
+ for(let [r,x,y,a,b] of data[i]){ctx.beginPath();ctx.strokeStyle=r?'#dc4960':'#2360d8';ctx.setLineDash(r?[4,3]:[]);ctx.lineWidth=1.25;ctx.moveTo((x-w/2)*k,(h/2-y)*k);ctx.lineTo((a-w/2)*k,(h/2-b)*k);ctx.stroke()}
+ ctx.restore()
+ }return}
+ let faces=[],c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch)
+ function project([x,y,z]){let v=s*x+c*y;return [c*x-s*y,q*v-p*z,p*v+q*z]}
+ for(let i of selected()){
+ let [w,h,r]=dims[i],sign=i&&!part?-1:1,base=part?0:i?76+Math.max(u,Math.min(1,(1-t)*8))*160*Math.min(1,t*5):0
+ function face(points,tone){
+ let pts=points.map(([x,y,z])=>project([x,y+(part?0:(i?-155:155)*(1-t)),base+sign*z]))
+ faces.push({pts,tone,i,orig:pts})}
+ let a=w/2,b=h/2
+ const phase=(start,end)=>pi/4*(1-Math.cos(pi*clamp((t-start)/(end-start),0,1)))
+ const E=phase(.34,.59),R=phase(.81,1),offset=.85*Math.sin(E)
+ face([[-a,-b,0],[a,-b,0],[a,b,0],[-a,b,0]],0)
+ for(let side of [-1,1])for(let j of [0,1]){
+ let A=j?phase(.59,.84):phase(0,.34),C=Math.cos(A),S=Math.sin(A)
+ let l=j?b:a,m=j?a:b
+ function at(x,f,z){return j?[side*(m+f),x,z]:[x,side*(m+f),z]}
+ let end=r*C,top=r*S
+ face([at(-l,0,0),at(l,0,0),at(l,end,top),at(-l,end,top)],j?2:1)
+ let e=end+2*Math.cos(A+R),z=top+2*Math.sin(A+R),g=e+15*Math.cos(A+2*R),v=z+15*Math.sin(A+2*R)
+ face([at(-l,end,top),at(l,end,top),at(l,e,z),at(-l,e,z)],3)
+ face([at(-l,e,z),at(l,e,z),at(l,g,v),at(-l,g,v)],4)
+ if(!j)for(let k of [-1,1]){
+ let flap=(x,y)=>at(k*(l-offset+x*Math.cos(E)),y*C-x*Math.sin(E)*S,y*S+x*Math.sin(E)*C)
+ face([flap(0,.25),flap(15,2),flap(15,r-2),flap(0,r-.3)],5)}
+ }}
+ let all=faces.flatMap(f=>f.pts),xs=all.map(a=>a[0]),ys=all.map(a=>a[1]),mid=a=>(Math.min(...a)+Math.max(...a))/2,span=a=>Math.max(...a)-Math.min(...a)
+ let K=scale*Math.min((W-65)/span(xs),(H-106)/span(ys),Math.min(W,H)/160)*.92
+ ctx.scale(K,K);ctx.translate(-mid(xs),-mid(ys))
+ let mx=mid(xs),my=Math.max(...ys)+5
+ ctx.save();ctx.translate(mx,my);ctx.scale(1,.12);let sh=ctx.createRadialGradient(0,0,0,0,0,140);sh.addColorStop(0,'#14234135');sh.addColorStop(1,'#14234100');ctx.fillStyle=sh;ctx.fillRect(-140,-140,280,280);ctx.restore()
+ // Split crossing polygons along the panel planes for correct hidden surfaces.
+ function order(list){
+ if(list.length<2)return list
+ const [root,...rest]=list,[o,b,c]=root.pts
+ const sub=(x,y)=>x.map((v,k)=>v-y[k]),u=sub(b,o),v=sub(c,o)
+ const N=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+ let len=Math.hypot(...N)
+ if(len<1e-9)return order(rest)
+ let behind=[],same=[root],front=[]
+ for(let f of rest){
+ let P=f.pts,D=P.map(x=>sub(x,o).reduce((a,b,i)=>a+b*N[i],0)/len)
+ let lo=Math.min(...D),hi=Math.max(...D)
+ if(lo>=-1e-7&&hi<=1e-7)same.push(f)
+ else if(lo>=-1e-7)front.push(f)
+ else if(hi<=1e-7)behind.push(f)
+ else{
+ let pos=[],neg=[]
+ P.forEach((p,i)=>{
+ let j=(i+1)%P.length,a=D[i],b=D[j]
+ if(a>=-1e-7)pos.push(p)
+ if(a<=1e-7)neg.push(p)
+ if((a>1e-7&&b< -1e-7)||(a< -1e-7&&b>1e-7)){
+ let x=p.map((z,k)=>z+(P[j][k]-z)*a/(a-b));pos.push(x);neg.push(x)
+ }})
+ front.push({...f,pts:pos});behind.push({...f,pts:neg})
+ }}
+ if(N[2]<0)[front,behind]=[behind,front]
+ return [...order(behind),...same,...order(front)]
+ }
+ for(let {pts,tone,i,orig} of order(faces)){
+ let cols=i?['#5079d6','#315cb7','#193e86','#9bb7f7','#284f9a','#4065af']:['#f5eee0','#ddd1ba','#bdad93','#fffaf0','#e8dcc9','#d2bfa0']
+ ctx.beginPath();pts.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()
+ ctx.save()
+ if(orig!==pts){ctx.clip();ctx.beginPath();orig.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
+ let gr=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,cols[tone]);gr.addColorStop(1,"#"+cols[tone].slice(1).match(/../g).map(m=>Math.round(parseInt(m,16)*.89).toString(16).padStart(2,"0")).join(""));ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=.75/K;ctx.strokeStyle=i?'#0d337f88':'#88785f99';ctx.stroke();ctx.restore()
+ }}
+function reset(){scale=1;dx=dy=0;yaw=-.53;pitch=.53;draw()}
+let paused=0,elapsed=0;function stop(){paused=0;cancelAnimationFrame(run);run=0;$('play').textContent='▶ 折叠演示'}
+function update(){stop();$('bar').hidden=flat;$('lidctrl').hidden=$('closeBox').hidden=!!part
+ $('hint').textContent=(flat?'拖动平移':'拖动旋转')+'　·　滚轮或双指缩放　·　双击复位'
+ $('legend').innerHTML=flat?'<i></i>裁切线　<i></i>折痕线':'<span style="color:#ad8656">●</span> 底盒　<span style="color:#315cb7">●</span> 盒盖'
+ $('note').textContent=flat?'V2 DXF · 展开尺寸':'折叠示意 · 面板尺寸，不含纸厚'
+ reset()}
+for(let id of ['parts','modes'])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{for(let e of $(id).children)e.classList.toggle('on',e===b);if(id=='parts')part=i;else flat=!!i;update()})
+for(let id of ['lift','fold'])$(id).oninput=()=>{stop();if(id=='lift')$('fold').value=100;draw()}
+$('closeBox').onclick=()=>{stop();$('lift').value=0;$('fold').value=100;draw()}
+$('play').onclick=()=>{if(run){cancelAnimationFrame(run);run=0;paused=elapsed; $("play").textContent="▶ 继续";return}let start=performance.now()-(paused||0);paused=0;$('play').textContent='Ⅱ 暂停'
+ function tick(now){elapsed=now-start;let t=elapsed/1000,e=x=>50-50*Math.cos(pi*clamp(x,0,1));$('fold').value=e(t/3);$('lift').value=100-e((t-3)/2);draw();if(t<(part?3:5))run=requestAnimationFrame(tick);else stop()}run=requestAnimationFrame(tick)}
+function zoom(f){scale=clamp(scale*f,.3,9);draw()}
+let btn=$('zoom').children;btn[0].onclick=()=>zoom(1.2);btn[1].onclick=()=>zoom(1/1.2);btn[2].onclick=cv.ondblclick=reset
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
+let pts=new Map(),distance=()=>{let [a,b]=pts.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
+cv.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return;let d=pts.size==2?distance():0;pts.set(e.pointerId,e);if(d)return zoom(distance()/d)
+ let x=e.clientX-a.clientX,y=e.clientY-a.clientY;if(flat||e.shiftKey){dx+=x;dy+=y}else{yaw+=x*.009;pitch=clamp(pitch+y*.009,-1.56,1.56)}draw()}
+cv.onlostpointercapture=cv.onpointercancel=e=>pts.delete(e.pointerId)
+window.onresize=draw;update()
+</script></html>
