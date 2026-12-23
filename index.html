@@ -73,7 +73,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #board output{min-width:44px}#board small{display:block;margin-top:8px}
 @media(max-width:960px){#family{order:3}#sceneTools small{display:none}#family button{font-size:13px}#board input{max-width:95px}}
 </style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V10　/　多盒摆放</small></header>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V11　/　多盒摆放</small></header>
 <main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
@@ -233,22 +233,41 @@ function renderBox(t,u){
  if(model>=4)for(const upper of [true,false]){
  const flap=flapFor(model,n,upper,L,B,Z)
  if(!flap)continue
- const start=n%2 ? .56:n===0 ? .70:.78
- const theta=clamp((t-start)/.22,0,1)*pi/2
- const extra=clamp((t-.84)/.16,0,1)*pi/2
+ // Tuck the tongue first. Close the dust flaps before the overlapping leaves.
+ const ease=(a,b)=>{const f=clamp((t-a)/(b-a),0,1);return f*f*(3-2*f)}
+ const minor=n%2===1,innerLeaf=model===8&&n===0
+ const phase=model<6?clamp((t-(minor ? .56:n===0 ? .70:.78))/.22,0,1):
+ minor?ease(.56,.74):innerLeaf?ease(.71,.87):ease(model===8 ? .84:.72,1)
+ const theta=phase*pi/2
+ const clearance=Math.min(.65,B*.009,Z*.012)
+ const preBend=flap.tip?ease(.67,.83):0
+ const extra=preBend*(pi/2+Math.min(.36,pi/2-theta)+.035)
+ const inset=flap.tip?clearance*ease(.8,1):0
  const co=Math.cos(a*n),si=Math.sin(a*n),z=upper?Z:0,sign=upper?1:-1
- const reach=1-(n%2 ? .003:(model===8&&n===0 ? .0015:0))*Math.sin(theta)
+ const layer=model<6?(minor ? .003*flap.depth:0):minor?clearance*1.5:innerLeaf?clearance*.7:0
  function hinge([along,v]){
  const d=Math.min(v,flap.depth),e=v-d
- const inward=d*Math.sin(theta)+e*Math.sin(theta+extra)
- const rise=d*Math.cos(theta)+e*Math.cos(theta+extra)-d*(1-reach)
+ const inward=(d-inset*d/flap.depth)*Math.sin(theta)+e*Math.sin(theta+extra)
+ const rise=d*Math.cos(theta)+e*Math.cos(theta+extra)-layer*(d/flap.depth)*Math.sin(theta)
  return [x+along*co-inward*si,y-along*si-inward*co,z+sign*rise]
  }
  const P=flap.profile
  if(flap.tip){
- wall([P[0],P[1],P[6],P[7]].map(hinge),0)
- wall(P.slice(2,6).map(hinge),4)
- }else wall(P.map(hinge),n%2?2:n?0:1)
+ // Keep the outer fold at the rim while the lip sits just inside the wall.
+ const cap=[P[0],P[1],P[6],P[7]].map(hinge)
+ for(const j of [1,2]){cap[j][0]-=inset*si;cap[j][1]-=inset*co}
+ wall(cap,0)
+ const lip=P.slice(2,6).map(hinge)
+ if(t<1)wall(lip,4)
+ }else if(model===8&&t===1){
+ // The inner flaps are fully occluded. Draw the exposed overlap only.
+ if(n===2){
+ const end=flap.depth
+ const at=(along,v)=>[x+along*co-v*si,y-along*si-v*co,z]
+ wall([at(0,0),at(len,0),at(len,end),at(0,end)],0)
+ wall([at(0,end),at(len,end),at(len,B),at(0,B)],0)
+ }
+ }else if(!(minor&&model>=6&&t===1))wall(P.map(hinge),minor?2:n?0:1)
  }
  x=X;y=Y
  }
