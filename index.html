@@ -43,7 +43,7 @@ header{gap:16px}#family{margin-left:14px}#family .on{color:white;background:#174
 #collection:hover{background:#dce8ff}#family button,#variants button{white-space:nowrap}
 @media(max-width:700px){header{gap:8px;padding:0 10px}header small{display:none}#family{margin-left:auto}#family button{padding:7px 12px}#variants{flex:1}#variants button{flex:1;padding:6px 4px;font-size:12px}header strong{font-size:15px}}
 #printSide button{flex:1}#printSide .on{background:#174dc3;color:white}#faceHelp{color:#2756a6}#moveSide{color:#174dc3}#printSide{width:100%}</style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button></div><small>V7　/　图文与刀版</small></header>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button></div><small>V8　/　图文与刀版</small></header>
 <main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav>
 <div id=stage><canvas></canvas><div id=size></div><div id=zoom><button title="放大">＋</button><button title="缩小">−</button><button title="复位视角">↺</button></div><small id=hint></small></div>
 <footer id=bar><button id=play>▶ 折叠演示</button><label>折叠<input id=fold type=range value=100><output id=fo></output></label><label id=lidctrl>开盖<input id=lift type=range value=56><output id=lo></output></label><button id=closeBox>合盖</button><button hidden id=unroll>完全展开</button><button hidden id=form>成型</button></footer>
@@ -126,7 +126,12 @@ function draw(){
  ctx.restore()
  }return}
  let faces=[],c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch)
- function project([x,y,z]){let v=s*x+c*y;return [c*x-s*y,q*v-p*z,p*v+q*z]}
+ const vertices=[]
+ function project([x,y,z]){
+ vertices.push([x,y,z])
+ const v=s*x+c*y
+ return [c*x-s*y,q*v-p*z,p*v+q*z]
+ }
  if(model){
  const [L,B,Z]=dims[0]
  function wall(points,tone,panelId){
@@ -161,11 +166,21 @@ function draw(){
  let flap=(x,y)=>at(k*(l-offset+x*Math.cos(E)),y*C-x*Math.sin(E)*S,y*S+x*Math.sin(E)*C)
  face([flap(0,.25),flap(15,2),flap(15,r-2),flap(0,r-.3)],5)}
  }}
- let all=faces.flatMap(f=>f.pts),xs=all.map(a=>a[0]),ys=all.map(a=>a[1]),mid=a=>(Math.min(...a)+Math.max(...a))/2,span=a=>Math.max(...a)-Math.min(...a)
- let K=scale*Math.min((W-65)/span(xs),(H-106)/span(ys))*.92
- ctx.scale(K,K);ctx.translate(-mid(xs),-mid(ys))
- let mx=mid(xs),my=Math.max(...ys)+5
- ctx.save();ctx.translate(mx,my);ctx.scale(1,.12);let sh=ctx.createRadialGradient(0,0,0,0,0,140);sh.addColorStop(0,'#14234135');sh.addColorStop(1,'#14234100');ctx.fillStyle=sh;ctx.fillRect(-140,-140,280,280);ctx.restore()
+ // Frame in object space so the orbit cannot change magnification or pivot.
+ const pivot=[0,1,2].map(axis=>{
+ const values=vertices.map(pt=>pt[axis])
+ return (Math.min(...values)+Math.max(...values))/2
+ })
+ const radius=Math.max(1,...vertices.map(([x,y,z])=>Math.hypot(x-pivot[0],y-pivot[1],z-pivot[2])))
+ const K=scale*Math.max(1,Math.min(W-48,H-92))*.47/radius
+ const [mx,cy]=project(pivot)
+ const ys=faces.flatMap(face=>face.pts.map(pt=>pt[1]))
+ ctx.scale(K,K);ctx.translate(-mx,-cy)
+ const shadow=radius*.76
+ ctx.save();ctx.translate(mx,Math.max(...ys)+radius*.028);ctx.scale(1,.082)
+ const sh=ctx.createRadialGradient(0,0,0,0,0,shadow)
+ sh.addColorStop(0,'#14234129');sh.addColorStop(1,'#14234100')
+ ctx.fillStyle=sh;ctx.fillRect(-shadow,-shadow,shadow*2,shadow*2);ctx.restore()
  // Split crossing polygons along the panel planes for correct hidden surfaces.
  function order(list){
  if(list.length<2)return list
@@ -205,7 +220,7 @@ function draw(){
 function reset(){scale=1;dx=dy=0;yaw=-.53;pitch=(model||!part) ? .53:((part===2)!==inside?1.03:-1.03);draw()}
 let paused=0,elapsed=0;function stop(){paused=0;cancelAnimationFrame(run);run=0;$('play').textContent='▶ 折叠演示'}
 function update(){stop();$('bar').hidden=flat;$('lidctrl').hidden=$('closeBox').hidden=!!part
- $('hint').textContent=(flat?'拖动平移':'拖动旋转')+'　·　滚轮或双指缩放　·　双击复位'
+ $('hint').textContent=(flat?'拖动平移':'拖动旋转，Shift + 拖动平移')+'　·　滚轮或双指缩放　·　双击复位'
  $('legend').innerHTML=flat?'<i></i>裁切线　<i></i>折痕线':'<span style="color:#ad8656">●</span> 底盒　<span style="color:#315cb7">●</span> 盒盖'
  $('note').textContent=flat?'绿框上机 · 灰框尽刀 / mm':'折叠示意 · 面板尺寸，不含纸厚'
  $('form').hidden=$('unroll').hidden=!model;refresh();faceUI();reset()}
@@ -224,8 +239,8 @@ function zoom(f){scale=clamp(scale*f,.3,9);draw()}
 let btn=$('zoom').children;btn[0].onclick=()=>zoom(1.2);btn[1].onclick=()=>zoom(1/1.2);btn[2].onclick=cv.ondblclick=reset
 cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
 let pts=new Map(),distance=()=>{let [a,b]=pts.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
-cv.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return;let d=pts.size==2?distance():0;pts.set(e.pointerId,e);if(d)return zoom(distance()/d)
+cv.onpointerdown=e=>{if(run)stop();cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
+cv.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return;let d=pts.size==2?distance():0;pts.set(e.pointerId,e);if(pts.size===2){if(d>0)return zoom(distance()/d);return}
  let x=e.clientX-a.clientX,y=e.clientY-a.clientY;if(flat||e.shiftKey){dx+=x;dy+=y}else{yaw+=x*.009;pitch=clamp(pitch+y*.009,-1.56,1.56)}draw()}
 cv.onlostpointercapture=cv.onpointercancel=e=>pts.delete(e.pointerId)
 const defaults=[[0,3,9,4],[63,44,0,16]],round=x=>+x.toFixed(4)
