@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V10 包装设计 · 天地盒与防爆箱</title>
+<title>V10 包装设计 · 多盒型工作台</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192533;font:14px system-ui,"Microsoft Yahei",sans-serif}header,nav,footer,.row{display:flex;align-items:center;gap:10px}header{height:68px;padding:0 4vw;background:white;border-bottom:1px solid #dee4eb}strong{font-size:18px}b{background:#173666;color:white;padding:6px 10px;border-radius:8px;letter-spacing:1px}small{color:#62738a;font-size:12px}header small{margin-left:auto}main{height:calc(100dvh - 68px);display:grid;grid-template-rows:auto minmax(260px,1fr) auto auto;padding:20px 4vw 16px;gap:12px}nav{justify-content:space-between;flex-wrap:wrap}.group{padding:4px;border-radius:12px;background:#e4e9ef;display:flex}button{font:inherit;cursor:pointer;border:0;border-radius:9px;background:transparent;color:#465871;padding:9px 16px}button.on{background:white;color:#174fc2;box-shadow:0 1px 4px #1232;font-weight:600}button:hover{color:#165dde}#stage{position:relative;background:radial-gradient(ellipse,#fff,#e8edf4);border:1px solid #dbe2ed;border-radius:20px;overflow:hidden}canvas{touch-action:none;position:absolute;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}#size,#hint,#zoom{position:absolute;pointer-events:none}#size{top:18px;left:20px;font:13px/1.8 monospace;color:#536880}#hint{bottom:12px;width:100%;text-align:center}#zoom{right:14px;top:14px;display:grid;background:white;border-radius:12px;pointer-events:auto}#zoom button{font-size:18px;padding:7px 12px}footer{background:white;padding:18px 22px;border-radius:16px;gap:24px;flex-wrap:wrap}label{flex:1;display:grid;grid-template-columns:auto 1fr 48px;align-items:center;gap:12px;min-width:205px}input{width:100%;accent-color:#215ad3}output{text-align:right;color:#1852c9;font-variant-numeric:tabular-nums}#play{background:#2057c6;color:white}button:disabled{opacity:.45;cursor:default}.row{justify-content:space-between;flex-wrap:wrap}i{display:inline-block;width:18px;border-bottom:2px solid #2360d8;vertical-align:middle;margin:0 5px}i+i{border-bottom:2px dashed #dc4960} [hidden]{display:none!important}
 @media(max-width:680px){header{height:52px}main{height:calc(100dvh - 52px);gap:8px;padding:10px}button{padding:8px 10px;font-size:13px}footer{padding:12px;gap:10px}label{flex-basis:100%}#size{font-size:11px;left:10px;top:8px}#zoom{top:8px;right:8px}#hint{font-size:11px}header small{font-size:10px}.row small{font-size:10px}}
@@ -59,9 +59,22 @@ header{gap:16px}#family{margin-left:14px}#family .on{color:white;background:#174
 @media(max-width:680px){#transformBox{top:6px;right:6px;max-height:calc(100% - 12px)}#transformBox:not([hidden])~#zoom{bottom:30px;right:6px}#transformBox:not([hidden]):has(#togglePose[aria-expanded=true])~#zoom{right:auto;left:6px}#togglePose{padding:6px 10px}#hint{font-size:10px}}
 #orient{display:flex;align-items:center;gap:6px}#orient small{font-size:11px;line-height:1.8}#orient+.poseHead{margin-top:0}#poseBody{padding-top:4px}
 @media(max-height:700px),(max-width:680px){#orient{display:none}#orient+.poseHead{margin-top:6px}}
+
+header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#family{overflow-x:auto;max-width:100%;margin:0}#family button{padding:8px 12px}
+#sceneTools,.tools10{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sceneTools button,.tools10 button{background:#e0e9fa;color:#17469f;padding:8px 12px}
+#sceneTools #addBox,.tools10 #saveBoard{background:#174dc3;color:white}
+#sceneTools small{margin-left:auto}
+#board{width:min(1120px,96vw);padding:15px;border:0;border-radius:18px;background:#f4f7fd;color:#142848}
+#board::backdrop{background:#101d3fc0}#board h3{margin:5px auto 5px 0}
+#board canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:16/9;margin:12px 0;border-radius:10px;cursor:move}
+#board select,#board input{width:auto;max-width:155px;border:1px solid #d8e0ef;border-radius:7px;padding:6px}
+#board label{display:flex;gap:4px;min-width:0;flex:0 1 auto;white-space:nowrap}
+#board output{min-width:44px}#board small{display:block;margin-top:8px}
+@media(max-width:960px){#family{order:3}#sceneTools small{display:none}#family button{font-size:13px}#board input{max-width:95px}}
 </style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button></div><small>V9　/　图文与刀版</small></header>
-<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V10　/　多盒摆放</small></header>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
 <div id=poseBody><div id=orient><svg viewBox="-38 -38 76 76" aria-label="三维坐标方向" width="69" height="69"><g color="#dc4560"><line id="axis0" stroke="currentColor" stroke-width="2"/><g id="tip0"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">X</text></g></g><g color="#229b68"><line id="axis1" stroke="currentColor" stroke-width="2"/><g id="tip1"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Y</text></g></g><g color="#235dce"><line id="axis2" stroke="currentColor" stroke-width="2"/><g id="tip2"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Z</text></g></g><circle r="2.5" fill="#29405f"/></svg><small>拖动旋转<br>Shift + 拖动平移</small></div>
@@ -101,12 +114,18 @@ header{gap:16px}#family{margin-left:14px}#family .on{color:white;background:#174
 <small>屏幕为近似色，印刷请以打样为准。</small></section>
 <div id=err role=alert></div>
 <label id=prooflabel><input type=checkbox checked id=proof>PDF 包含尺寸标注与边界辅助线</label><small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，图标以 RGB 位图嵌入，纸色仅预览。生产前请核对纸厚、出血和套合间隙。</small>
-<button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含底盒、盒盖和三款围箱。有内侧图标的部件会另加内侧页。各款独立保留当前页面的设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
+<button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含天地盒、三款围箱及五款常规盒型。有内侧图标的部件会另加内侧页。各款独立保留当前页面的设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
+<dialog id=board><div class=tools10><h3>多盒摆放</h3><button id=moreBox>＋ 继续添加</button><button id=saveBoard>导出 PNG</button><button id=backEdit>返回编辑</button></div>
+<canvas width=1920 height=1080 id=stage10></canvas>
+<div class=tools10><select aria-label="选中盒子" id=boxItems></select><button id=arrange>自动排列</button><button id=upBox>置顶</button><button id=dupBox>复制</button><button id=delBox>移除</button>
+<label>旋转<input id=spin type=range min=-180 max=180><output id=angle10></output></label><label>大小<input id=ratio type=range min=10 max=160><output id=ratio10></output></label></div>
+<small>拖动盒子移动位置，滚轮缩放。加入时保存当前款式和贴图，后续编辑不影响已摆放的盒子。画面为自由比例示意。</small></dialog>
 <script>
-const template=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
+const template=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),baseContext=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
+let ctx=baseContext,renderTarget=null
 let inside=false,model=0,lastCase=1,glue=15,bevel=2.99
-const presets=[[250,88,73],[390,272,208],[515,390,208],[390,272,396]]
-const titles=['天地盒','防爆箱 · 10 台装','防爆箱 · 20 台横装','防爆箱 · 20 台竖装']
+const presets=[[250,88,73],[390,272,208],[515,390,208],[390,272,396],[320,220,180],[280,180,150],[85,48,150],[110,60,165],[160,60,220]]
+const titles=['天地盒','防爆箱 · 10 台装','防爆箱 · 20 台横装','防爆箱 · 20 台竖装','0201 对口箱','0200 半开槽箱','同向插盒','反向插盒','胶粘封口盒']
 let data=template,part=0,flat=false,yaw=-.53,pitch=.53,scale=1,dx=0,dy=0,run=0,W,H
 const selected=()=>part?[part-1]:[0,1],pi=Math.PI,clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
 const pose=[0,0,0,0,0,0],axes=['X','Y','Z']
@@ -170,8 +189,10 @@ function draw(){
  ctx.save();ctx.scale(k,k);ctx.translate(-w/2,-h/2)
  if(model){
  const [L,B,Z]=dims[0]
+ if(model>=4)ctx.translate(0,extension(model,true,L,B,Z))
  ctx.fillStyle='#eef3ff';ctx.fillRect(glue,0,L,Z);ctx.fillRect(glue+L+B,0,L,Z)
  ctx.fillStyle='#fff2d9';ctx.fillRect(0,bevel,glue,Z-2*bevel)
+ if(model>=4)ctx.translate(0,-extension(model,true,L,B,Z))
 }
  for(const a of art)if(a.i===i&&(model||!!a.inner===inside))stamp(a,plane(a))
  ctx.restore()
@@ -182,6 +203,9 @@ function draw(){
  for(let [r,x,y,a,b] of pathsFor(i,inside)){ctx.beginPath();ctx.strokeStyle=r?'#dc4960':'#2360d8';ctx.setLineDash(r?[4,3]:[]);ctx.lineWidth=1.25;ctx.moveTo((x-w/2)*k,(h/2-y)*k);ctx.lineTo((a-w/2)*k,(h/2-b)*k);ctx.stroke()}
  ctx.restore()
  }return}
+ renderBox(t,u)
+}
+function renderBox(t,u){
  let faces=[],c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch)
  const vertices=[]
  const angles=pose.slice(3).map(a=>[Math.cos(a*pi/180),Math.sin(a*pi/180)])
@@ -193,7 +217,7 @@ function draw(){
  const v=s*x+c*y
  return [c*x-s*y,q*v-p*z,p*v+q*z]
  }
- if(expanded)axes.forEach((_,j)=>{
+ if(!renderTarget&&expanded)axes.forEach((_,j)=>{
  const [x,y]=camera(rotateXYZ(axes.map((_,k)=>k===j?1:0),angles))
  $('axis'+j).setAttribute('x2',x*28);$('axis'+j).setAttribute('y2',y*28)
  $('tip'+j).setAttribute('transform','translate('+x*28+' '+y*28+')')
@@ -202,10 +226,30 @@ function draw(){
  const [L,B,Z]=dims[0]
  function wall(points,tone,panelId){
  const pts=points.map(project);faces.push({pts,orig:pts,tone,i:0,panelId})}
- let a=t*pi/2,x=0,y=0
+ let a=(model>=4?Math.min(t/.56,1):t)*pi/2,x=0,y=0
  for(let n=0;n<4;n++){
  const len=n%2?B:L,X=x+len*Math.cos(a*n),Y=y-len*Math.sin(a*n)
  wall([[x,y,Z],[X,Y,Z],[X,Y,0],[x,y,0]],[0,2,1,4][n],n)
+ if(model>=4)for(const upper of [true,false]){
+ const flap=flapFor(model,n,upper,L,B,Z)
+ if(!flap)continue
+ const start=n%2 ? .56:n===0 ? .70:.78
+ const theta=clamp((t-start)/.22,0,1)*pi/2
+ const extra=clamp((t-.84)/.16,0,1)*pi/2
+ const co=Math.cos(a*n),si=Math.sin(a*n),z=upper?Z:0,sign=upper?1:-1
+ const reach=1-(n%2 ? .003:(model===8&&n===0 ? .0015:0))*Math.sin(theta)
+ function hinge([along,v]){
+ const d=Math.min(v,flap.depth),e=v-d
+ const inward=d*Math.sin(theta)+e*Math.sin(theta+extra)
+ const rise=d*Math.cos(theta)+e*Math.cos(theta+extra)-d*(1-reach)
+ return [x+along*co-inward*si,y-along*si-inward*co,z+sign*rise]
+ }
+ const P=flap.profile
+ if(flap.tip){
+ wall([P[0],P[1],P[6],P[7]].map(hinge),0)
+ wall(P.slice(2,6).map(hinge),4)
+ }else wall(P.map(hinge),n%2?2:n?0:1)
+ }
  x=X;y=Y
  }
  const e=pi/2*Math.min(1,t*1.6),ox=Math.min(1.2,glue*.08)*Math.sin(e),tx=ox-glue*Math.cos(e),ty=-glue*Math.sin(e)
@@ -238,9 +282,9 @@ function draw(){
  return (Math.min(...values)+Math.max(...values))/2
  })
  const radius=Math.max(1,...vertices.map(([x,y,z])=>Math.hypot(x-pivot[0],y-pivot[1],z-pivot[2])))
- const reserve=expanded&&W>=580?202:0
+ const reserve=!renderTarget&&expanded&&W>=580?202:0
  const K=scale*Math.max(1,Math.min(W-reserve-48,H-92))*.47/radius
- pxPerMM=K
+ if(!renderTarget)pxPerMM=K
  const [mx,cy]=project(pivot)
  const ys=faces.flatMap(face=>face.pts.map(pt=>pt[1]))
  const [tx,ty]=camera(pose)
@@ -333,7 +377,8 @@ function refresh(){
  $('cap').textContent='盒盖 '+dims[1].slice(0,3).join(' × ')+' mm'
  if(model){
  $('cap').textContent='展开宽度 = 2 ×（长 + 宽）+ 内粘口。围箱上下开口，无顶底盖。'+(bleed<2?' 当前出血不足 2 mm，标注会进入净尺寸，生产请关闭标注。':'')
- $('export').textContent='下载刀版 PDF · '+titles[model].split(' · ')[1]
+ $('export').textContent='下载刀版 PDF · '+(model>=4?titles[model]:titles[model].split(' · ')[1])
+ if(model>=4)$('cap').textContent=['上下对口摇盖，长边主翼对合。','顶部敞开，底部对口封箱。','上下插舌位于同一侧。','上下插舌分置于相对面。','上下主翼搭接，适用于胶封。'][model-4]+' 尺寸按折线计算，生产前需按纸厚打样。'
  if(!flat)$('legend').textContent=titles[model]+'　内粘口 '+glue+' mm'
  }
 }
@@ -342,9 +387,49 @@ function sleeve(L,B,Z,g,c){
  const outline=[[g,0],[w,0],[w,Z],[g,Z],[0,round(Z-c)],[0,c]]
  return {dim:[L,B,Z,w,Z],lines:[...outline.map(([x,y],j)=>[0,x,y,...outline[(j+1)%6]]),...edges.map(x=>[1,x,0,x,Z])]}
 }
+// Each flap profile is shared by the cutting path and hinged 3D panels.
+function flapFor(m,j,upper,L,B,H){
+ const w=j%2?B:L,minor=j%2===1
+ const lip=Math.min(17,H*.24,B*.32),gap=Math.min(1.2,w*.025)
+ if(m===5&&upper)return null
+ const tuck=m===6||m===7
+ if(tuck&&!minor&&j!==(upper||m===6?2:0))return null
+ if(tuck&&!minor){
+ const v=Math.min(4,lip*.35)
+ return {depth:B,tip:lip,profile:[[0,0],[0,B],[gap,B],[gap+v,B+lip],[w-gap-v,B+lip],[w-gap,B],[w,B],[w,0]]}
+ }
+ const depth=tuck?Math.min(L*.44,B*.78):m===8?(minor?Math.min(L*.45,B*.65):B*.64):B/2
+ const bevel=tuck?Math.min(w*.15,depth*.25):gap
+ return {depth,tip:0,profile:[[0,0],[gap,depth-bevel],[gap+bevel,depth],[w-gap-bevel,depth],[w-gap,depth-bevel],[w,0]]}
+}
+function extension(m,upper,L,B,H){
+ return Math.max(0,...[0,1,2,3].map(j=>{const f=flapFor(m,j,upper,L,B,H);return f?f.depth+f.tip:0}))
+}
+function carton(L,B,H){
+ const bottom=extension(model,false,L,B,H),top=extension(model,true,L,B,H)
+ const width=glue+2*(L+B),lines=[]
+ const seg=(r,x,y,u,v)=>{if(Math.hypot(x-u,y-v)>1e-6)lines.push([r,round(x),round(y),round(u),round(v)])}
+ seg(0,0,bottom+bevel,glue,bottom);seg(0,0,bottom+bevel,0,bottom+H-bevel)
+ seg(0,0,bottom+H-bevel,glue,bottom+H);seg(0,width,bottom,width,bottom+H)
+ let x=glue
+ for(let j=0;j<4;j++){
+ const w=j%2?B:L
+ seg(1,x,bottom,x,bottom+H)
+ for(const upper of [false,true]){
+ const y=bottom+(upper?H:0),sign=upper?1:-1,f=flapFor(model,j,upper,L,B,H)
+ seg(f?1:0,x,y,x+w,y)
+ if(!f)continue
+ const p=f.profile
+ for(let k=1;k<p.length;k++)seg(0,x+p[k-1][0],y+sign*p[k-1][1],x+p[k][0],y+sign*p[k][1])
+ if(f.tip)seg(1,x+p[2][0],y+sign*f.depth,x+p[5][0],y+sign*f.depth)
+ }
+ x+=w
+ }
+ return {dim:[L,B,H,round(width),round(bottom+H+top)],lines}
+}
 function resizeBox(L,B,D){
  if(model){
- const box=sleeve(L,B,D,glue,bevel)
+ const box=model>=4?carton(L,B,D):sleeve(L,B,D,glue,bevel)
  dims[0]=box.dim;data=[box.lines];return
  }
  data=template.map((lines,i)=>{
@@ -365,7 +450,8 @@ function apply(){
  let msg=inputs.some(e=>!e.validity.valid)?'长宽 35–1200 mm，高 20–500 mm，可填一位小数。':channels.some(e=>!e.validity.valid)?'CMYK 请输入 0–100 的整数。':''
  if(!$('margin').validity.valid)msg='单边出血范围为 0–100 mm，可填一位小数。'
  if(model&&!msg){
- if(!$('glue').validity.valid||+$('glue').value>=+inputs[1].value)msg='粘口需为 1–100 mm，并小于围箱宽度。'
+ if(model>=4&&+inputs[0].value<+inputs[1].value)msg='该款要求长边不小于宽边，请调换长宽。'
+ else if(!$('glue').validity.valid||+$('glue').value>=+inputs[1].value)msg='粘口需为 1–100 mm，并小于围箱宽度。'
  else if(!$('bevel').validity.valid||+$('bevel').value*2>=+inputs[2].value)msg='倒角需为 0–100 mm，且小于高度的一半。'
  else if(2*(+inputs[0].value + +inputs[1].value) + +$('glue').value + 2*+$('margin').value>5080)msg='上机宽度超过 5080 mm，请减小尺寸或出血。'
  }
@@ -410,7 +496,7 @@ function pathsFor(i,inner){
 }
 function plane(a){
  const [w,h,r,W,H]=dims[a.i],x=(W-w)/2,y=(H-h)/2
- if(model)return [1,0,0,1,glue+[0,w,w+h,2*w+h][a.f],0]
+ if(model)return [1,0,0,1,glue+[0,w,w+h,2*w+h][a.f],model>=4?extension(model,true,w,h,r):0]
  const m=[[1,0,0,1,x,y],[1,0,0,1,x,y+h],[-1,0,0,-1,x+w,y],[0,1,-1,0,x,y],[0,-1,1,0,x+w,y+h]][a.f]
  if(reversed(a.i,a.inner)){flipFrame(m,layout(a).ph);m[1]*=-1;m[3]*=-1;m[5]=H-m[5]}
  return m
@@ -538,7 +624,7 @@ $('files').onchange=async e=>{
 }
 $('margin').oninput=()=>{scale=1;dx=dy=0;apply()}
 
-function initialInk(m){return m?[[0,19,43,17],[0,0,0,0]]:defaults.map(v=>v.slice())}
+function initialInk(m){return m?[[[0,20,43,18],[0,14,35,13],[73,42,0,14],[0,62,48,2],[70,0,34,17]][m-4]?.slice()||[0,19,43,17],[0,0,0,0]]:defaults.map(v=>v.slice())}
 const designs=presets.map((size,m)=>({size,ink:initialInk(m),art:[],chosen:-1,part:m?1:0,active:m?0:1,bleed:10,glue:15,bevel:m===3?5.69:2.99,fold:100,lift:56,piece:m?0:1,panel:0}))
 function remember(){
  designs[model]={inside,size:dims[0].slice(0,3),ink,art,chosen,part,active,bleed,glue,bevel,fold:$('fold').value,lift:$('lift').value,piece:$('piece').selectedIndex,panel:$('panel').selectedIndex}
@@ -549,15 +635,15 @@ function markSet(id,n){
 function switchModel(m){
  if(m===model)return
  if(!apply()){$('err').scrollIntoView({block:'center'});return}
- stop();remember();model=m;if(m)lastCase=m
+ stop();remember();model=m;if(m&&m<4)lastCase=m
  const design=designs[m]
  inside=!!design.inside
  ;({part,art,ink,chosen,glue,bevel,bleed}=design)
  names=m?[titles[m]]:['底盒','盒盖']
  sides=m?['正面','右侧','背面','左侧']:['主面','前侧','后侧','左侧','右侧']
- $('dimTitle').textContent=m?'围箱尺寸':'底盒尺寸'
- $('colorTitle').textContent=m?'围箱纸色':'底盒'
- $('caseFields').hidden=$('variants').hidden=!m
+ $('dimTitle').textContent=m>=4?'盒型尺寸':m?'围箱尺寸':'底盒尺寸'
+ $('colorTitle').textContent=m>=4?'盒身纸色':m?'围箱纸色':'底盒'
+ $('caseFields').hidden=!m;$('variants').hidden=!m||m>=4
  $('parts').hidden=$('pick1').hidden=$('piece').hidden=!!m
  $('widthChoice').hidden=m!==3
  $('panel').replaceChildren(...sides.map(t=>new Option(t)))
@@ -570,11 +656,12 @@ function switchModel(m){
  design.size.forEach((v,i)=>$('d'+i).value=v)
  for(const id of ['fold','lift','glue','bevel'])$(id).value=design[id]
  $('margin').value=bleed
- markSet('family',m?1:0);markSet('variants',m-1);markSet('parts',part)
+ markSet('family',m>=4?m-2:m?1:0);markSet('variants',m-1);markSet('parts',part)
  choose(design.active);apply();update()
 }
 $('family').children[0].onclick=()=>switchModel(0)
 $('family').children[1].onclick=()=>switchModel(lastCase)
+for(let m=4;m<=8;m++)$('family').children[m-2].onclick=()=>switchModel(m)
 Array.from($('variants').children).forEach((button,i)=>button.onclick=()=>switchModel(i+1))
 for(const key of ['glue','bevel'])$(key).oninput=()=>{dx=dy=0;scale=1;apply()}
 $('unroll').onclick=()=>{stop();$('fold').value=0;reset();yaw=0;pitch=.1;draw()}
@@ -587,7 +674,7 @@ function sheets(all){
  const pages=[]
  remember()
  try{
- for(const m of all?[0,1,2,3]:[model]){
+ for(const m of all?presets.map((_,i)=>i):[model]){
  const design=designs[m]
  model=m;art=design.art;glue=design.glue;bevel=design.bevel;bleed=design.bleed
  resizeBox(...design.size)
@@ -669,13 +756,112 @@ function pdf(all=false){
 function download(all){
  if(!apply())return
  const a=document.createElement('a'),url=URL.createObjectURL(pdf(all))
- a.href=url;a.download=all?'V10-All.pdf':'V10-'+(model?['','Case-10','Case-20H','Case-20V'][model]:['Set','Base','Lid'][part])+'-'+dims[part===2?1:0].slice(0,3).join('x')+'mm.pdf'
+ a.href=url;a.download=all?'V10-All.pdf':'V10-'+(model?['','Case-10','Case-20H','Case-20V','0201','0200','StraightTuck','ReverseTuck','SealEnd'][model]:['Set','Base','Lid'][part])+'-'+dims[part===2?1:0].slice(0,3).join('x')+'mm.pdf'
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 $('export').onclick=()=>download(false)
 $('collection').onclick=()=>download(true)
+const stage10=$('stage10'),brush=stage10.getContext('2d'),items=[]
+let current=-1,drag10=null,serial=0
+function captureBox(){
+ return {model,part,glue,bevel,ink:ink.map(c=>c.slice()),palettes:palettes.map(p=>p.slice()),yaw,pitch,art:art.map(a=>({...a})),dims:dims.map(d=>d.slice()),rotation:pose.slice(3),fold:flat?1:+$('fold').value/100,lift:+$('lift').value/100,
+ label:titles[model]+(!model&&part?' · '+names[part-1]:''),id:++serial,x:960,y:540,size:85,spin:0}
+}
+function paintItem(item){
+ if(!item.buffer||item.drawn!==item.spin){
+ const old={ctx,model,part,glue,bevel,ink,palettes,yaw,pitch,art,W,H,scale}
+ const prevDims=dims.slice(),prevPose=pose.slice()
+ try{
+ renderTarget=item
+ ;({model,part,glue,bevel,ink,palettes,yaw,pitch,art}=item)
+ dims.splice(0,dims.length,...item.dims)
+ pose.splice(0,6,0,0,0,...item.rotation);pose[5]+=item.spin
+ const buf=item.buffer||(item.buffer=document.createElement('canvas'))
+ W=H=buf.width=buf.height=1200;scale=1
+ ctx=buf.getContext('2d');ctx.save();ctx.translate(600,600)
+ renderBox(item.fold,item.lift);ctx.restore();item.drawn=item.spin
+ }finally{
+ ;({ctx,model,part,glue,bevel,ink,palettes,yaw,pitch,art,W,H,scale}=old)
+ dims.splice(0,dims.length,...prevDims);pose.splice(0,6,...prevPose);renderTarget=null
+ }
+ }
+ const d=item.size*10
+ brush.drawImage(item.buffer,item.x-d/2,item.y-d/2,d,d)
+}
+function paintBoard(clean=false){
+ brush.fillStyle='#fdfefe';brush.fillRect(0,0,1920,1080)
+ for(const it of items)paintItem(it)
+ const a=items[current]
+ if(a&&!clean){
+ const r=a.size*4.65
+ brush.save();brush.strokeStyle='#2467d6';brush.setLineDash([12,8]);brush.lineWidth=3
+ brush.strokeRect(a.x-r,a.y-r,2*r,2*r);brush.restore()
+ }
+}
+function syncBoard(){
+ $('openBoard').textContent='多盒摆放（'+items.length+'）'
+ $('boxItems').replaceChildren(...items.map((a,j)=>new Option(a.id+' · '+a.label,j)))
+ $('boxItems').selectedIndex=current
+ const a=items[current]
+ for(const id of ['spin','ratio','upBox','delBox','dupBox','saveBoard','arrange'])$(id).disabled=!a
+ $('spin').value=a?.spin||0;$('ratio').value=a?.size||85
+ $('angle10').textContent=a?a.spin+'°':'—';$('ratio10').textContent=a?a.size+'%':'—'
+ paintBoard()
+}
+function arrange(){
+ if(!items.length)return
+ const n=items.length,cols=n===4?2:Math.ceil(Math.sqrt(n*1.6)),C=Math.min(n,cols),rows=Math.ceil(n/C),w=1840/C,h=1000/rows
+ items.forEach((a,j)=>{let row=Math.floor(j/C),num=Math.min(n-row*C,C)
+ a.x=960+(j%C-(num-1)/2)*w;a.y=40+(row+.5)*h;a.size=Math.max(10,Math.floor(Math.min(w,h)/10))})
+ syncBoard()
+}
+function addCurrent(){
+ if(!apply())return false
+ stop()
+ items.push(captureBox());current=items.length-1
+ if(items.length<=2)arrange()
+ else{const a=items[current];a.size=55;a.x=480+(current%3)*480;a.y=360+(current%2)*360;syncBoard()}
+ $('sceneNote').textContent='已加入 '+items[current].label+' · 可继续切换盒型'
+ return true
+}
+$('addBox').onclick=addCurrent
+$('openBoard').onclick=()=>{if(!items.length&&!addCurrent())return;stop();$('board').showModal();syncBoard()}
+$('moreBox').onclick=$('backEdit').onclick=()=>$('board').close()
+$('boxItems').onchange=()=>{current=$('boxItems').selectedIndex;syncBoard()}
+$('arrange').onclick=arrange
+$('upBox').onclick=()=>{items.push(items.splice(current,1)[0]);current=items.length-1;syncBoard()}
+$('dupBox').onclick=()=>{const a=items[current];items.push({...a,id:++serial,x:Math.min(1820,a.x+110),y:Math.min(990,a.y+60),buffer:null});current=items.length-1;syncBoard()}
+$('delBox').onclick=()=>{items.splice(current,1);current=items.length-1;syncBoard();if(!items.length)$('sceneNote').textContent='可继续添加盒型'}
+$('spin').oninput=$('ratio').oninput=()=>{
+ const a=items[current];if(!a)return
+ a.spin=+$('spin').value;a.size=+$('ratio').value
+ $('angle10').textContent=a.spin+'°';$('ratio10').textContent=a.size+'%';paintBoard()
+}
+function point10(e){const b=stage10.getBoundingClientRect();return [(e.clientX-b.left)*1920/b.width,(e.clientY-b.top)*1080/b.height]}
+stage10.onpointerdown=e=>{
+ const [x,y]=point10(e)
+ for(let j=items.length-1;j>=0;j--){
+ const a=items[j],u=.5+(x-a.x)/(10*a.size),v=.5+(y-a.y)/(10*a.size)
+ if(u<0||v<0||u>=1||v>=1||a.buffer.getContext('2d').getImageData(Math.floor(u*1200),Math.floor(v*1200),1,1).data[3]<40)continue
+ current=j;drag10=[x-a.x,y-a.y,e.pointerId];stage10.setPointerCapture(e.pointerId);syncBoard();break
+ }}
+stage10.onpointermove=e=>{
+ if(!drag10||drag10[2]!==e.pointerId)return
+ const [x,y]=point10(e),a=items[current]
+ a.x=clamp(x-drag10[0],0,1920);a.y=clamp(y-drag10[1],0,1080);paintBoard()
+}
+stage10.onlostpointercapture=stage10.onpointercancel=stage10.onpointerup=()=>drag10=null
+stage10.onwheel=e=>{if(current<0)return;e.preventDefault();$('ratio').value=clamp(items[current].size-Math.sign(e.deltaY)*3,10,160);$('ratio').oninput()}
+$('saveBoard').onclick=()=>{
+ paintBoard(true)
+ stage10.toBlob(blob=>{if(!blob)return;const link=document.createElement('a');link.download='V10-Layout.png';link.href=URL.createObjectURL(blob);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)},'image/png')
+ paintBoard()
+}
 choose(1);apply()
 window.onresize=draw;update()
-if(typeof location!=='undefined'&&location.hash==='#case')switchModel(1)
+if(typeof location!=='undefined'){
+ const id=['#box','#case','#case20h','#case20v','#0201','#0200','#straight','#reverse','#seal'].indexOf(location.hash)
+ if(id>0)switchModel(id)
+}
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe($('stage'))
 </script></html>
