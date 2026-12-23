@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V10 天地盒 · 图文与刀版设计</title>
+<title>V10 包装设计 · 天地盒与防爆箱</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192533;font:14px system-ui,"Microsoft Yahei",sans-serif}header,nav,footer,.row{display:flex;align-items:center;gap:10px}header{height:68px;padding:0 4vw;background:white;border-bottom:1px solid #dee4eb}strong{font-size:18px}b{background:#173666;color:white;padding:6px 10px;border-radius:8px;letter-spacing:1px}small{color:#62738a;font-size:12px}header small{margin-left:auto}main{height:calc(100dvh - 68px);display:grid;grid-template-rows:auto minmax(260px,1fr) auto auto;padding:20px 4vw 16px;gap:12px}nav{justify-content:space-between;flex-wrap:wrap}.group{padding:4px;border-radius:12px;background:#e4e9ef;display:flex}button{font:inherit;cursor:pointer;border:0;border-radius:9px;background:transparent;color:#465871;padding:9px 16px}button.on{background:white;color:#174fc2;box-shadow:0 1px 4px #1232;font-weight:600}button:hover{color:#165dde}#stage{position:relative;background:radial-gradient(ellipse,#fff,#e8edf4);border:1px solid #dbe2ed;border-radius:20px;overflow:hidden}canvas{touch-action:none;position:absolute;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}#size,#hint,#zoom{position:absolute;pointer-events:none}#size{top:18px;left:20px;font:13px/1.8 monospace;color:#536880}#hint{bottom:12px;width:100%;text-align:center}#zoom{right:14px;top:14px;display:grid;background:white;border-radius:12px;pointer-events:auto}#zoom button{font-size:18px;padding:7px 12px}footer{background:white;padding:18px 22px;border-radius:16px;gap:24px;flex-wrap:wrap}label{flex:1;display:grid;grid-template-columns:auto 1fr 48px;align-items:center;gap:12px;min-width:205px}input{width:100%;accent-color:#215ad3}output{text-align:right;color:#1852c9;font-variant-numeric:tabular-nums}#play{background:#2057c6;color:white}button:disabled{opacity:.45;cursor:default}.row{justify-content:space-between;flex-wrap:wrap}i{display:inline-block;width:18px;border-bottom:2px solid #2360d8;vertical-align:middle;margin:0 5px}i+i{border-bottom:2px dashed #dc4960} [hidden]{display:none!important}
 @media(max-width:680px){header{height:52px}main{height:calc(100dvh - 52px);gap:8px;padding:10px}button{padding:8px 10px;font-size:13px}footer{padding:12px;gap:10px}label{flex-basis:100%}#size{font-size:11px;left:10px;top:8px}#zoom{top:8px;right:8px}#hint{font-size:11px}header small{font-size:10px}.row small{font-size:10px}}
@@ -33,16 +33,28 @@ aside section{min-width:0}aside strong{font-size:16px}aside select{min-width:0;w
 #export{position:sticky;bottom:10px;z-index:2;box-shadow:0 3px 15px #16337820}
 @media(max-width:960px){.editor{position:sticky;top:0;background:#f2f5fa;z-index:3;gap:6px;padding:4px 0}.editor footer{padding:6px 10px;gap:6px}.editor footer label{flex-basis:45%;min-width:135px;gap:3px;grid-template-columns:auto 1fr 34px}#stage{min-height:clamp(245px,37dvh,390px)}.editor>.row{display:none}}
 @media(max-height:650px) and (max-width:960px){.editor{position:static}}
+
+header{gap:16px}#family{margin-left:14px}#family .on{color:white;background:#174dc3}
+#variants button{font-size:13px;padding:9px 10px}
+#variants .on{color:#153c99}#cap{display:block}#caseFields{display:grid;gap:9px}
+#caseFields label{flex-direction:row;justify-content:space-between;align-items:center}
+#caseFields input{width:88px}#caseFields button{background:#ecf2ff;color:#1d4dae}
+#collection{color:#174dc3;background:#e9f0ff;padding:12px}
+#collection:hover{background:#dce8ff}#family button,#variants button{white-space:nowrap}
+@media(max-width:700px){header{gap:8px;padding:0 10px}header small{display:none}#family{margin-left:auto}#family button{padding:7px 12px}#variants{flex:1}#variants button{flex:1;padding:6px 4px;font-size:12px}header strong{font-size:15px}}
 </style>
-<header><b>V10</b><strong>天地盒</strong><small>结构预览　/　V5 · 图文与刀版</small></header>
-<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div></nav>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button></div><small>V6　/　图文与刀版</small></header>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav>
 <div id=stage><canvas></canvas><div id=size></div><div id=zoom><button title="放大">＋</button><button title="缩小">−</button><button title="复位视角">↺</button></div><small id=hint></small></div>
-<footer id=bar><button id=play>▶ 折叠演示</button><label>折叠<input id=fold type=range value=100><output id=fo></output></label><label id=lidctrl>开盖<input id=lift type=range value=56><output id=lo></output></label><button id=closeBox>合盖</button></footer>
+<footer id=bar><button id=play>▶ 折叠演示</button><label>折叠<input id=fold type=range value=100><output id=fo></output></label><label id=lidctrl>开盖<input id=lift type=range value=56><output id=lo></output></label><button id=closeBox>合盖</button><button hidden id=unroll>完全展开</button><button hidden id=form>成型</button></footer>
 <div class=row><small id=legend></small><small id=note></small></div></div>
 <aside>
-<section><div class=row><strong>底盒尺寸 <small>mm</small></strong><button id=restore>恢复默认</button></div>
+<section><div class=row><strong><span id=dimTitle>底盒尺寸</span> <small>mm</small></strong><button id=restore>恢复默认</button></div>
 <div class=row><label>长<input id=d0 type=number required min=35 max=1200 step=0.1 value=250></label><label>宽<input id=d1 type=number required min=35 max=1200 step=0.1 value=88></label><label>高<input id=d2 type=number required min=20 max=500 step=0.1 value=73></label></div>
-<small id=cap></small></section>
+<div hidden id=caseFields>
+<label>内粘口 / mm <input id=glue type=number required min=1 max=100 step=0.1 value=15></label>
+<label>粘口倒角 / mm <input id=bevel type=number required min=0 max=100 step=0.01 value=2.99></label>
+<div class=row hidden id=widthChoice><button id=dieline>按刀线宽 272</button><button id=caption>按标题宽 208</button></div></div><small id=cap></small></section>
 <section><div class=row><strong>图标贴图</strong><small id=count>0 个</small></div>
 <div class=row><select id=piece aria-label="贴图部件"><option>底盒</option><option selected>盒盖</option></select><select id=panel aria-label="贴图位置"><option>主面</option><option>前侧</option><option>后侧</option><option>左侧</option><option>右侧</option></select></div>
 <input id=files hidden type=file multiple accept="image/png,image/jpeg,image/webp,image/svg+xml">
@@ -60,14 +72,17 @@ aside section{min-width:0}aside strong{font-size:16px}aside select{min-width:0;w
 <div class=row><label for=margin>单边出血 / mm</label><input id=margin type=number required value=10 min=0 max=100 step=0.1></div>
 <div id=info></div><small>尽刀为展开净尺寸，上机长宽各加两倍单边出血。请按印厂要求设置。</small></section>
 <section><div class=row><strong>纸面颜色</strong><small>CMYK / %</small></div>
-<div class=row><button id=pick0 style="flex:1"><span class=chip id=sw0></span>底盒</button><button id=pick1 style="flex:1"><span class=chip id=sw1></span>盒盖</button></div>
+<div class=row><button id=pick0 style="flex:1"><span class=chip id=sw0></span><span id=colorTitle>底盒</span></button><button id=pick1 style="flex:1"><span class=chip id=sw1></span>盒盖</button></div>
 <div id=inks><div class=ink style="margin:6px 0"><span style="color:#007da8">C</span><input aria-label="C 滑块" style="accent-color:#04aada" id=r0 type=range><input aria-label="C 百分比" id=n0 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#bc2978">M</span><input aria-label="M 滑块" style="accent-color:#d53384" id=r1 type=range><input aria-label="M 百分比" id=n1 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#956700">Y</span><input aria-label="Y 滑块" style="accent-color:#e8b31b" id=r2 type=range><input aria-label="Y 百分比" id=n2 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#233249">K</span><input aria-label="K 滑块" style="accent-color:#233249" id=r3 type=range><input aria-label="K 百分比" id=n3 type=number required min=0 max=100 step=1></div></div>
 <small>屏幕为近似色，印刷请以打样为准。</small></section>
 <div id=err role=alert></div>
 <label id=prooflabel><input type=checkbox checked id=proof>PDF 包含尺寸标注与边界辅助线</label><small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，图标以 RGB 位图嵌入，纸色仅预览。生产前请核对纸厚、出血和套合间隙。</small>
-<button id=export>下载刀版 PDF</button></aside></div></main>
+<button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 · 5 页 PDF</button><small>包含底盒、盒盖和三款围箱。各款独立保留当前页面的设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
 <script>
 const template=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
+let model=0,lastCase=1,glue=15,bevel=2.99
+const presets=[[250,88,73],[390,272,208],[515,390,208],[390,272,396]]
+const titles=['天地盒','防爆箱 · 10 台装','防爆箱 · 20 台横装','防爆箱 · 20 台竖装']
 let data=template,part=0,flat=false,yaw=-.53,pitch=.53,scale=1,dx=0,dy=0,run=0,W,H
 const selected=()=>part?[part-1]:[0,1],pi=Math.PI,clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
 function draw(){
@@ -75,13 +90,13 @@ function draw(){
  cv.width=W*d;cv.height=H*d;ctx.scale(d,d);ctx.translate(W/2+dx,H/2+dy+6)
  let t=+$('fold').value/100,u=+$('lift').value/100
  $('fo').textContent=Math.round(t*100)+'%';$('lo').textContent=Math.round(u*100)+'%'
- $('size').innerHTML=selected().map(i=>(i?'盖　':'底　')+(flat?dims[i].slice(3):dims[i].slice(0,3)).join(' × ')+' mm').join('<br>')
+ $('size').innerHTML=selected().map(i=>(model?'成型　':i?'盖　':'底　')+(flat?dims[i].slice(3):dims[i].slice(0,3)).join(' × ')+' mm').join('<br>')
  if(flat){
  $('size').textContent=''
  const mw=Math.max(...selected().map(i=>press(i)[0])),mh=Math.max(...selected().map(i=>press(i)[1]))
  const wide=!part&&W>540&&(W-90)/mw>(H-130)/mh
  const cols=wide?2:1,rows=part||wide?1:2
- const cw=(W-64)/cols,ch=(H-40)/rows
+ const cw=(W-64)/cols,ch=(H-(model?78:40))/rows
  const k=scale*Math.max(.001,Math.min((cw-18)/mw,(ch-56)/mh))
  ctx.translate(-12,-10)
  for(const i of selected()){
@@ -95,14 +110,35 @@ function draw(){
  ctx.lineWidth=1;ctx.strokeStyle='#159477';ctx.strokeRect(-pw*k/2,-ph*k/2,pw*k,ph*k)
  ctx.strokeStyle='#8b9bb0';ctx.setLineDash([3,3]);ctx.strokeRect(-w*k/2,-h*k/2,w*k,h*k)
  ctx.save();ctx.scale(k,k);ctx.translate(-w/2,-h/2)
+ if(model){
+ const [L,B,Z]=dims[0]
+ ctx.fillStyle='#eef3ff';ctx.fillRect(glue,0,L,Z);ctx.fillRect(glue+L+B,0,L,Z)
+ ctx.fillStyle='#fff2d9';ctx.fillRect(0,bevel,glue,Z-2*bevel)
+}
  for(const a of art)if(a.i===i)stamp(a,plane(a))
  ctx.restore()
+ if(model){
+ let X=glue;ctx.font='11px system-ui';ctx.fillStyle='#354e73'
+ for(let j=0;j<4;j++){const length=dims[0][j%2];if(length*k>28)ctx.fillText(sides[j]+' '+length,(X+length/2-w/2)*k,ph*k/2+16,length*k-4);X+=length}
+ }
  for(let [r,x,y,a,b] of data[i]){ctx.beginPath();ctx.strokeStyle=r?'#dc4960':'#2360d8';ctx.setLineDash(r?[4,3]:[]);ctx.lineWidth=1.25;ctx.moveTo((x-w/2)*k,(h/2-y)*k);ctx.lineTo((a-w/2)*k,(h/2-b)*k);ctx.stroke()}
  ctx.restore()
  }return}
  let faces=[],c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch)
  function project([x,y,z]){let v=s*x+c*y;return [c*x-s*y,q*v-p*z,p*v+q*z]}
- for(let i of selected()){
+ if(model){
+ const [L,B,Z]=dims[0]
+ function wall(points,tone,panelId){
+ const pts=points.map(project);faces.push({pts,orig:pts,tone,i:0,panelId})}
+ let a=t*pi/2,x=0,y=0
+ for(let n=0;n<4;n++){
+ const len=n%2?B:L,X=x+len*Math.cos(a*n),Y=y-len*Math.sin(a*n)
+ wall([[x,y,Z],[X,Y,Z],[X,Y,0],[x,y,0]],[0,2,1,4][n],n)
+ x=X;y=Y
+ }
+ const e=pi/2*Math.min(1,t*1.6),ox=Math.min(1.2,glue*.08)*Math.sin(e),tx=ox-glue*Math.cos(e),ty=-glue*Math.sin(e)
+ wall([[ox,0,0],[tx,ty,bevel],[tx,ty,Z-bevel],[ox,0,Z]],5)
+ }else for(let i of selected()){
  let [w,h,r]=dims[i],sign=i?-1:1,base=part?0:i?dims[1][2]+1+Math.max(u,Math.min(1,(1-t)*8))*Math.max(30,dims[1][2]*2.13)*Math.min(1,t*5):0
  function face(points,tone,panelId){
  let pts=points.map(([x,y,z])=>project([x,y+(part?0:(i?-1:1)*(dims[1][4]/2+12)*(1-t)),base+sign*z]))
@@ -171,7 +207,7 @@ function update(){stop();$('bar').hidden=flat;$('lidctrl').hidden=$('closeBox').
  $('hint').textContent=(flat?'拖动平移':'拖动旋转')+'　·　滚轮或双指缩放　·　双击复位'
  $('legend').innerHTML=flat?'<i></i>裁切线　<i></i>折痕线':'<span style="color:#ad8656">●</span> 底盒　<span style="color:#315cb7">●</span> 盒盖'
  $('note').textContent=flat?'绿框上机 · 灰框尽刀 / mm':'折叠示意 · 面板尺寸，不含纸厚'
- refresh();reset()}
+ $('form').hidden=$('unroll').hidden=!model;refresh();reset()}
 for(let id of ['parts','modes'])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{for(let e of $(id).children)e.classList.toggle('on',e===b);if(id=='parts')part=i;else flat=!!i;if(id=='parts'&&part){
  choose(part-1)
  if(art[chosen]?.i!==part-1){
@@ -208,8 +244,22 @@ function refresh(){
  if(!flat)$('legend').innerHTML=palettes.map((p,i)=>'<span style="color:'+p[0]+';text-shadow:0 0 1px #123">●</span> '+(i?'盒盖':'底盒')).join('　')
  $('export').textContent='下载刀版 PDF · '+['组合 2 页','底盒','盒盖'][part]
  $('cap').textContent='盒盖 '+dims[1].slice(0,3).join(' × ')+' mm'
+ if(model){
+ $('cap').textContent='展开宽度 = 2 ×（长 + 宽）+ 内粘口。围箱上下开口，无顶底盖。'+(bleed<2?' 当前出血不足 2 mm，标注会进入净尺寸，生产请关闭标注。':'')
+ $('export').textContent='下载刀版 PDF · '+titles[model].split(' · ')[1]
+ if(!flat)$('legend').textContent=titles[model]+'　内粘口 '+glue+' mm'
+ }
+}
+function sleeve(L,B,Z,g,c){
+ const edges=[g,g+L,g+L+B,g+2*L+B].map(round),w=round(2*(L+B)+g)
+ const outline=[[g,0],[w,0],[w,Z],[g,Z],[0,round(Z-c)],[0,c]]
+ return {dim:[L,B,Z,w,Z],lines:[...outline.map(([x,y],j)=>[0,x,y,...outline[(j+1)%6]]),...edges.map(x=>[1,x,0,x,Z])]}
 }
 function resizeBox(L,B,D){
+ if(model){
+ const box=sleeve(L,B,D,glue,bevel)
+ dims[0]=box.dim;data=[box.lines];return
+ }
  data=template.map((lines,i)=>{
  const orig=[250+5.7*i,88+5.7*i],rim=90+2*i,delta=D-73
  const face=[round(L+i*5.7),round(B+i*5.7)]
@@ -227,9 +277,15 @@ function apply(){
  const inputs=[0,1,2].map(j=>$('d'+j)),channels=[0,1,2,3].map(j=>$('n'+j))
  let msg=inputs.some(e=>!e.validity.valid)?'长宽 35–1200 mm，高 20–500 mm，可填一位小数。':channels.some(e=>!e.validity.valid)?'CMYK 请输入 0–100 的整数。':''
  if(!$('margin').validity.valid)msg='单边出血范围为 0–100 mm，可填一位小数。'
- $('err').textContent=msg;$('export').disabled=!!msg
+ if(model&&!msg){
+ if(!$('glue').validity.valid||+$('glue').value>=+inputs[1].value)msg='粘口需为 1–100 mm，并小于围箱宽度。'
+ else if(!$('bevel').validity.valid||+$('bevel').value*2>=+inputs[2].value)msg='倒角需为 0–100 mm，且小于高度的一半。'
+ else if(2*(+inputs[0].value + +inputs[1].value) + +$('glue').value + 2*+$('margin').value>5080)msg='上机宽度超过 5080 mm，请减小尺寸或出血。'
+ }
+ $('err').textContent=msg;$('collection').disabled=$('export').disabled=!!msg
  if(msg)return false
  bleed=+$("margin").value
+ if(model){glue=+$('glue').value;bevel=+$('bevel').value}
  resizeBox(...inputs.map(e=>+e.value))
  ink[active]=channels.map(e=>+e.value)
  refresh();measure();draw();return true
@@ -239,10 +295,10 @@ for(let i=0;i<4;i++)for(let key of ['r','n'])$(key+i).oninput=e=>{
  if(e.target.validity.valid)$(key==='r'?'n'+i:'r'+i).value=e.target.value
  apply()
 }
-for(let i=0;i<2;i++)$('pick'+i).onclick=()=>{choose(i);if(part) $('parts').children[i+1].click();apply()}
-$('restore').onclick=()=>{$('margin').value=10;[250,88,73].forEach((v,i)=>$('d'+i).value=v);ink=defaults.map(v=>v.slice());choose(active);apply();update()}
+for(let i=0;i<2;i++)$('pick'+i).onclick=()=>{choose(i);if(part&&!model) $('parts').children[i+1].click();apply()}
+$('restore').onclick=()=>{$('margin').value=10;$('glue').value=15;$('bevel').value=model===3?5.69:2.99;presets[model].forEach((v,i)=>$('d'+i).value=v);ink=initialInk(model);choose(active);apply();update()}
 let bleed=10,chosen=-1
-const art=[],names=['底盒','盒盖'],sides=['主面','前侧','后侧','左侧','右侧']
+let art=[],names=['底盒','盒盖'],sides=['主面','前侧','后侧','左侧','右侧']
 const press=i=>dims[i].slice(3).map(x=>round(x+2*bleed)),sizeText=d=>d.join(' × ')+' mm'
 function measure(){
  $('info').innerHTML=selected().map(i=>'<article><div><strong>'+names[i]+'</strong></div><div><span>尽刀尺寸</span>'+sizeText(dims[i].slice(3))+'</div><div><em>上机尺寸</em><em>'+sizeText(press(i))+'</em></div></article>').join('')
@@ -250,7 +306,7 @@ function measure(){
 }
 function layout(a){
  const [w,h,r]=dims[a.i],f=a.f,swapped=a.rot%2
- const pw=f>=3?h:w,ph=f?r:h
+ const pw=model?(f%2?h:w):f>=3?h:w,ph=model?r:f?r:h
  const ratio=a.image.width/a.image.height,aspect=swapped?1/ratio:ratio
  const bw=Math.min(pw,ph*aspect)*a.mag/100,bh=bw/aspect
  const x=pw/2+(pw-bw)*a.px/200,y=ph/2+(ph-bh)*a.py/200
@@ -259,6 +315,7 @@ function layout(a){
 // Panel coordinates in millimetres, measured from the upper left of the flat sheet.
 function plane(a){
  const [w,h,r,W,H]=dims[a.i],x=(W-w)/2,y=(H-h)/2
+ if(model)return [1,0,0,1,glue+[0,w,w+h,2*w+h][a.f],0]
  return [[1,0,0,1,x,y],[1,0,0,1,x,y+h],[-1,0,0,-1,x+w,y],[0,1,-1,0,x,y],[0,-1,1,0,x+w,y+h]][a.f]
 }
 function matrix(a,frame){
@@ -275,7 +332,7 @@ function stamp(a,frame){
 function surface(i,f,orig){
  if(f==null)return
  for(const a of art)if(a.i===i&&a.f===f){
- const {pw,ph}=layout(a),rev=f===2||f===4
+ const {pw,ph}=layout(a),rev=!model&&(f===2||f===4)
  const o=orig[rev?1:0],x=orig[rev?0:1],y=orig[rev?2:3]
  stamp(a,[(x[0]-o[0])/pw,(x[1]-o[1])/pw,(y[0]-o[0])/ph,(y[1]-o[1])/ph,o[0],o[1]])
  }}
@@ -295,6 +352,7 @@ function focusArt(index){
  if(a){$('layers').selectedIndex=index;$('piece').selectedIndex=a.i;$('panel').selectedIndex=a.f
  if((part&&part!==a.i+1)||(!flat&&!part&&a.i===0))$('parts').children[a.i+1].click()
  if(!flat){stop();$('fold').value=100;yaw=[-.32,-.18,Math.PI-.18,-Math.PI/2+.18,Math.PI/2-.18][a.f];pitch=a.f ? .24 : .92
+ if(model){yaw=a.f*Math.PI/2-.17;pitch=.22}
  if(!part&&a.i===1)$('lift').value=55
  dx=dy=0;scale=1}}
  sync();draw()
@@ -320,7 +378,7 @@ $('remove').onclick=()=>{art.splice(chosen,1);focusArt(Math.min(chosen,art.lengt
 $('clone').onclick=()=>{let a=art[chosen];art.push({...a,px:a.px>70?a.px-25:a.px+25});focusArt(art.length-1)}
 $('upload').onclick=()=>$('files').click()
 $('files').onchange=async e=>{
- const files=Array.from(e.target.files),i=$('piece').selectedIndex,f=$('panel').selectedIndex
+ const targetArt=art,files=Array.from(e.target.files),i=$('piece').selectedIndex,f=$('panel').selectedIndex
  e.target.value='';$('upload').disabled=true;$('artmsg').textContent='正在读取图标…'
  let bad=0,added=0
  for(const file of files){
@@ -333,17 +391,80 @@ $('files').onchange=async e=>{
  const factor=file.type==='image/svg+xml'?1536/Math.max(im.naturalWidth,im.naturalHeight):k
  image.width=Math.max(1,Math.round(im.naturalWidth*factor));image.height=Math.max(1,Math.round(im.naturalHeight*factor))
  const g=image.getContext('2d');g.drawImage(im,0,0,image.width,image.height);g.getImageData(0,0,1,1)
- const n=art.filter(a=>a.i===i&&a.f===f).length
- art.push({i,f,image,name:file.name,mag:files.length>1?Math.min(42,90/files.length):45,rot:0,px:files.length>1?Math.round(-90+180*added/(files.length-1)):n?((n*37)%160)-80:0,py:0})
+ const n=targetArt.filter(a=>a.i===i&&a.f===f).length
+ targetArt.push({i,f,image,name:file.name,mag:files.length>1?Math.min(42,90/files.length):45,rot:0,px:files.length>1?Math.round(-90+180*added/(files.length-1)):n?((n*37)%160)-80:0,py:0})
  added++
  }catch{bad++}finally{URL.revokeObjectURL(url)}
  }
  $('upload').disabled=false;$('artmsg').textContent=bad?bad+' 个文件无法读取，请选用 16 MB 以内的有效图片。':''
- if(added)focusArt(art.length-1)
+ if(added&&targetArt===art)focusArt(art.length-1)
 }
 $('margin').oninput=()=>{scale=1;dx=dy=0;apply()}
 
-function pdf(ids){
+function initialInk(m){return m?[[0,19,43,17],[0,0,0,0]]:defaults.map(v=>v.slice())}
+const designs=presets.map((size,m)=>({size,ink:initialInk(m),art:[],chosen:-1,part:m?1:0,active:m?0:1,bleed:10,glue:15,bevel:m===3?5.69:2.99,fold:100,lift:56,piece:m?0:1,panel:0}))
+function remember(){
+ designs[model]={size:dims[0].slice(0,3),ink,art,chosen,part,active,bleed,glue,bevel,fold:$('fold').value,lift:$('lift').value,piece:$('piece').selectedIndex,panel:$('panel').selectedIndex}
+}
+function markSet(id,n){
+ Array.from($(id).children).forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',String(j===n))})
+}
+function switchModel(m){
+ if(m===model)return
+ if(!apply()){$('err').scrollIntoView({block:'center'});return}
+ stop();remember();model=m;if(m)lastCase=m
+ const design=designs[m]
+ ;({part,art,ink,chosen,glue,bevel,bleed}=design)
+ names=m?[titles[m]]:['底盒','盒盖']
+ sides=m?['正面','右侧','背面','左侧']:['主面','前侧','后侧','左侧','右侧']
+ $('dimTitle').textContent=m?'围箱尺寸':'底盒尺寸'
+ $('colorTitle').textContent=m?'围箱纸色':'底盒'
+ $('caseFields').hidden=$('variants').hidden=!m
+ $('parts').hidden=$('pick1').hidden=$('piece').hidden=!!m
+ $('widthChoice').hidden=m!==3
+ $('panel').replaceChildren(...sides.map(t=>new Option(t)))
+ $('piece').selectedIndex=design.piece;$('panel').selectedIndex=design.panel
+ $('layers').replaceChildren(...art.map((a,j)=>new Option((j+1)+' · '+names[a.i]+' / '+sides[a.f]+' · '+a.name,j)))
+ if(art.length&&chosen<0&&m)chosen=art.length-1
+ $('layers').selectedIndex=chosen
+ if(art[chosen]){$('panel').selectedIndex=art[chosen].f;$('piece').selectedIndex=art[chosen].i}
+ $('artmsg').textContent=''
+ design.size.forEach((v,i)=>$('d'+i).value=v)
+ for(const id of ['fold','lift','glue','bevel'])$(id).value=design[id]
+ $('margin').value=bleed
+ markSet('family',m?1:0);markSet('variants',m-1);markSet('parts',part)
+ choose(design.active);apply();update()
+}
+$('family').children[0].onclick=()=>switchModel(0)
+$('family').children[1].onclick=()=>switchModel(lastCase)
+Array.from($('variants').children).forEach((button,i)=>button.onclick=()=>switchModel(i+1))
+for(const key of ['glue','bevel'])$(key).oninput=()=>{dx=dy=0;scale=1;apply()}
+$('unroll').onclick=()=>{stop();$('fold').value=0;reset();yaw=0;pitch=.1;draw()}
+$('form').onclick=()=>{stop();$('fold').value=100;reset()}
+$('dieline').onclick=()=>{$('d1').value=272;apply();reset()}
+$('caption').onclick=()=>{$('d1').value=208;apply();reset()}
+function sheets(all){
+ // Capture each variant in its native coordinate system without changing DOM controls.
+ const original={model,art,glue,bevel,bleed,names,data,dims:dims.slice()}
+ const pages=[]
+ remember()
+ try{
+ for(const m of all?[0,1,2,3]:[model]){
+ const design=designs[m]
+ model=m;art=design.art;glue=design.glue;bevel=design.bevel;bleed=design.bleed
+ resizeBox(...design.size)
+ for(const i of all?(m?[0]:[0,1]):selected()){
+ pages.push({title:m?titles[m]:i?'天地盒 · 盒盖':'天地盒 · 底盒',isCase:!!m,dim:dims[i],sheet:press(i),lines:data[i],bleed,
+ marks:art.filter(a=>a.i===i).map(a=>({image:a.image,m:matrix(a,plane(a))}))})
+ }
+ }
+ }finally{
+ ;({model,art,glue,bevel,bleed,names,data}=original)
+ dims.splice(0,dims.length,...original.dims)
+ }
+ return pages
+}
+function pdf(all=false){
  const unit=72/25.4,fmt=x=>(x*unit).toFixed(5)
  const objects=[null,['<< /Type /Catalog /Pages 2 0 R >>'],null],pages=[],cache=new Map()
  function push(...chunks){objects.push(chunks);return objects.length-1}
@@ -362,24 +483,24 @@ function pdf(ids){
  const mask=transparent?' /SMask '+stream(dict+'Gray',alpha)+' 0 R':''
  const id=stream(dict+'RGB'+mask,rgb);cache.set(canvas,id);return id
  }
- for(const i of ids){
- const [l,b,d,w,h]=dims[i],[W,H]=press(i),resources=new Set()
+ for(const {title,isCase,dim,sheet:pageSize,lines:paths,bleed,marks} of sheets(all)){
+ const [l,b,d,w,h]=dim,[W,H]=pageSize,resources=new Set()
  let content='1 J 1 j 0.32 w\n'
  function put(canvas,[A,B,C,D,E,F]){
  const id=bitmap(canvas);resources.add('/I'+id+' '+id+' 0 R')
  content+='q '+[A,-B,-C,D,E+C,H-F-D].map(fmt).join(' ')+' cm /I'+id+' Do Q\n'
  }
- for(const a of art)if(a.i===i){
- const m=matrix(a,plane(a));m[4]+=bleed;m[5]+=bleed;put(a.image,m)
+ for(const {image,m} of marks){
+ m[4]+=bleed;m[5]+=bleed;put(image,m)
  }
  if($('proof').checked){
  const rect=(off,x,y)=>[off,off,x,y].map(fmt).join(' ')+' re S\n'
  content+='q 0.83 0.1 0.55 0.2 K '+rect(.1,W-.2,H-.2)+'0 0 0 0.42 K [3 3] 0 d '+rect(bleed,w,h)+'Q\n'
- const label=document.createElement('canvas'),long=bleed>=5
- const lines=long?[names[i]+'    尽刀尺寸 '+sizeText([w,h])+'     /     上机尺寸 '+sizeText([W,H])+'     /     单边出血 '+bleed+' mm     /     1:1']:
- [names[i]+'   1:1   单边出血 '+bleed+' mm','尽刀尺寸 '+sizeText([w,h]),'上机尺寸 '+sizeText([W,H])]
- const width=long?Math.min(160,W-6):Math.min(54,d+14)
- const height=long?Math.min(4,bleed-1.2):10
+ const label=document.createElement('canvas'),long=bleed>=5||(isCase&&bleed>=2)
+ const lines=long?[title+'    尽刀尺寸 '+sizeText([w,h])+'     /     上机尺寸 '+sizeText([W,H])+'     /     单边出血 '+bleed+' mm     /     1:1']:
+ [title+'   1:1   单边出血 '+bleed+' mm','尽刀尺寸 '+sizeText([w,h]),'上机尺寸 '+sizeText([W,H])]
+ const width=long?Math.min(170,W-6):isCase?Math.min(74,W-4):Math.min(54,d+14)
+ const height=long?Math.min(4,bleed*.8):10
  label.width=Math.ceil(width*20);label.height=Math.ceil(height*20)
  const g=label.getContext('2d'),lh=label.height/lines.length
  g.textBaseline='middle';g.font='600 '+Math.floor(lh*.78)+'px "Microsoft YaHei",sans-serif'
@@ -388,13 +509,13 @@ function pdf(ids){
  }
  for(const r of [0,1]){
  content+=r?'0 0.82 0.55 0 K [4 2] 0 d\n':'0.88 0.56 0 0 K [] 0 d\n'
- for(const [kind,x,y,a,b] of data[i])if(kind===r)content+=[fmt(x+bleed),fmt(y+bleed),'m',fmt(a+bleed),fmt(b+bleed),'l S\n'].join(' ')
+ for(const [kind,x,y,a,b] of paths)if(kind===r)content+=[fmt(x+bleed),fmt(y+bleed),'m',fmt(a+bleed),fmt(b+bleed),'l S\n'].join(' ')
  }
  const sheet='[0 0 '+fmt(W)+' '+fmt(H)+']',trim='['+[bleed,bleed,w+bleed,h+bleed].map(fmt).join(' ')+']'
  const body=stream('',content)
  pages.push(push('<< /Type /Page /Parent 2 0 R /MediaBox '+sheet+' /BleedBox '+sheet+' /TrimBox '+trim+' /Resources << /XObject << '+[...resources].join(' ')+' >> >> /Contents '+body+' 0 R >>')+' 0 R')
  }
- objects[2]=['<< /Type /Pages /Kids ['+pages.join(' ')+'] /Count '+ids.length+' >>']
+ objects[2]=['<< /Type /Pages /Kids ['+pages.join(' ')+'] /Count '+pages.length+' >>']
  const chunks=['%PDF-1.4\n'];let length=chunks[0].length,xref='xref\n0 '+objects.length+'\n0000000000 65535 f \n'
  for(let i=1;i<objects.length;i++){
  xref+=String(length).padStart(10,'0')+' 00000 n \n'
@@ -403,12 +524,16 @@ function pdf(ids){
  chunks.push(xref+'trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+length+'\n%%EOF\n')
  return new Blob(chunks,{type:'application/pdf'})
 }
-$('export').onclick=()=>{
+function download(all){
  if(!apply())return
- const a=document.createElement('a'),url=URL.createObjectURL(pdf(selected()))
- a.href=url;a.download='V10-'+['Set','Base','Lid'][part]+'-'+dims[part===2?1:0].slice(0,3).join('x')+'mm.pdf'
+ const a=document.createElement('a'),url=URL.createObjectURL(pdf(all))
+ a.href=url;a.download=all?'V10-All-5pages.pdf':'V10-'+(model?['','Case-10','Case-20H','Case-20V'][model]:['Set','Base','Lid'][part])+'-'+dims[part===2?1:0].slice(0,3).join('x')+'mm.pdf'
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
+$('export').onclick=()=>download(false)
+$('collection').onclick=()=>download(true)
 choose(1);apply()
 window.onresize=draw;update()
+if(typeof location!=='undefined'&&location.hash==='#case')switchModel(1)
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe($('stage'))
 </script></html>
