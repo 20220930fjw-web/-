@@ -74,7 +74,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 @media(max-width:960px){#family{order:3}#sceneTools small{display:none}#family button{font-size:13px}#board input{max-width:95px}}
 #sceneTools #publish,#publishBoard{background:#146a60;color:white}#persist{color:#116358}#sharePop{width:min(470px,94vw);padding:24px;border:0;border-radius:18px;color:#15305a}#sharePop::backdrop{background:#14284880}#sharePop input{padding:10px;border:1px solid #acbfd7;border-radius:6px;margin-bottom:12px}#sharePop p{line-height:1.7}#sharePop button{background:#eaf0fa;margin:3px}#sharePop #copyURL{background:#174dc3;color:white}
 </style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V12　/　带图分享</small></header>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V13　/　贴图拖动</small></header>
 <main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
@@ -97,6 +97,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <small id=faceHelp></small><div class=row><select id=piece aria-label="贴图部件"><option>地盒（底盒）</option><option selected>天盖（盒盖）</option></select><select id=panel aria-label="贴图位置"><option>主面</option><option>前侧</option><option>后侧</option><option>左侧</option><option>右侧</option></select></div>
 <input id=files hidden type=file multiple accept="image/png,image/jpeg,image/webp,image/svg+xml">
 <button id=upload>＋ 上传图标</button>
+<label style="flex-direction:row;align-items:center;font-size:13px"><input type=checkbox id=across style="width:auto">允许跨面拖动</label><small>直接拖动图标调整位置，拖空白处调整视角。跨面时可在同一部件的可贴图面之间移动。</small>
 <small>支持 PNG、JPG、WebP、SVG。选中图标后可切换贴图面。贴图自动保存在当前浏览器。分享当前盒型时会包含该款的全部贴图。</small>
 <small id=artmsg role=status></small>
 <div id=artcontrols hidden><select id=layers aria-label="切换图标"></select>
@@ -168,6 +169,7 @@ pose.forEach((_,j)=>{
 axes.forEach((_,j)=>$('step'+j).onclick=()=>{pose[j+3]+=15*sense();draw()})
 $('direction').onchange=()=>axes.forEach((label,j)=>$('step'+j).textContent=label+(sense()>0?' +15°':' −15°'))
 function draw(){
+ regions.length=0
  W=cv.clientWidth;H=cv.clientHeight;showTransform();let d=Math.min(devicePixelRatio,2)
  cv.width=W*d;cv.height=H*d;ctx.scale(d,d);ctx.translate(W/2+dx,H/2+dy+6)
  let t=+$('fold').value/100,u=+$('lift').value/100
@@ -199,6 +201,10 @@ function draw(){
  ctx.fillStyle='#fff2d9';ctx.fillRect(0,bevel,glue,Z-2*bevel)
  if(model>=4)ctx.translate(0,-extension(model,true,L,B,Z))
 }
+ for(let f=0;f<(model?4:5);f++){
+ const tmp={i,f,inner:inside,image:{width:1,height:1},mag:1,rot:0,px:0,py:0}
+ panelRegion(i,f,inside,plane(tmp),null)
+ }
  for(const a of art)if(a.i===i&&(model||!!a.inner===inside))stamp(a,plane(a))
  ctx.restore()
  if(model){
@@ -352,12 +358,12 @@ function renderBox(t,u){
  ctx.beginPath();pts.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()
  ctx.save()
  if(orig!==pts){ctx.clip();ctx.beginPath();orig.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
- let gr=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,cols[tone]);gr.addColorStop(1,"#"+cols[tone].slice(1).match(/../g).map(m=>Math.round(parseInt(m,16)*.89).toString(16).padStart(2,"0")).join(""));ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=.75/K;ctx.strokeStyle=ink[i][3]>75?'#ffffff40':'#16253c55';ctx.stroke();ctx.clip();surface(i,panelId,orig);ctx.restore()
+ let gr=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,cols[tone]);gr.addColorStop(1,"#"+cols[tone].slice(1).match(/../g).map(m=>Math.round(parseInt(m,16)*.89).toString(16).padStart(2,"0")).join(""));ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=.75/K;ctx.strokeStyle=ink[i][3]>75?'#ffffff40':'#16253c55';ctx.stroke();ctx.clip();surface(i,panelId,orig,pts);ctx.restore()
  }}
 function reset(){clearTransform();scale=1;dx=dy=0;yaw=-.53;pitch=(model||!part) ? .53:((part===2)!==inside?1.03:-1.03);draw()}
 let paused=0,elapsed=0;function stop(){paused=0;cancelAnimationFrame(run);run=0;$('play').textContent='▶ 折叠演示'}
 function update(){stop();$('bar').hidden=flat;$('lidctrl').hidden=$('closeBox').hidden=!!part
- $('hint').textContent=(flat?'拖动平移':'拖动旋转 · Shift 平移')+'　·　滚轮或双指缩放　·　双击复位'
+ $('hint').textContent=(flat?'拖图标定位 · 拖空白平移':'拖图标定位 · 拖空白旋转')+'　·　滚轮或双指缩放　·　双击复位'
  $('legend').innerHTML=flat?'<i></i>裁切线　<i></i>折痕线':'<span style="color:#ad8656">●</span> 底盒　<span style="color:#315cb7">●</span> 盒盖'
  $('note').textContent=flat?'绿框上机 · 灰框尽刀 / mm':'折叠示意 · 面板尺寸，不含纸厚'
  $('form').hidden=$('unroll').hidden=!model;refresh();faceUI();reset()}
@@ -373,15 +379,110 @@ $('closeBox').onclick=()=>{stop();$('lift').value=0;$('fold').value=100;draw()}
 $('play').onclick=()=>{if(run){cancelAnimationFrame(run);run=0;paused=elapsed; $("play").textContent="▶ 继续";return}let start=performance.now()-(paused||0);paused=0;$('play').textContent='Ⅱ 暂停'
  function tick(now){elapsed=now-start;let t=elapsed/1000,e=x=>50-50*Math.cos(pi*clamp(x,0,1));$('fold').value=e(t/3);$('lift').value=100-e((t-3)/2);draw();if(t<(part?3:5))run=requestAnimationFrame(tick);else stop()}run=requestAnimationFrame(tick)}
 function zoom(f){scale=clamp(scale*f,.3,9);draw()}
-let btn=$('zoom').children;btn[0].onclick=()=>zoom(1.2);btn[1].onclick=()=>zoom(1/1.2);btn[2].onclick=cv.ondblclick=reset
-cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
+let btn=$('zoom').children;btn[0].onclick=()=>zoom(1.2);btn[1].onclick=()=>zoom(1/1.2);btn[2].onclick=reset;cv.ondblclick=e=>{if(!hitAt(...pointerXY(e)))reset()}
+cv.onwheel=e=>{e.preventDefault();if(moving)return;zoom(Math.exp(-e.deltaY*.001))}
 let pts=new Map(),distance=()=>{let [a,b]=pts.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
-cv.onpointerdown=e=>{if(run)stop();cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
-cv.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return;let d=pts.size==2?distance():0;pts.set(e.pointerId,e);if(pts.size===2){if(d>0)return zoom(distance()/d);return}
- let x=e.clientX-a.clientX,y=e.clientY-a.clientY;if(flat){dx+=x;dy+=y}else if(e.shiftKey)nudge(x,y)
+// Keep hit regions in canvas pixels, in the same back-to-front order as the renderer.
+const regions=[]
+let moving=null,gesture=false
+function screenFrame(frame){
+ const {a,b,c,d,e,f}=ctx.getTransform(),[A,B,C,D,E,F]=frame
+ return [a*A+c*B,b*A+d*B,a*C+c*D,b*C+d*D,a*E+c*F+e,b*E+d*F+f]
+}
+function inversePoint([a,b,c,d,e,f],x,y){
+ const det=a*d-b*c
+ if(Math.abs(det)<1e-9)return null
+ return [((x-e)*d-(y-f)*c)/det,((y-f)*a-(x-e)*b)/det]
+}
+function panelRegion(i,f,inner,frame,poly){
+ const M=screenFrame(frame),hits=[]
+ for(const a of art)if(a.i===i&&a.f===f&&!!a.inner===inner)hits.push({a,uv:matrix(a,M)})
+ regions.push({i,f,inner,M,poly,hits})
+}
+function inPolygon(points,x,y){
+ let hit=false
+ for(let i=0,j=points.length-1;i<points.length;j=i++){
+ const [a,b]=points[i],[c,d]=points[j]
+ if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit
+ }
+ return hit
+}
+function regionAt(x,y){
+ for(let j=regions.length-1;j>=0;j--){
+ const r=regions[j]
+ if(r.poly){if(inPolygon(r.poly,x,y))return r;continue}
+ const p=inversePoint(r.M,x,y)
+ if(!p)continue
+ const {pw,ph}=layout({i:r.i,f:r.f,rot:0,mag:1,px:0,py:0,image:{width:1,height:1}})
+ if(p[0]>=0&&p[0]<=pw&&p[1]>=0&&p[1]<=ph)return r
+ }
+}
+function hitAt(x,y){
+ const region=regionAt(x,y)
+ if(!region?.M)return
+ let fallback
+ for(let j=region.hits.length-1;j>=0;j--){
+ const {a,uv}=region.hits[j],p=inversePoint(uv,x,y)
+ if(!p||p.some(n=>n<0||n>=1))continue
+ const match={a,region}
+ fallback??=match
+ const im=a.image
+ if(im.getContext('2d').getImageData(Math.floor(p[0]*im.width),Math.floor(p[1]*im.height),1,1).data[3]>10)return match
+ }
+ return fallback
+}
+function pointerXY(e){
+ const r=cv.getBoundingClientRect()
+ return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]
+}
+function selectDragged(a){
+ chosen=art.indexOf(a);inside=!!a.inner
+ $('layers').selectedIndex=chosen;$('piece').selectedIndex=a.i;$('panel').selectedIndex=a.f
+ sync()
+}
+function dragArtwork(e){
+ const {a,region,offset}=moving
+ const xy=pointerXY(e),over=$('across').checked?regionAt(...xy):null
+ if(over?.M&&over.i===a.i&&over.inner===!!a.inner&&over.f!==a.f){
+ a.f=over.f;moving.region=over;moving.offset=[0,0]
+ $('layers').options[chosen].textContent=(chosen+1)+' · '+names[a.i]+(model?'':a.inner?'内侧':'外侧')+' / '+(a.f||model?sides[a.f]:faceName(a.i,a.inner))+' · '+a.name
+ }
+ const local=inversePoint(moving.region.M,...xy)
+ if(!local)return
+ const {pw,ph,bw,bh}=layout(a)
+ const pos=(z,c,w)=>w<.0001?0:round(clamp(200*(z-c/2)/w,-100,100))
+ a.px=pos(local[0]-moving.offset[0],pw,pw-bw)
+ a.py=pos(local[1]-moving.offset[1],ph,ph-bh)
+ selectDragged(a);draw()
+}
+cv.onpointerdown=e=>{
+ if(run)stop()
+ cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)
+ if(pts.size>1){moving=null;gesture=true;return}
+ const xy=pointerXY(e),hit=!e.shiftKey&&e.button===0&&hitAt(...xy)
+ if(!hit)return
+ const {a,region}=hit,{x,y}=layout(a),p=inversePoint(region.M,...xy)
+ if(!p)return
+ moving={a,region,id:e.pointerId,offset:[p[0]-x,p[1]-y]}
+ selectDragged(a);cv.style.cursor='grabbing';draw()
+}
+cv.onpointermove=e=>{
+ let a=pts.get(e.pointerId)
+ if(!a){if(e.pointerType!=='touch')cv.style.cursor=!e.shiftKey&&hitAt(...pointerXY(e))?'move':'grab';return}
+ const d=pts.size===2?distance():0;pts.set(e.pointerId,e)
+ if(pts.size===2){if(d>0)zoom(distance()/d);return}
+ if(gesture)return
+ if(moving){if(moving.id===e.pointerId)dragArtwork(e);return}
+ const x=e.clientX-a.clientX,y=e.clientY-a.clientY
+ if(flat){dx+=x;dy+=y}else if(e.shiftKey)nudge(x,y)
  else{const factor=.009*180/pi*sense();pose[5]+=x*factor;pose[3]-=y*factor}
- draw()}
-cv.onlostpointercapture=cv.onpointercancel=e=>pts.delete(e.pointerId)
+ draw()
+}
+cv.onpointerup=cv.onlostpointercapture=cv.onpointercancel=e=>{
+ if(!pts.delete(e.pointerId))return
+ if(!pts.size)gesture=false
+ if(moving?.id===e.pointerId){moving=null;cv.style.cursor='grab';draw();saveDraft()}
+}
 const defaults=[[0,3,9,4],[63,44,0,16]],round=x=>+x.toFixed(4)
 let ink=defaults.map(v=>v.slice()),active=1,palettes=[]
 function choose(i){
@@ -534,21 +635,30 @@ function matrix(a,frame){
 function stamp(a,frame){
  const m=matrix(a,frame)
  if(Math.abs(m[0]*m[3]-m[1]*m[2])<1e-8)return
- ctx.save();ctx.transform(...m);ctx.drawImage(a.image,0,0,1,1);ctx.restore()
+ ctx.save();ctx.transform(...m);ctx.drawImage(a.image,0,0,1,1)
+ if(!renderTarget&&moving?.a===a){
+ const {a:A,b:B,c:C,d:D}=ctx.getTransform()
+ ctx.lineWidth=2/Math.max(1,Math.hypot(A,B),Math.hypot(C,D));ctx.setLineDash([]);ctx.strokeStyle='#2187ff';ctx.strokeRect(0,0,1,1)
+ }
+ ctx.restore()
 }
-function surface(i,f,orig){
- if(f==null)return
- for(const a of art)if(a.i===i&&a.f===f){
- const {pw,ph}=layout(a),rev=!model&&(f===2||f===4)
+function surface(i,f,orig,fragment){
+ let poly
+ if(!renderTarget){
+ const {a,b,c,d,e,f:ty}=ctx.getTransform()
+ poly=fragment.map(([x,y])=>[a*x+c*y+e,b*x+d*y+ty])
+ }
+ if(f==null){if(poly)regions.push({poly});return}
+ const {pw,ph}=layout({i,f,image:{width:1,height:1},rot:0,mag:1,px:0,py:0}),rev=!model&&(f===2||f===4)
  const o=orig[rev?1:0],x=orig[rev?0:1],y=orig[rev?2:3]
  const frame=[(x[0]-o[0])/pw,(x[1]-o[1])/pw,(y[0]-o[0])/ph,(y[1]-o[1])/ph,o[0],o[1]]
- if(!model){
  const det=frame[0]*frame[3]-frame[1]*frame[2]
- if(Math.abs(det)<1e-9||((det>0)!==!!i)!==!!a.inner)continue
- if(det<0)flipFrame(frame,ph)
- }
- stamp(a,frame)
- }}
+ if(Math.abs(det)<1e-9)return
+ const inner=!model&&((det>0)!==!!i)
+ if(!model&&det<0)flipFrame(frame,ph)
+ if(poly)panelRegion(i,f,inner,frame,poly)
+ for(const a of art)if(a.i===i&&a.f===f&&!!a.inner===inner)stamp(a,frame)
+}
 function faceName(i,inner){
  return i?(inner?'天盖内面':'盒顶外面'):(inner?'地盒内底':'盒底外面')
 }
