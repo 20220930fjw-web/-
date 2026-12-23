@@ -77,8 +77,8 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #flipTools button[aria-pressed=true]{background:#e0ebff;border-color:#719cf2;color:#124ebc}
 #flipTools button:hover{border-color:#719cf2}
 </style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V15　/　贴图翻转</small></header>
-<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V15　/　网页分享</small></header>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
 <div id=poseBody><div id=orient><svg viewBox="-38 -38 76 76" aria-label="三维坐标方向" width="69" height="69"><g color="#dc4560"><line id="axis0" stroke="currentColor" stroke-width="2"/><g id="tip0"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">X</text></g></g><g color="#229b68"><line id="axis1" stroke="currentColor" stroke-width="2"/><g id="tip1"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Y</text></g></g><g color="#235dce"><line id="axis2" stroke="currentColor" stroke-width="2"/><g id="tip2"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Z</text></g></g><circle r="2.5" fill="#29405f"/></svg><small>拖动旋转<br>Shift + 拖动平移</small></div>
@@ -126,7 +126,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <div class=tools10><select aria-label="选中盒子" id=boxItems></select><button id=arrange>自动排列</button><button id=upBox>置顶</button><button id=dupBox>复制</button><button id=delBox>移除</button>
 <label>旋转<input id=spin type=range min=-180 max=180><output id=angle10></output></label><label>大小<input id=ratio type=range min=10 max=160><output id=ratio10></output></label></div>
 <small>拖动盒子移动位置，滚轮缩放。加入时保存当前款式和贴图，后续编辑不影响已摆放的盒子。画面为自由比例示意。</small></dialog>
-<dialog id=sharePop><strong>分享设计</strong><p id=shareMsg></p><input id=shareAddress aria-label="设计链接" readonly hidden><button id=copyURL hidden>复制链接</button><button id=dismiss>关闭</button></dialog>
+<dialog id=sharePop><strong>分享设计</strong><p id=shareMsg></p><input id=shareAddress aria-label="设计链接" readonly hidden><button id=copyURL hidden>复制链接</button><button id=previewLink hidden>试开链接</button><button id=dismiss>关闭</button></dialog>
 <script id="v12data" type="application/json">{}</script>
 <script>
 const embedded=document.getElementById('v12data')
@@ -1017,7 +1017,65 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe($(
 
 const imageCache=new WeakMap()
 const snapshotPath=/^\/v\/[0-9a-f]{48}$/.test(location.pathname)
-const draftKey=snapshotPath?location.pathname:location.protocol==='file:'?location.pathname+embedded.textContent.slice(0,75):location.pathname
+const fragmentPrefix='#v15='
+const shared=location.hash.startsWith(fragmentPrefix)
+const maxPayload=1500000
+function base64url(bytes){
+ let s=''
+ for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ return btoa(s).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+async function encodeLink(p){
+ const text=JSON.stringify(p)
+ if(text.length>16000000)return ''
+ const stream=new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))
+ const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+ return bytes.length>maxPayload*.75?'':base64url(bytes)
+}
+async function readLink(code){
+ if(!code||code.length>maxPayload||!/^[A-Za-z0-9_-]+$/.test(code))throw Error('链接不完整')
+ const input=Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const reader=new Blob([input]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
+ let size=0;const chunks=[]
+ while(true){
+ const {done,value}=await reader.read()
+ if(done)break
+ size+=value.length
+ if(size>20000000){await reader.cancel();throw Error('数据超出范围')}
+ chunks.push(value)
+ }
+ const p=JSON.parse(await new Blob(chunks).text())
+ const ok=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+ const nums=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<=1000000)
+ if(p.version!==12||!['board','one'].includes(p.scope)||!ok(p.model,8)||!Array.isArray(p.models)||p.models.length!==9||!Array.isArray(p.boxes)||p.boxes.length>40||!Array.isArray(p.images)||p.images.length>100||!nums(p.pose,6)||!nums([p.scale,p.dx,p.dy,p.yaw,p.pitch],5))throw Error('设计数据不完整')
+ if(p.scope==='one'&&!p.models[p.model])throw Error('缺少当前设计')
+ function check(d,m){
+ if(!ok(m,8)||!ok(d.part,2)||!Array.isArray(d.art)||d.art.length>250||!Array.isArray(d.ink)||d.ink.length!==2||!d.ink.every(c=>nums(c,4)))throw Error('盒型数据异常')
+ for(const a of d.art){
+ if(!ok(a.i,m?0:1)||!ok(a.f,m?3:4)||!ok(a.rot,3)||!ok(a.image,p.images.length-1)||!nums([a.mag,a.px,a.py],3)||typeof a.name!=='string')throw Error('贴图数据异常')
+ }
+ }
+ p.models.forEach((d,m)=>{if(d){check(d,m);if(!nums(d.size,3)||d.size.some(x=>x<=0)||!ok(d.active,1))throw Error('尺寸数据异常')}})
+ for(const b of p.boxes){
+ check(b,b.model)
+ if(!Array.isArray(b.dims)||b.dims.length!==2||!b.dims.every(v=>nums(v,5))||!nums(b.rotation,3)||!nums([b.x,b.y,b.size,b.spin,b.pitch,b.yaw],6))throw Error('摆放数据异常')
+ delete b.buffer;delete b.drawn
+ }
+ let area=0
+ for(const img of p.images){
+ if(typeof img!=='string'||!/^data:image\/(png|webp);base64,/.test(img))throw Error('不支持的图片')
+ if(img.startsWith('data:image/png;')){
+ const raw=atob(img.split(',')[1].slice(0,32)),view=new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer)
+ const w=view.getUint32(16),h=view.getUint32(20)
+ if(w>4096||h>4096)throw Error('图片过大')
+ area+=w*h
+ }
+ }
+ if(area>80000000)throw Error('贴图像素过多')
+ return p
+}
+
+const draftKey=shared?'shared:'+location.hash:snapshotPath?location.pathname:location.protocol==='file:'?location.pathname+embedded.textContent.slice(0,75):location.pathname
 let ready=false,db=null,saveTimer=0,revision=0
 function pack(scope){
  remember()
@@ -1038,8 +1096,9 @@ async function unpack(p){
  if(!p||p.version!==12)throw Error('无法识别的设计版本')
  const images=[]
  for(const png of p.images){
- if(!png.startsWith('data:image/png;base64,'))throw Error('图片格式错误')
+ if(!/^data:image\/(png|webp);base64,/.test(png))throw Error('图片格式错误')
  const img=new Image();img.src=png;await img.decode()
+ if(img.naturalWidth>4096||img.naturalHeight>4096)throw Error('图片过大')
  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight
  canvas.getContext('2d').drawImage(img,0,0)
  imageCache.set(canvas,png);images.push(canvas)
@@ -1091,21 +1150,65 @@ $('board').addEventListener('close',scheduleSave)
 window.addEventListener('pagehide',()=>{if(saveTimer)saveDraft()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)saveDraft()})
 function message(text,url=''){
- $('shareMsg').textContent=text;$('shareAddress').value=url
+ shareResult=url;$('previewLink').hidden=!url;$('shareMsg').textContent=text;$('shareAddress').value=url
  $('shareAddress').hidden=$('copyURL').hidden=!url;$('copyURL').textContent='复制链接'
  if(!$('sharePop').open)$('sharePop').showModal()
 }
+$('previewLink').onclick=()=>{if(shareResult.startsWith('https://'))window.open(shareResult,'_blank','noopener,noreferrer')}
 $('dismiss').onclick=()=>$('sharePop').close()
 $('copyURL').onclick=async()=>{
  try{await navigator.clipboard.writeText($('shareAddress').value);$('copyURL').textContent='已复制'}
  catch{$('shareAddress').select();$('copyURL').textContent='请手动复制'}
 }
+let shareResult=''
+async function makeLink(p){
+ message('正在生成带贴图的分享链接…')
+ const compact={...p,images:p.images.slice()}
+ let code=await encodeLink(p),preview=false
+ if(!code||code.length>12000){
+ const originals=await Promise.all(p.images.map(async src=>{const img=new Image();img.src=src;await img.decode();return img}))
+ for(const limit of [1024,512,256]){
+ compact.images=originals.map((img,j)=>{
+ const k=Math.min(1,limit/Math.max(img.naturalWidth,img.naturalHeight))
+ const canvas=document.createElement('canvas')
+ canvas.width=Math.max(1,Math.round(img.naturalWidth*k));canvas.height=Math.max(1,Math.round(img.naturalHeight*k))
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+ const web=canvas.toDataURL('image/webp',.88)
+ return web.length<p.images[j].length?web:p.images[j]
+ })
+ const candidate=await encodeLink(compact)
+ if(candidate&&(!code||candidate.length<code.length)){code=candidate;preview=true}
+ if(code&&code.length<=12000)break
+ }
+ }
+ if(!code)throw Error('图片太多，链接过长。')
+ await readLink(code)
+ const link=location.origin+location.pathname+fragmentPrefix+code
+ message((p.scope==='board'?'整组摆放':'当前盒型')+'已打包。任何获得链接的人都能查看这份副本。'+(preview?'链接中的贴图已压缩，仅供预览。':'')+(link.length>2000?' 链接较长，聊天软件可能截断。可先试开，或发送带图网页。':''),link)
+}
+function previousDraft(){
+ if(!db||shared||snapshotPath||location.protocol==='file:')return
+ const path='/20220930fjw-web/-/ee1cf4b71583bb36a7c1d696351ebab824800a36/index.html'
+ if(location.pathname===path)return
+ const q=db.transaction('drafts').objectStore('drafts').get(path)
+ q.onsuccess=()=>{
+ if(!q.result)return
+ $('oldDraft').hidden=false
+ $('oldDraft').onclick=async()=>{
+ if(!confirm('读取原 V15 最近保存的设计并替换当前工作区？原 V15 草稿会保留。'))return
+ try{stop();await unpack(q.result);saveDraft()}catch{message('读取失败，请在原版下载带图网页。')}
+ }
+ }
+}
+
 async function shareDesign(scope,offline){
  if(scope==='board'&&!items.length)return message('请先加入至少一个盒型。')
  if(!apply())return message('请先修正尺寸或颜色输入。')
  stop();saveDraft()
  try{
- const json=JSON.stringify(pack(scope))
+ const design=pack(scope)
+ if(!offline&&location.protocol==='https:'&&!snapshotPath)return await makeLink(design)
+ const json=JSON.stringify(design)
  if(offline){
  const start=originalPage.indexOf('>',originalPage.indexOf('<script id="v12data"'))+1
  const end=originalPage.indexOf('</scr'+'ipt>',start)
@@ -1131,17 +1234,19 @@ async function startDesign(){
  try{
  const draft=await drafts().catch(()=>null)
  let p=draft
- if(!p&&snapshotPath){
+ if(!p&&shared)p=await readLink(location.hash.slice(fragmentPrefix.length))
+ else if(!p&&snapshotPath){
  const response=await fetch(location.pathname+'.json',{cache:'no-store'})
  if(!response.ok)throw Error('分享数据不可用')
  p=await response.json()
  }else if(!p&&embedded.textContent.length>2)p=JSON.parse(embedded.textContent)
  if(p)await unpack(p)
  $('persist').textContent=!db?'无法自动保存，请下载备份':draft?'已恢复本机副本':p?'已载入分享设计，编辑仅影响本机':'自动保存已启用'
- ready=true
- }catch(e){message('未能载入设计，请刷新重试。'+e.message)}
+ ready=true;previousDraft()
+ }catch(e){message('未能载入设计，请确认链接完整或索取带图网页。'+e.message)}
  finally{document.body.inert=false}
 }
 startDesign()
+window.addEventListener('hashchange',()=>{if(shared||location.hash.startsWith(fragmentPrefix))location.reload()})
 
 </script></html>
