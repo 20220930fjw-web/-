@@ -91,6 +91,9 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <aside>
 <section><div class=row><strong><span id=dimTitle>底盒尺寸</span> <small>mm</small></strong><button id=restore>恢复默认</button></div>
 <div class=row><label>长<input id=d0 type=number required min=35 max=1200 step=0.1 value=250></label><label>宽<input id=d1 type=number required min=35 max=1200 step=0.1 value=88></label><label>高<input id=d2 type=number required min=20 max=500 step=0.1 value=73></label></div>
+<div id=lidFields style="margin-top:12px">
+<div class=row><strong>盒盖尺寸 <small>mm</small></strong><button id=fitLid title="按当前底盒长宽各加 5.7 mm，高加 2 mm，仅应用一次">按底盒配盖</button></div>
+<div class=row><label>长<input id=lid0 type=number required min=35 max=1205.7 step=0.1 value=255.7></label><label>宽<input id=lid1 type=number required min=35 max=1205.7 step=0.1 value=93.7></label><label>高<input id=lid2 type=number required min=20 max=502 step=0.1 value=75></label></div></div>
 <div hidden id=caseFields>
 <label>内粘口 / mm <input id=glue type=number required min=1 max=100 step=0.1 value=15></label>
 <label>粘口倒角 / mm <input id=bevel type=number required min=0 max=100 step=0.01 value=2.99></label>
@@ -289,9 +292,9 @@ function renderBox(t,u){
  const e=pi/2*Math.min(1,t*1.6),ox=Math.min(1.2,glue*.08)*Math.sin(e),tx=ox-glue*Math.cos(e),ty=-glue*Math.sin(e)
  wall([[ox,0,0],[tx,ty,bevel],[tx,ty,Z-bevel],[ox,0,Z]],5)
  }else for(let i of selected()){
- let [w,h,r]=dims[i],sign=i?-1:1,base=part?0:i?dims[1][2]+1+Math.max(u,Math.min(1,(1-t)*8))*Math.max(30,dims[1][2]*2.13)*Math.min(1,t*5):0
+ let [w,h,r]=dims[i],sign=i?-1:1,base=part?0:i?Math.max(dims[0][2],dims[1][2])+1+Math.max(u,Math.min(1,(1-t)*8))*Math.max(30,Math.max(dims[0][2],dims[1][2])*2.13)*Math.min(1,t*5):0
  function face(points,tone,panelId){
- let pts=points.map(([x,y,z])=>project([x,y+(part?0:(i?-1:1)*(dims[1][4]/2+12)*(1-t)),base+sign*z]))
+ let pts=points.map(([x,y,z])=>project([x,y+(part?0:(i?-1:1)*((dims[1][4]+dims[0][4])/4+12)*(1-t)),base+sign*z]))
  faces.push({pts,tone,i,panelId,orig:pts})}
  let a=w/2,b=h/2
  const phase=(start,end)=>pi/4*(1-Math.cos(pi*clamp((t-start)/(end-start),0,1)))
@@ -503,7 +506,7 @@ function refresh(){
  return colors})
  if(!flat)$('legend').innerHTML=palettes.map((p,i)=>'<span style="color:'+p[0]+';text-shadow:0 0 1px #123">●</span> '+(i?'盒盖':'底盒')).join('　')
  $('export').textContent='下载刀版 PDF · '+['组合 2 页','底盒','盒盖'][part]
- $('cap').textContent='盒盖 '+dims[1].slice(0,3).join(' × ')+' mm'
+ $('cap').textContent=dims[1][0]<=dims[0][0]||dims[1][1]<=dims[0][1]?'注意：盒盖长或宽未超过底盒，可能无法套合。':'两组尺寸独立。按底盒配盖仅计算一次，长宽各加 5.7 mm，高加 2 mm。'
  if(model){
  $('cap').textContent='展开宽度 = 2 ×（长 + 宽）+ 内粘口。围箱上下开口，无顶底盖。'+(bleed<2?' 当前出血不足 2 mm，标注会进入净尺寸，生产请关闭标注。':'')
  $('export').textContent='下载刀版 PDF · '+(model>=4?titles[model]:titles[model].split(' · ')[1])
@@ -556,15 +559,19 @@ function carton(L,B,H){
  }
  return {dim:[L,B,H,round(width),round(bottom+H+top)],lines}
 }
-function resizeBox(L,B,D){
+function fittedLid(size){return size.map((v,i)=>round(v+(i===2?2:5.7)))}
+const lidInputs=[0,1,2].map(i=>$('lid'+i))
+function setLid(values){lidInputs.forEach((e,i)=>e.value=values[i])}
+function resizeBox(L,B,D,lid=fittedLid([L,B,D])){
  if(model){
  const box=model>=4?carton(L,B,D):sleeve(L,B,D,glue,bevel)
  dims[0]=box.dim;data=[box.lines];return
  }
  data=template.map((lines,i)=>{
- const orig=[250+5.7*i,88+5.7*i],rim=90+2*i,delta=D-73
- const face=[round(L+i*5.7),round(B+i*5.7)]
- dims[i]=[...face,round(D+2*i),...face.map(v=>round(v+2*(rim+delta)))].map(round)
+ const [length,width,height]=i?lid:[L,B,D]
+ const orig=[250+5.7*i,88+5.7*i],rim=90+2*i,delta=height-(73+2*i)
+ const face=[length,width]
+ dims[i]=[...face,height,...face.map(v=>round(v+2*(rim+delta)))].map(round)
  // Move the corner details intact. Only the uninterrupted wall spans stretch.
  function map(x,axis){
  const old=orig[axis]+2*rim,far=x>old/2,s=far?old-x:x
@@ -577,6 +584,7 @@ function resizeBox(L,B,D){
 function apply(){
  const inputs=[0,1,2].map(j=>$('d'+j)),channels=[0,1,2,3].map(j=>$('n'+j))
  let msg=inputs.some(e=>!e.validity.valid)?'长宽 35–1200 mm，高 20–500 mm，可填一位小数。':channels.some(e=>!e.validity.valid)?'CMYK 请输入 0–100 的整数。':''
+ if(!model&&lidInputs.some(e=>!e.validity.valid))msg='盒盖长宽 35–1205.7 mm，高 20–502 mm，可填一位小数。'
  if(!$('margin').validity.valid)msg='单边出血范围为 0–100 mm，可填一位小数。'
  if(model&&!msg){
  if(model>=4&&+inputs[0].value<+inputs[1].value)msg='该款要求长边不小于宽边，请调换长宽。'
@@ -588,9 +596,15 @@ function apply(){
  if(msg)return false
  bleed=+$("margin").value
  if(model){glue=+$('glue').value;bevel=+$('bevel').value}
- resizeBox(...inputs.map(e=>+e.value))
+ resizeBox(...inputs.map(e=>+e.value),model?undefined:lidInputs.map(e=>+e.value))
  ink[active]=channels.map(e=>+e.value)
  refresh();measure();draw();return true
+}
+for(const e of lidInputs)e.oninput=()=>{scale=1;dx=dy=0;apply()}
+$('fitLid').onclick=()=>{
+ const inputs=[0,1,2].map(i=>$('d'+i))
+ if(inputs.every(e=>e.validity.valid))setLid(fittedLid(inputs.map(e=>+e.value)))
+ apply()
 }
 for(let i=0;i<3;i++)$('d'+i).oninput=()=>{scale=1;dx=dy=0;apply()}
 for(let i=0;i<4;i++)for(let key of ['r','n'])$(key+i).oninput=e=>{
@@ -598,7 +612,7 @@ for(let i=0;i<4;i++)for(let key of ['r','n'])$(key+i).oninput=e=>{
  apply()
 }
 for(let i=0;i<2;i++)$('pick'+i).onclick=()=>{choose(i);if(part&&!model) $('parts').children[i+1].click();apply()}
-$('restore').onclick=()=>{$('margin').value=10;$('glue').value=15;$('bevel').value=model===3?5.69:2.99;presets[model].forEach((v,i)=>$('d'+i).value=v);ink=initialInk(model);choose(active);apply();update()}
+$('restore').onclick=()=>{if(!model)setLid(fittedLid(presets[0]));$('margin').value=10;$('glue').value=15;$('bevel').value=model===3?5.69:2.99;presets[model].forEach((v,i)=>$('d'+i).value=v);ink=initialInk(model);choose(active);apply();update()}
 let bleed=10,chosen=-1
 let art=[],names=['底盒','盒盖'],sides=['主面','前侧','后侧','左侧','右侧']
 const press=i=>dims[i].slice(3).map(x=>round(x+2*bleed)),sizeText=d=>d.join(' × ')+' mm'
@@ -777,7 +791,7 @@ $('margin').oninput=()=>{scale=1;dx=dy=0;apply()}
 function initialInk(m){return m?[[[0,20,43,18],[0,14,35,13],[73,42,0,14],[0,62,48,2],[70,0,34,17]][m-4]?.slice()||[0,19,43,17],[0,0,0,0]]:defaults.map(v=>v.slice())}
 const designs=presets.map((size,m)=>({size,ink:initialInk(m),art:[],chosen:-1,part:m?1:0,active:m?0:1,bleed:10,glue:15,bevel:m===3?5.69:2.99,fold:100,lift:56,piece:m?0:1,panel:0}))
 function remember(){
- designs[model]={inside,size:dims[0].slice(0,3),ink,art,chosen,part,active,bleed,glue,bevel,fold:$('fold').value,lift:$('lift').value,piece:$('piece').selectedIndex,panel:$('panel').selectedIndex}
+ designs[model]={inside,size:dims[0].slice(0,3),lidSize:model?undefined:dims[1].slice(0,3),ink,art,chosen,part,active,bleed,glue,bevel,fold:$('fold').value,lift:$('lift').value,piece:$('piece').selectedIndex,panel:$('panel').selectedIndex}
 }
 function markSet(id,n){
  Array.from($(id).children).forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',String(j===n))})
@@ -803,6 +817,8 @@ function switchModel(m,restoring=false){
  $('layers').selectedIndex=chosen
  if(art[chosen]){$('panel').selectedIndex=art[chosen].f;$('piece').selectedIndex=art[chosen].i}
  $('artmsg').textContent=''
+ $('lidFields').hidden=!!m
+ if(!m)setLid(design.lidSize||fittedLid(design.size))
  design.size.forEach((v,i)=>$('d'+i).value=v)
  for(const id of ['fold','lift','glue','bevel'])$(id).value=design[id]
  $('margin').value=bleed
@@ -827,7 +843,7 @@ function sheets(all){
  for(const m of all?presets.map((_,i)=>i):[model]){
  const design=designs[m]
  model=m;art=design.art;glue=design.glue;bevel=design.bevel;bleed=design.bleed
- resizeBox(...design.size)
+ resizeBox(...design.size,design.lidSize)
  for(const i of all?(m?[0]:[0,1]):selected()){
  for(const inner of [false,true]){
  const marks=art.filter(a=>a.i===i&&!!a.inner===inner)
@@ -1055,7 +1071,7 @@ async function readLink(code){
  if(!ok(a.i,m?0:1)||!ok(a.f,m?3:4)||!ok(a.rot,3)||!ok(a.image,p.images.length-1)||!nums([a.mag,a.px,a.py],3)||typeof a.name!=='string')throw Error('贴图数据异常')
  }
  }
- p.models.forEach((d,m)=>{if(d){check(d,m);if(!nums(d.size,3)||d.size.some(x=>x<=0)||!ok(d.active,1))throw Error('尺寸数据异常')}})
+ p.models.forEach((d,m)=>{if(d){check(d,m);if((d.lidSize!==undefined&&(!nums(d.lidSize,3)||d.lidSize.some((x,i)=>x<(i===2?20:35)||x>(i===2?502:1205.7))))||!nums(d.size,3)||d.size.some(x=>x<=0)||!ok(d.active,1))throw Error('尺寸数据异常')}})
  for(const b of p.boxes){
  check(b,b.model)
  if(!Array.isArray(b.dims)||b.dims.length!==2||!b.dims.every(v=>nums(v,5))||!nums(b.rotation,3)||!nums([b.x,b.y,b.size,b.spin,b.pitch,b.yaw],6))throw Error('摆放数据异常')
@@ -1186,13 +1202,13 @@ async function makeLink(p){
  const link=location.origin+location.pathname+fragmentPrefix+code
  message((p.scope==='board'?'整组摆放':'当前盒型')+'已打包。任何获得链接的人都能查看这份副本。'+(preview?'链接中的贴图已压缩，仅供预览。':'')+(link.length>2000?' 链接较长，聊天软件可能截断。可先试开，或发送带图网页。':''),link)
 }
-function previousDraft(){
+function previousDraft(older=false){
  if(!db||shared||snapshotPath||location.protocol==='file:')return
- const path='/20220930fjw-web/-/ee1cf4b71583bb36a7c1d696351ebab824800a36/index.html'
+ const path=older?'/20220930fjw-web/-/ee1cf4b71583bb36a7c1d696351ebab824800a36/index.html':'/20220930fjw-web/-/3c73bfca7292a66d1a6d5dbd47403f8ef63b219d/index.html'
  if(location.pathname===path)return
  const q=db.transaction('drafts').objectStore('drafts').get(path)
  q.onsuccess=()=>{
- if(!q.result)return
+ if(!q.result){if(!older)previousDraft(true);return}
  $('oldDraft').hidden=false
  $('oldDraft').onclick=async()=>{
  if(!confirm('读取原 V15 最近保存的设计并替换当前工作区？原 V15 草稿会保留。'))return
