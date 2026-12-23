@@ -42,10 +42,33 @@ header{gap:16px}#family{margin-left:14px}#family .on{color:white;background:#174
 #collection{color:#174dc3;background:#e9f0ff;padding:12px}
 #collection:hover{background:#dce8ff}#family button,#variants button{white-space:nowrap}
 @media(max-width:700px){header{gap:8px;padding:0 10px}header small{display:none}#family{margin-left:auto}#family button{padding:7px 12px}#variants{flex:1}#variants button{flex:1;padding:6px 4px;font-size:12px}header strong{font-size:15px}}
-#printSide button{flex:1}#printSide .on{background:#174dc3;color:white}#faceHelp{color:#2756a6}#moveSide{color:#174dc3}#printSide{width:100%}</style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button></div><small>V8　/　图文与刀版</small></header>
+#printSide button{flex:1}#printSide .on{background:#174dc3;color:white}#faceHelp{color:#2756a6}#moveSide{color:#174dc3}#printSide{width:100%}
+#transformBox{position:absolute;right:12px;top:12px;z-index:2;background:#fffffff5;border:1px solid #d5dfed;border-radius:13px;box-shadow:0 4px 18px #23395b12;max-height:calc(100% - 24px);overflow:auto;font-size:13px}
+#togglePose{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;color:#15305a;font-weight:650;padding:9px 12px}
+#poseBody{width:188px;padding:0 11px 10px;border-top:1px solid #e5ebf3}
+.poseHead{display:flex;align-items:center;justify-content:space-between;margin:9px 0 5px;font-weight:600}
+.poseHead small{font-size:11px;font-weight:400}
+.axisRow{display:grid;grid-template-columns:16px minmax(0,1fr) 22px;gap:5px;min-width:0;text-align:center;margin:3px 0}
+.axisRow span:first-child{font-weight:700}.axisRow span:last-child{font-size:11px;color:#617797}
+#poseBody input{padding:4px 6px;font-size:13px;border-radius:6px;text-align:right;font-variant-numeric:tabular-nums}
+#direction,#clearPose{margin-top:7px;width:100%;font:inherit;color:#194faa;padding:6px;border-radius:7px;background:#edf3ff;border:0}
+#steps{display:flex;gap:3px;margin-top:6px}#steps button{flex:1;padding:6px 0;font-size:11px;background:#f0f4fa;white-space:nowrap}
+#steps button:hover,#clearPose:hover{background:#d8e6ff}
+#transformBox:not([hidden])~#zoom{top:auto;bottom:38px;right:12px;display:flex}
+#transformBox:not([hidden]):has(#togglePose[aria-expanded=true])~#zoom{right:214px}
+@media(max-width:680px){#transformBox{top:6px;right:6px;max-height:calc(100% - 12px)}#transformBox:not([hidden])~#zoom{bottom:30px;right:6px}#transformBox:not([hidden]):has(#togglePose[aria-expanded=true])~#zoom{right:auto;left:6px}#togglePose{padding:6px 10px}#hint{font-size:10px}}
+#orient{display:flex;align-items:center;gap:6px}#orient small{font-size:11px;line-height:1.8}#orient+.poseHead{margin-top:0}#poseBody{padding-top:4px}
+@media(max-height:700px),(max-width:680px){#orient{display:none}#orient+.poseHead{margin-top:6px}}
+</style>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button></div><small>V9　/　图文与刀版</small></header>
 <main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav>
-<div id=stage><canvas></canvas><div id=size></div><div id=zoom><button title="放大">＋</button><button title="缩小">−</button><button title="复位视角">↺</button></div><small id=hint></small></div>
+<div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
+<button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
+<div id=poseBody><div id=orient><svg viewBox="-38 -38 76 76" aria-label="三维坐标方向" width="69" height="69"><g color="#dc4560"><line id="axis0" stroke="currentColor" stroke-width="2"/><g id="tip0"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">X</text></g></g><g color="#229b68"><line id="axis1" stroke="currentColor" stroke-width="2"/><g id="tip1"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Y</text></g></g><g color="#235dce"><line id="axis2" stroke="currentColor" stroke-width="2"/><g id="tip2"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Z</text></g></g><circle r="2.5" fill="#29405f"/></svg><small>拖动旋转<br>Shift + 拖动平移</small></div>
+<div class=poseHead>位置<small>mm</small></div><label class=axisRow><span style="color:#c33851">X</span><input id=pose0 type=number step="0.1" value=0 aria-label="位置 X"><span>mm</span></label><label class=axisRow><span style="color:#13805a">Y</span><input id=pose1 type=number step="0.1" value=0 aria-label="位置 Y"><span>mm</span></label><label class=axisRow><span style="color:#205bc5">Z</span><input id=pose2 type=number step="0.1" value=0 aria-label="位置 Z"><span>mm</span></label><div class=poseHead>旋转<small>XYZ 欧拉角</small></div><label class=axisRow><span style="color:#c33851">X</span><input id=pose3 type=number step="1" value=0 aria-label="旋转 X"><span>°</span></label><label class=axisRow><span style="color:#13805a">Y</span><input id=pose4 type=number step="1" value=0 aria-label="旋转 Y"><span>°</span></label><label class=axisRow><span style="color:#205bc5">Z</span><input id=pose5 type=number step="1" value=0 aria-label="旋转 Z"><span>°</span></label>
+<select id=direction aria-label="旋转方式"><option value="1" selected>正向旋转</option><option value="-1">反向旋转</option></select>
+<div id=steps><button id=step0>X +15°</button><button id=step1>Y +15°</button><button id=step2>Z +15°</button></div>
+<button id=clearPose>重置变换</button></div></div><div id=zoom><button title="放大">＋</button><button title="缩小">−</button><button title="复位视角">↺</button></div><small id=hint></small></div>
 <footer id=bar><button id=play>▶ 折叠演示</button><label>折叠<input id=fold type=range value=100><output id=fo></output></label><label id=lidctrl>开盖<input id=lift type=range value=56><output id=lo></output></label><button id=closeBox>合盖</button><button hidden id=unroll>完全展开</button><button hidden id=form>成型</button></footer>
 <div class=row><small id=legend></small><small id=note></small></div></div>
 <aside>
@@ -86,8 +109,42 @@ const presets=[[250,88,73],[390,272,208],[515,390,208],[390,272,396]]
 const titles=['天地盒','防爆箱 · 10 台装','防爆箱 · 20 台横装','防爆箱 · 20 台竖装']
 let data=template,part=0,flat=false,yaw=-.53,pitch=.53,scale=1,dx=0,dy=0,run=0,W,H
 const selected=()=>part?[part-1]:[0,1],pi=Math.PI,clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
+const pose=[0,0,0,0,0,0],axes=['X','Y','Z']
+let expanded=undefined,pxPerMM=1
+const sense=()=>$('direction').value==='-1'?-1:1
+function clearTransform(){pose.fill(0)}
+function showTransform(){
+ if(expanded===undefined&&W>0)expanded=W>=740&&H>=420
+ $('transformBox').hidden=flat
+ $('poseBody').hidden=!expanded
+ $('togglePose').setAttribute('aria-expanded',String(!!expanded))
+ $('arrow').textContent=expanded?'⌃':'⌄'
+ pose.forEach((v,j)=>{const el=$('pose'+j);if(document.activeElement!==el)el.value=+v.toFixed(3)})
+}
+function rotateXYZ([x,y,z],angles){
+ const [[cx,sx],[cy,sy],[cz,sz]]=angles
+ const y1=cx*y-sx*z,z1=sx*y+cx*z
+ const x2=cy*x+sy*z1,z2=cy*z1-sy*x
+ return [cz*x2-sz*y1,sz*x2+cz*y1,z2]
+}
+function nudge(x,y){
+ const a=x/pxPerMM,b=y/pxPerMM*Math.sin(pitch)
+ pose[0]+=Math.cos(yaw)*a+Math.sin(yaw)*b
+ pose[1]+=-Math.sin(yaw)*a+Math.cos(yaw)*b
+ pose[2]-=y/pxPerMM*Math.cos(pitch)
+}
+$('togglePose').onclick=()=>{expanded=!expanded;draw()}
+$('clearPose').onclick=()=>{clearTransform();dx=dy=0;draw()}
+pose.forEach((_,j)=>{
+ const el=$('pose'+j)
+ el.oninput=()=>{if(el.value!==''&&Number.isFinite(+el.value)){pose[j]=clamp(+el.value,-1e6,1e6);draw()}}
+ el.onchange=el.onblur=()=>{el.value=+pose[j].toFixed(3)}
+ el.onkeydown=e=>{if(e.key==='Enter')el.blur()}
+})
+axes.forEach((_,j)=>$('step'+j).onclick=()=>{pose[j+3]+=15*sense();draw()})
+$('direction').onchange=()=>axes.forEach((label,j)=>$('step'+j).textContent=label+(sense()>0?' +15°':' −15°'))
 function draw(){
- W=cv.clientWidth;H=cv.clientHeight;let d=Math.min(devicePixelRatio,2)
+ W=cv.clientWidth;H=cv.clientHeight;showTransform();let d=Math.min(devicePixelRatio,2)
  cv.width=W*d;cv.height=H*d;ctx.scale(d,d);ctx.translate(W/2+dx,H/2+dy+6)
  let t=+$('fold').value/100,u=+$('lift').value/100
  $('fo').textContent=Math.round(t*100)+'%';$('lo').textContent=Math.round(u*100)+'%'
@@ -127,11 +184,20 @@ function draw(){
  }return}
  let faces=[],c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch)
  const vertices=[]
- function project([x,y,z]){
- vertices.push([x,y,z])
+ const angles=pose.slice(3).map(a=>[Math.cos(a*pi/180),Math.sin(a*pi/180)])
+ function project(pt){
+ vertices.push(pt)
+ return camera(rotateXYZ(pt,angles))
+ }
+ function camera([x,y,z]){
  const v=s*x+c*y
  return [c*x-s*y,q*v-p*z,p*v+q*z]
  }
+ if(expanded)axes.forEach((_,j)=>{
+ const [x,y]=camera(rotateXYZ(axes.map((_,k)=>k===j?1:0),angles))
+ $('axis'+j).setAttribute('x2',x*28);$('axis'+j).setAttribute('y2',y*28)
+ $('tip'+j).setAttribute('transform','translate('+x*28+' '+y*28+')')
+ })
  if(model){
  const [L,B,Z]=dims[0]
  function wall(points,tone,panelId){
@@ -172,10 +238,13 @@ function draw(){
  return (Math.min(...values)+Math.max(...values))/2
  })
  const radius=Math.max(1,...vertices.map(([x,y,z])=>Math.hypot(x-pivot[0],y-pivot[1],z-pivot[2])))
- const K=scale*Math.max(1,Math.min(W-48,H-92))*.47/radius
+ const reserve=expanded&&W>=580?202:0
+ const K=scale*Math.max(1,Math.min(W-reserve-48,H-92))*.47/radius
+ pxPerMM=K
  const [mx,cy]=project(pivot)
  const ys=faces.flatMap(face=>face.pts.map(pt=>pt[1]))
- ctx.scale(K,K);ctx.translate(-mx,-cy)
+ const [tx,ty]=camera(pose)
+ ctx.translate(-reserve/2,0);ctx.scale(K,K);ctx.translate(tx-mx,ty-cy)
  const shadow=radius*.76
  ctx.save();ctx.translate(mx,Math.max(...ys)+radius*.028);ctx.scale(1,.082)
  const sh=ctx.createRadialGradient(0,0,0,0,0,shadow)
@@ -217,10 +286,10 @@ function draw(){
  if(orig!==pts){ctx.clip();ctx.beginPath();orig.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
  let gr=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,cols[tone]);gr.addColorStop(1,"#"+cols[tone].slice(1).match(/../g).map(m=>Math.round(parseInt(m,16)*.89).toString(16).padStart(2,"0")).join(""));ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=.75/K;ctx.strokeStyle=ink[i][3]>75?'#ffffff40':'#16253c55';ctx.stroke();ctx.clip();surface(i,panelId,orig);ctx.restore()
  }}
-function reset(){scale=1;dx=dy=0;yaw=-.53;pitch=(model||!part) ? .53:((part===2)!==inside?1.03:-1.03);draw()}
+function reset(){clearTransform();scale=1;dx=dy=0;yaw=-.53;pitch=(model||!part) ? .53:((part===2)!==inside?1.03:-1.03);draw()}
 let paused=0,elapsed=0;function stop(){paused=0;cancelAnimationFrame(run);run=0;$('play').textContent='▶ 折叠演示'}
 function update(){stop();$('bar').hidden=flat;$('lidctrl').hidden=$('closeBox').hidden=!!part
- $('hint').textContent=(flat?'拖动平移':'拖动旋转，Shift + 拖动平移')+'　·　滚轮或双指缩放　·　双击复位'
+ $('hint').textContent=(flat?'拖动平移':'拖动旋转 · Shift 平移')+'　·　滚轮或双指缩放　·　双击复位'
  $('legend').innerHTML=flat?'<i></i>裁切线　<i></i>折痕线':'<span style="color:#ad8656">●</span> 底盒　<span style="color:#315cb7">●</span> 盒盖'
  $('note').textContent=flat?'绿框上机 · 灰框尽刀 / mm':'折叠示意 · 面板尺寸，不含纸厚'
  $('form').hidden=$('unroll').hidden=!model;refresh();faceUI();reset()}
@@ -241,7 +310,9 @@ cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
 let pts=new Map(),distance=()=>{let [a,b]=pts.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 cv.onpointerdown=e=>{if(run)stop();cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
 cv.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return;let d=pts.size==2?distance():0;pts.set(e.pointerId,e);if(pts.size===2){if(d>0)return zoom(distance()/d);return}
- let x=e.clientX-a.clientX,y=e.clientY-a.clientY;if(flat||e.shiftKey){dx+=x;dy+=y}else{yaw+=x*.009;pitch=clamp(pitch+y*.009,-1.56,1.56)}draw()}
+ let x=e.clientX-a.clientX,y=e.clientY-a.clientY;if(flat){dx+=x;dy+=y}else if(e.shiftKey)nudge(x,y)
+ else{const factor=.009*180/pi*sense();pose[5]+=x*factor;pose[3]-=y*factor}
+ draw()}
 cv.onlostpointercapture=cv.onpointercancel=e=>pts.delete(e.pointerId)
 const defaults=[[0,3,9,4],[63,44,0,16]],round=x=>+x.toFixed(4)
 let ink=defaults.map(v=>v.slice()),active=1,palettes=[]
@@ -411,7 +482,7 @@ function focusArt(index){
  const a=art[index]
  if(a){inside=!!a.inner;$('layers').selectedIndex=index;$('piece').selectedIndex=a.i;$('panel').selectedIndex=a.f
  if((part&&part!==a.i+1)||(!flat&&!part&&(a.i===0||inside)))$('parts').children[a.i+1].click()
- if(!flat){stop();$('fold').value=100;yaw=[-.32,-.18,Math.PI-.18,-Math.PI/2+.18,Math.PI/2-.18][a.f];pitch=a.f ? .24 : .92
+ if(!flat){stop();clearTransform();$('fold').value=100;yaw=[-.32,-.18,Math.PI-.18,-Math.PI/2+.18,Math.PI/2-.18][a.f];pitch=a.f ? .24 : .92
  if(model){yaw=a.f*Math.PI/2-.17;pitch=.22}
  else if(!a.f){pitch=(!!a.i!==inside?1:-1)*1.38;yaw=0}
  else if(inside){yaw+=Math.PI;pitch=a.i?-1.05:1.05}
