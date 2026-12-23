@@ -76,7 +76,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #flipTools button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dbe3f0;color:#25426b}
 #flipTools button[aria-pressed=true]{background:#e0ebff;border-color:#719cf2;color:#124ebc}
 #flipTools button:hover{border-color:#719cf2}
-#shapes{padding:10px;background:#f4f7fc;border-radius:12px}#shapes summary{cursor:pointer;font-weight:600} .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}#shapes button{background:white;border:1px solid #d9e1ee;padding:7px 4px}#paint label{display:flex;flex-direction:row;align-items:center;gap:5px}#paint input{width:16px;margin:0}#paint input[type=color]{width:38px;height:28px;padding:1px}#pad{display:block;position:static;height:auto;width:100%;background:white;cursor:crosshair;border:1px solid #cad5e5;border-radius:8px}#shapes .row{margin:8px 0}#svgExport{background:#146a60;color:#fff;padding:12px;font-weight:600}#shapes [hidden]{display:none!important}#artcontrols #layerDims label{display:flex;flex:1;min-width:0;flex-direction:column}#layerDims input{width:100%}#shapes label:has(#edgeSize){flex:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between}#edgeSize{width:38%}</style>
+#shapes{padding:10px;background:#f4f7fc;border-radius:12px}#shapes summary{cursor:pointer;font-weight:600} .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}#shapes button{background:white;border:1px solid #d9e1ee;padding:7px 4px}#paint label{display:flex;flex-direction:row;align-items:center;gap:5px}#paint input{width:16px;margin:0}#paint input[type=color]{width:38px;height:28px;padding:1px}#pad{display:block;position:static;height:auto;width:100%;background:white;cursor:crosshair;border:1px solid #cad5e5;border-radius:8px}#shapes .row{margin:8px 0}#svgExport{background:#146a60;color:#fff;padding:12px;font-weight:600}#shapes [hidden]{display:none!important}#artcontrols #layerDims label,#shapes #layerDims label{display:flex;flex:1;min-width:0;flex-direction:column}#layerDims input{width:100%}#shapes label:has(#edgeSize){flex:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between}#edgeSize{width:38%}#layerDims{align-items:flex-end}#sizeEditor{min-width:0}#sizeEditor[hidden],#swapDims[hidden],#imageSizeSlot:empty,#shapeSizeSlot:empty{display:none!important}#shapes #swapDims{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;height:37px;padding:1px 5px;font-size:18px;line-height:1;color:#174dc3;background:#e7efff;border-color:#c3d6fa}#shapes #swapDims:hover{background:#dce8ff}#swapDims span{font-size:10px;line-height:1.25}#layerHint{display:block;margin-top:5px}</style>
 <header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V15　/　网页分享</small></header>
 <main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=importDesign>从分享链接导入</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
@@ -105,6 +105,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <button id=upload>＋ 上传图标</button><details id=shapes open><summary>添加图形</summary>
 <div class=shapeGrid><button id=rectAdd>▭ 矩形</button><button id=circleAdd>○ 圆形</button><button id=triAdd>△ 三角形</button><button id=freeAdd>✎ 任意形状</button></div>
 <div id=freeBox hidden><small>点选顶点或按住手绘，完成后自动闭合。</small><canvas id=pad width=600 height=360></canvas><div class=row><button id=undoPt>撤一步</button><button id=clearPt>清空</button><button id=finishPt disabled>添加到盒面</button></div></div>
+<div id=shapeSizeSlot><div id=sizeEditor hidden><div id=layerDims class=row><label>宽度 / mm<input id=mm type=number step=any min=0.001></label><button type=button id=swapDims title="互换宽度和高度，保持图形方向" aria-label="宽高互换">⇄<span>互换</span></button><label>高度 / mm<input id=mmH type=number step=any min=0.001></label></div><small id=layerHint role=status>宽、高可单独修改。拖动大小滑块可等比缩放。</small></div></div>
 <div class=row id=paint><label><input id=fillOn type=checkbox checked>填充<input type=color id=fillCol value="#2874db"></label><label><input id=edgeOn type=checkbox>描边<input type=color id=edgeCol value="#193367"></label></div>
 <div class=row><label>描边粗细 / 短边 %<input id=edgeSize type=number min=0.1 max=35 step=0.1 value=3></label></div>
 <small id=shapeNote>图形放在当前贴图面，可拖动、旋转、缩放。选中图形可修改样式。</small></details>
@@ -114,7 +115,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <div id=artcontrols hidden><select id=layers aria-label="切换图层"></select>
 <div class=row><small id=physical></small><button id=turn>旋转 90°</button></div>
 <div class=row id=flipTools><button id=flipX aria-pressed=false><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"><path d="M10 1V19" stroke-dasharray="2 2"/><path d="M7 4V16H1Z" fill="currentColor" fill-opacity=".25"/><path d="M13 4V16H19Z"/></svg>水平翻转</button><button id=flipY aria-pressed=false><svg style="transform:rotate(90deg)" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"><path d="M10 1V19" stroke-dasharray="2 2"/><path d="M7 4V16H1Z" fill="currentColor" fill-opacity=".25"/><path d="M13 4V16H19Z"/></svg>垂直翻转</button></div>
-<div id=layerDims class=row><label>宽度 / mm<input id=mm type=number step=any min=0.001></label><label>高度 / mm<input id=mmH type=number step=any min=0.001></label></div><small id=layerHint>宽、高可单独修改。拖动大小滑块可等比缩放。</small>
+<div id=imageSizeSlot></div>
 <label>大小<input id=mag type=range min=0.01 step=0.01 max=100><output id=magout></output></label>
 <label>水平<input id=px type=range min=-100 max=100><output id=pxout></output></label>
 <label>垂直<input id=py type=range min=-100 max=100><output id=pyout></output></label>
@@ -748,7 +749,7 @@ function addShape(kind,ratio=kind===0?1.6:1,points){
  focusArt(art.length-1);saveDraft()
 }
 function syncShape(s){
- $('shapeNote').textContent=s?'正在编辑「'+shapeNames[s.kind]+'」，可在下方调整尺寸和位置。':'图形放在当前贴图面，可拖动、旋转、缩放。选中图形可修改样式。'
+ $('shapeNote').textContent=s?'正在编辑「'+shapeNames[s.kind]+'」，可在上方调整宽高。':'图形放在当前贴图面，可拖动、旋转、缩放。选中图形可修改样式。'
  if(!s)return
  for(const [k,c] of [['fill',s.fill],['edge',s.stroke]]){
  $(k+'On').checked=c!=='none'
@@ -790,9 +791,18 @@ $('finishPt').onclick=()=>{
  addShape(3,w/h,trace.map(([x,y])=>[round((x-l)/w),round((y-t)/h)]))
  $('clearPt').click();$('freeBox').hidden=true
 }
+let sizedLayer=null
 function sync(){
  faceUI();syncShape(art[chosen]?.shape)
  const a=art[chosen];$('count').textContent=art.length+' 个';$('artcontrols').hidden=!a
+ const editor=$('sizeEditor'),slot=$(a?.shape?'shapeSizeSlot':'imageSizeSlot')
+ if(editor.parentNode!==slot)slot.appendChild(editor)
+ editor.hidden=!a;$('swapDims').hidden=!a?.shape
+ if(a!==sizedLayer){
+ if(a?.shape)$('shapes').open=true
+ $('layerHint').textContent='宽、高可单独修改。拖动大小滑块可等比缩放。'
+ sizedLayer=a
+ }
  if(!a)return
  const {bw,bh,pw,ph}=layout(a)
  for(const [id,v,limit] of [['mm',bw,pw],['mmH',bh,ph]]){
@@ -826,6 +836,18 @@ $('piece').onchange=$('panel').onchange=()=>{
  faceUI();reset()}
  return}
  a.i=$('piece').selectedIndex;a.f=$('panel').selectedIndex;focusArt(chosen)
+}
+$('swapDims').onclick=()=>{
+ const a=art[chosen]
+ if(!a?.shape)return
+ const {bw,bh,pw,ph}=layout(a)
+ if(bh>pw+1e-7||bw>ph+1e-7){
+ $('layerHint').textContent='互换后超出当前盒面（'+sizeText([pw,ph])+'），请先缩小图形。'
+ return
+ }
+ setLayerSize(a,bh,bw)
+ $('layerHint').textContent='宽、高可单独修改。拖动大小滑块可等比缩放。'
+ saveDraft()
 }
 function setLayerSize(a,w,h){
  const {pw,ph}=layout(a)
