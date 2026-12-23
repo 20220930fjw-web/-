@@ -72,9 +72,10 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #board label{display:flex;gap:4px;min-width:0;flex:0 1 auto;white-space:nowrap}
 #board output{min-width:44px}#board small{display:block;margin-top:8px}
 @media(max-width:960px){#family{order:3}#sceneTools small{display:none}#family button{font-size:13px}#board input{max-width:95px}}
+#sceneTools #publish,#publishBoard{background:#146a60;color:white}#persist{color:#116358}#sharePop{width:min(470px,94vw);padding:24px;border:0;border-radius:18px;color:#15305a}#sharePop::backdrop{background:#14284880}#sharePop input{padding:10px;border:1px solid #acbfd7;border-radius:6px;margin-bottom:12px}#sharePop p{line-height:1.7}#sharePop button{background:#eaf0fa;margin:3px}#sharePop #copyURL{background:#174dc3;color:white}
 </style>
-<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V11　/　多盒摆放</small></header>
-<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
+<header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V12　/　带图分享</small></header>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
 <div id=poseBody><div id=orient><svg viewBox="-38 -38 76 76" aria-label="三维坐标方向" width="69" height="69"><g color="#dc4560"><line id="axis0" stroke="currentColor" stroke-width="2"/><g id="tip0"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">X</text></g></g><g color="#229b68"><line id="axis1" stroke="currentColor" stroke-width="2"/><g id="tip1"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Y</text></g></g><g color="#235dce"><line id="axis2" stroke="currentColor" stroke-width="2"/><g id="tip2"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Z</text></g></g><circle r="2.5" fill="#29405f"/></svg><small>拖动旋转<br>Shift + 拖动平移</small></div>
@@ -96,7 +97,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <small id=faceHelp></small><div class=row><select id=piece aria-label="贴图部件"><option>地盒（底盒）</option><option selected>天盖（盒盖）</option></select><select id=panel aria-label="贴图位置"><option>主面</option><option>前侧</option><option>后侧</option><option>左侧</option><option>右侧</option></select></div>
 <input id=files hidden type=file multiple accept="image/png,image/jpeg,image/webp,image/svg+xml">
 <button id=upload>＋ 上传图标</button>
-<small>支持 PNG、JPG、WebP、SVG。选中图标后可切换贴图面。图标仅在当前页面处理，刷新前请导出 PDF。</small>
+<small>支持 PNG、JPG、WebP、SVG。选中图标后可切换贴图面。贴图自动保存在当前浏览器。分享当前盒型时会包含该款的全部贴图。</small>
 <small id=artmsg role=status></small>
 <div id=artcontrols hidden><select id=layers aria-label="切换图标"></select>
 <div class=row><small id=physical></small><button id=turn>旋转 90°</button></div>
@@ -114,13 +115,17 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <small>屏幕为近似色，印刷请以打样为准。</small></section>
 <div id=err role=alert></div>
 <label id=prooflabel><input type=checkbox checked id=proof>PDF 包含尺寸标注与边界辅助线</label><small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，图标以 RGB 位图嵌入，纸色仅预览。生产前请核对纸厚、出血和套合间隙。</small>
-<button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含天地盒、三款围箱及五款常规盒型。有内侧图标的部件会另加内侧页。各款独立保留当前页面的设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
-<dialog id=board><div class=tools10><h3>多盒摆放</h3><button id=moreBox>＋ 继续添加</button><button id=saveBoard>导出 PNG</button><button id=backEdit>返回编辑</button></div>
+<button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含天地盒、三款围箱及五款常规盒型。有内侧图标的部件会另加内侧页。各款独立保存编辑设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
+<dialog id=board><div class=tools10><h3>多盒摆放</h3><button id=moreBox>＋ 继续添加</button><button id=publishBoard>分享摆放</button><button id=portableBoard>下载带图网页</button><button id=saveBoard>导出 PNG</button><button id=backEdit>返回编辑</button></div>
 <canvas width=1920 height=1080 id=stage10></canvas>
 <div class=tools10><select aria-label="选中盒子" id=boxItems></select><button id=arrange>自动排列</button><button id=upBox>置顶</button><button id=dupBox>复制</button><button id=delBox>移除</button>
 <label>旋转<input id=spin type=range min=-180 max=180><output id=angle10></output></label><label>大小<input id=ratio type=range min=10 max=160><output id=ratio10></output></label></div>
 <small>拖动盒子移动位置，滚轮缩放。加入时保存当前款式和贴图，后续编辑不影响已摆放的盒子。画面为自由比例示意。</small></dialog>
+<dialog id=sharePop><strong>分享设计</strong><p id=shareMsg></p><input id=shareAddress aria-label="设计链接" readonly hidden><button id=copyURL hidden>复制链接</button><button id=dismiss>关闭</button></dialog>
+<script id="v12data" type="application/json">{}</script>
 <script>
+const embedded=document.getElementById('v12data')
+const originalPage='<!doctype html>'+document.documentElement.outerHTML
 const template=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),baseContext=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
 let ctx=baseContext,renderTarget=null
 let inside=false,model=0,lastCase=1,glue=15,bevel=2.99
@@ -639,7 +644,7 @@ $('files').onchange=async e=>{
  }catch{bad++}finally{URL.revokeObjectURL(url)}
  }
  $('upload').disabled=false;$('artmsg').textContent=bad?bad+' 个文件无法读取，请选用 16 MB 以内的有效图片。':''
- if(added&&targetArt===art)focusArt(art.length-1)
+ if(added){if(targetArt===art)focusArt(art.length-1);saveDraft()}
 }
 $('margin').oninput=()=>{scale=1;dx=dy=0;apply()}
 
@@ -651,10 +656,10 @@ function remember(){
 function markSet(id,n){
  Array.from($(id).children).forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',String(j===n))})
 }
-function switchModel(m){
- if(m===model)return
- if(!apply()){$('err').scrollIntoView({block:'center'});return}
- stop();remember();model=m;if(m&&m<4)lastCase=m
+function switchModel(m,restoring=false){
+ if(m===model&&!restoring)return
+ if(!restoring&&!apply()){$('err').scrollIntoView({block:'center'});return}
+ stop();if(!restoring)remember();model=m;if(m&&m<4)lastCase=m
  const design=designs[m]
  inside=!!design.inside
  ;({part,art,ink,chosen,glue,bevel,bleed}=design)
@@ -883,4 +888,134 @@ if(typeof location!=='undefined'){
  if(id>0)switchModel(id)
 }
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe($('stage'))
+
+const imageCache=new WeakMap()
+const snapshotPath=/^\/v\/[0-9a-f]{48}$/.test(location.pathname)
+const draftKey=snapshotPath?location.pathname:location.protocol==='file:'?location.pathname+embedded.textContent.slice(0,75):location.pathname
+let ready=false,db=null,saveTimer=0,revision=0
+function pack(scope){
+ remember()
+ const images=[],refs=new Map()
+ function encode(a){
+ if(!refs.has(a.image)){
+ let png=imageCache.get(a.image)
+ if(!png){png=a.image.toDataURL('image/png');imageCache.set(a.image,png)}
+ refs.set(a.image,images.length);images.push(png)
+ }
+ return {...a,image:refs.get(a.image)}
+ }
+ const models=designs.map((d,m)=>scope==='board'||(scope==='one'&&m!==model)?null:{...d,art:d.art.map(encode)})
+ const boxes=scope==='one'?[]:items.map(({buffer,drawn,...it})=>({...it,art:it.art.map(encode)}))
+ return {version:12,stamp:Date.now(),scope,model,models,boxes,images,current,flat,pose:pose.slice(),scale,dx,dy,yaw,pitch,open:scope==='board'||(scope==='draft'&&$('board').open)}
+}
+async function unpack(p){
+ if(!p||p.version!==12)throw Error('无法识别的设计版本')
+ const images=[]
+ for(const png of p.images){
+ if(!png.startsWith('data:image/png;base64,'))throw Error('图片格式错误')
+ const img=new Image();img.src=png;await img.decode()
+ const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight
+ canvas.getContext('2d').drawImage(img,0,0)
+ imageCache.set(canvas,png);images.push(canvas)
+ }
+ const decode=a=>{if(!images[a.image])throw Error('贴图缺失');return {...a,image:images[a.image]}}
+ p.models.forEach((d,m)=>{if(d)designs[m]={...d,art:d.art.map(decode)}})
+ items.splice(0,items.length,...p.boxes.map(it=>({...it,art:it.art.map(decode)})))
+ current=items.length?clamp(p.current,0,items.length-1):-1
+ serial=Math.max(0,...items.map(a=>a.id))
+ flat=p.flat;markSet('modes',flat?1:0)
+ switchModel(p.model,true)
+ ;({yaw,pitch,scale,dx,dy}=p)
+ pose.splice(0,6,...p.pose)
+ syncBoard();draw()
+ if(p.open&&items.length&&!$('board').open)$('board').showModal()
+}
+function drafts(){
+ return new Promise((resolve,reject)=>{
+ const request=indexedDB.open('V10.packaging',1)
+ request.onupgradeneeded=()=>request.result.createObjectStore('drafts')
+ request.onerror=()=>reject(request.error)
+ request.onsuccess=()=>{
+ db=request.result
+ const q=db.transaction('drafts').objectStore('drafts').get(draftKey)
+ q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)
+ }
+ })
+}
+function saveDraft(){
+ if(!ready||!db)return
+ clearTimeout(saveTimer);saveTimer=0
+ const rev=++revision
+ const fail=()=>{$('persist').textContent='保存失败，请下载带图网页备份'}
+ try{
+ const data=pack('draft')
+ const tx=db.transaction('drafts','readwrite')
+ tx.oncomplete=()=>{if(rev===revision)$('persist').textContent=snapshotPath?'更改已保存在此浏览器副本':'已自动保存'}
+ tx.onabort=fail;tx.objectStore('drafts').put(data,draftKey)
+ }catch{fail()}
+}
+function scheduleSave(e){
+ if(!ready||!db||$('sharePop').open||e.target===$('files'))return
+ clearTimeout(saveTimer)
+ if(e.type==='click'&&['remove','delBox','moveSide','clone','dupBox'].includes(e.target.id)){saveDraft();return}
+ saveTimer=setTimeout(saveDraft,350)
+}
+for(const type of ['click','input','change','pointerup','wheel'])document.addEventListener(type,scheduleSave,{passive:true})
+$('board').addEventListener('close',scheduleSave)
+window.addEventListener('pagehide',()=>{if(saveTimer)saveDraft()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)saveDraft()})
+function message(text,url=''){
+ $('shareMsg').textContent=text;$('shareAddress').value=url
+ $('shareAddress').hidden=$('copyURL').hidden=!url;$('copyURL').textContent='复制链接'
+ if(!$('sharePop').open)$('sharePop').showModal()
+}
+$('dismiss').onclick=()=>$('sharePop').close()
+$('copyURL').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('shareAddress').value);$('copyURL').textContent='已复制'}
+ catch{$('shareAddress').select();$('copyURL').textContent='请手动复制'}
+}
+async function shareDesign(scope,offline){
+ if(scope==='board'&&!items.length)return message('请先加入至少一个盒型。')
+ if(!apply())return message('请先修正尺寸或颜色输入。')
+ stop();saveDraft()
+ try{
+ const json=JSON.stringify(pack(scope))
+ if(offline){
+ const start=originalPage.indexOf('>',originalPage.indexOf('<script id="v12data"'))+1
+ const end=originalPage.indexOf('</scr'+'ipt>',start)
+ if(!start||end<start)throw Error('无法生成离线文件')
+ const html=originalPage.slice(0,start)+json.replace(/</g,'\\u003c')+originalPage.slice(end)
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='V10-'+scope+'-'+Date.now()+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);return
+ }
+ if(location.origin!=='http://127.0.0.1:18763')return message('请从新版 Start-V10.cmd 打开的本机页面生成链接。这里可以点「下载带图网页」，将 HTML 文件直接发给对方。')
+ message('正在保存设计和贴图…')
+ const response=await fetch('/share',{method:'POST',headers:{'Content-Type':'application/json'},body:json})
+ const url=await response.text()
+ if(!response.ok)throw Error(url)
+ message('链接已包含'+(scope==='one'?'当前盒型':'当前摆放')+'和贴图。持链接者均可查看。关闭本机服务后链接失效，后续修改请重新分享。',url)
+ }catch(error){message('分享失败。'+error.message+' 可下载带图网页。')}
+}
+$('publish').onclick=()=>shareDesign('one',false)
+$('portable').onclick=()=>shareDesign('one',true)
+$('publishBoard').onclick=()=>shareDesign('board',false)
+$('portableBoard').onclick=()=>shareDesign('board',true)
+async function startDesign(){
+ document.body.inert=true
+ try{
+ const draft=await drafts().catch(()=>null)
+ let p=draft
+ if(!p&&snapshotPath){
+ const response=await fetch(location.pathname+'.json',{cache:'no-store'})
+ if(!response.ok)throw Error('分享数据不可用')
+ p=await response.json()
+ }else if(!p&&embedded.textContent.length>2)p=JSON.parse(embedded.textContent)
+ if(p)await unpack(p)
+ $('persist').textContent=!db?'无法自动保存，请下载备份':draft?'已恢复本机副本':p?'已载入分享设计，编辑仅影响本机':'自动保存已启用'
+ ready=true
+ }catch(e){message('未能载入设计，请刷新重试。'+e.message)}
+ finally{document.body.inert=false}
+}
+startDesign()
+
 </script></html>
