@@ -1,17 +1,44 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V10 天地盒 · 结构预览</title>
+<title>V10 天地盒 · 3D 调色与刀版设计</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192533;font:14px system-ui,"Microsoft Yahei",sans-serif}header,nav,footer,.row{display:flex;align-items:center;gap:10px}header{height:68px;padding:0 4vw;background:white;border-bottom:1px solid #dee4eb}strong{font-size:18px}b{background:#173666;color:white;padding:6px 10px;border-radius:8px;letter-spacing:1px}small{color:#62738a;font-size:12px}header small{margin-left:auto}main{height:calc(100dvh - 68px);display:grid;grid-template-rows:auto minmax(260px,1fr) auto auto;padding:20px 4vw 16px;gap:12px}nav{justify-content:space-between;flex-wrap:wrap}.group{padding:4px;border-radius:12px;background:#e4e9ef;display:flex}button{font:inherit;cursor:pointer;border:0;border-radius:9px;background:transparent;color:#465871;padding:9px 16px}button.on{background:white;color:#174fc2;box-shadow:0 1px 4px #1232;font-weight:600}button:hover{color:#165dde}#stage{position:relative;background:radial-gradient(ellipse,#fff,#e8edf4);border:1px solid #dbe2ed;border-radius:20px;overflow:hidden}canvas{touch-action:none;position:absolute;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}#size,#hint,#zoom{position:absolute;pointer-events:none}#size{top:18px;left:20px;font:13px/1.8 monospace;color:#536880}#hint{bottom:12px;width:100%;text-align:center}#zoom{right:14px;top:14px;display:grid;background:white;border-radius:12px;pointer-events:auto}#zoom button{font-size:18px;padding:7px 12px}footer{background:white;padding:18px 22px;border-radius:16px;gap:24px;flex-wrap:wrap}label{flex:1;display:grid;grid-template-columns:auto 1fr 48px;align-items:center;gap:12px;min-width:205px}input{width:100%;accent-color:#215ad3}output{text-align:right;color:#1852c9;font-variant-numeric:tabular-nums}#play{background:#2057c6;color:white}button:disabled{opacity:.45;cursor:default}.row{justify-content:space-between;flex-wrap:wrap}i{display:inline-block;width:18px;border-bottom:2px solid #2360d8;vertical-align:middle;margin:0 5px}i+i{border-bottom:2px dashed #dc4960} [hidden]{display:none!important}
 @media(max-width:680px){header{height:52px}main{height:calc(100dvh - 52px);gap:8px;padding:10px}button{padding:8px 10px;font-size:13px}footer{padding:12px;gap:10px}label{flex-basis:100%}#size{font-size:11px;left:10px;top:8px}#zoom{top:8px;right:8px}#hint{font-size:11px}header small{font-size:10px}.row small{font-size:10px}}
+
+body{color:#142848;background:#f2f5fa}header b,#export{background:#174dc3;color:white}header strong{letter-spacing:2px}
+main{display:flex;flex-direction:column;min-width:0;height:auto;min-height:calc(100dvh - 68px)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px;flex:1}
+.editor{display:flex;flex-direction:column;gap:14px;min-width:0}
+#stage{flex:1;min-height:420px;background:radial-gradient(ellipse,#fff,#e4eaf4)}
+aside{padding:20px;background:white;border-radius:18px;border:1px solid #dce3ef;display:flex;flex-direction:column;gap:15px}
+aside section{display:grid;gap:12px;border-bottom:1px solid #e4eaf4;padding-bottom:16px}
+aside label{display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:6px;font-size:12px;color:#455779}
+input[type=number]{font:500 14px system-ui;color:#142848;border:1px solid #d8e0ed;border-radius:8px;padding:9px;background:#f8faff;min-width:0}
+input:invalid{border-color:#dc4960}aside .row{flex-wrap:nowrap;gap:7px}aside button{font-size:13px;padding:8px}
+#restore{color:#2057c6;padding:0}.chip{height:22px;width:32px;border-radius:6px;border:1px solid #0002;display:inline-block;vertical-align:middle;margin-right:6px}
+.ink{display:grid;grid-template-columns:18px 1fr 62px;align-items:center;gap:9px;font-weight:600}
+.ink input{margin:0}aside small{line-height:1.65}#export{padding:13px;font-weight:600;font-size:14px;margin-top:auto}
+#err{color:#b32040}#err:empty{display:none}#size{font-size:12px}#zoom{z-index:1}#hint{left:0}footer{gap:12px}
+@media(max-width:960px){.workspace{grid-template-columns:1fr}#stage{min-height:clamp(330px,50dvh,580px)}main{min-height:0}aside{padding:16px}#size{font-size:10px}nav{gap:6px}nav button{padding:8px}footer label{min-width:170px}}
 </style>
-<header><b>V10</b><strong>天地盒</strong><small>结构预览　/　V3 · 耳片内折</small></header>
-<main><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div></nav>
+<header><b>V10</b><strong>天地盒</strong><small>结构预览　/　V4 · 参数设计</small></header>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div></nav>
 <div id=stage><canvas></canvas><div id=size></div><div id=zoom><button title="放大">＋</button><button title="缩小">−</button><button title="复位视角">↺</button></div><small id=hint></small></div>
 <footer id=bar><button id=play>▶ 折叠演示</button><label>折叠<input id=fold type=range value=100><output id=fo></output></label><label id=lidctrl>开盖<input id=lift type=range value=56><output id=lo></output></label><button id=closeBox>合盖</button></footer>
-<div class=row><small id=legend></small><small id=note></small></div></main>
+<div class=row><small id=legend></small><small id=note></small></div></div>
+<aside>
+<section><div class=row><strong>底盒尺寸 <small>mm</small></strong><button id=restore>恢复默认</button></div>
+<div class=row><label>长<input id=d0 type=number required min=35 max=1200 step=0.1 value=250></label><label>宽<input id=d1 type=number required min=35 max=1200 step=0.1 value=88></label><label>高<input id=d2 type=number required min=20 max=500 step=0.1 value=73></label></div>
+<small id=cap></small></section>
+<section><div class=row><strong>纸面颜色</strong><small>CMYK / %</small></div>
+<div class=row><button id=pick0 style="flex:1"><span class=chip id=sw0></span>底盒</button><button id=pick1 style="flex:1"><span class=chip id=sw1></span>盒盖</button></div>
+<div id=inks><div class=ink style="margin:6px 0"><span style="color:#007da8">C</span><input aria-label="C 滑块" style="accent-color:#04aada" id=r0 type=range><input aria-label="C 百分比" id=n0 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#bc2978">M</span><input aria-label="M 滑块" style="accent-color:#d53384" id=r1 type=range><input aria-label="M 百分比" id=n1 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#956700">Y</span><input aria-label="Y 滑块" style="accent-color:#e8b31b" id=r2 type=range><input aria-label="Y 百分比" id=n2 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#233249">K</span><input aria-label="K 滑块" style="accent-color:#233249" id=r3 type=range><input aria-label="K 百分比" id=n3 type=number required min=0 max=100 step=1></div></div>
+<small>屏幕为近似色，印刷请以打样为准。</small></section>
+<div id=err role=alert></div>
+<small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，生产前请核对纸厚和套合间隙。</small>
+<button id=export>下载刀版 PDF</button></aside></div></main>
 <script>
-const data=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
-let part=0,flat=false,yaw=-.53,pitch=.53,scale=1,dx=0,dy=0,run=0,W,H
+const template=[[[0, 339.3, 268.0, 90.7, 268.0], [0, 0.0, 176.3, 0.0, 91.7], [0, 89.0, 178.0, 87.0, 177.0], [0, 87.0, 177.0, 75.0, 177.0], [0, 75.0, 177.0, 17.0, 177.0], [0, 75.0, 180.0, 75.0, 249.0], [0, 75.0, 180.0, 89.0, 178.0], [0, 90.7, 255.46, 90.7, 268.0], [0, 89.31, 253.56, 89.608, 253.681], [0, 89.608, 253.681, 89.877, 253.844], [0, 89.877, 253.844, 90.0, 253.948], [0, 90.0, 253.948, 90.115, 254.046], [0, 90.115, 254.046, 90.316, 254.281], [0, 90.316, 254.281, 90.479, 254.545], [0, 90.479, 254.545, 90.6, 254.833], [0, 90.6, 254.833, 90.674, 255.139], [0, 90.674, 255.139, 90.7, 255.46], [0, 89.31, 253.56, 87.553, 253.0], [0, 87.553, 253.0, 81.276, 251.0], [0, 81.276, 251.0, 75.0, 249.0], [0, 17.0, 177.0, 16.5, 177.0], [0, 16.5, 177.0, 15.0, 176.3], [0, 15.0, 176.3, 0.0, 176.3], [0, 341.0, 178.0, 343.0, 177.0], [0, 343.0, 177.0, 355.0, 177.0], [0, 355.0, 177.0, 413.0, 177.0], [0, 355.0, 180.0, 355.0, 249.0], [0, 355.0, 180.0, 341.0, 178.0], [0, 339.3, 255.46, 339.3, 268.0], [0, 339.3, 255.46, 339.326, 255.139], [0, 339.326, 255.139, 339.4, 254.833], [0, 339.4, 254.833, 339.521, 254.545], [0, 339.521, 254.545, 339.684, 254.281], [0, 339.684, 254.281, 339.885, 254.046], [0, 339.885, 254.046, 340.0, 253.948], [0, 340.0, 253.948, 340.123, 253.844], [0, 340.123, 253.844, 340.392, 253.681], [0, 340.392, 253.681, 340.69, 253.56], [0, 340.69, 253.56, 342.447, 253.0], [0, 342.447, 253.0, 348.724, 251.0], [0, 348.724, 251.0, 355.0, 249.0], [0, 413.0, 177.0, 413.5, 177.0], [0, 413.5, 177.0, 415.0, 176.3], [0, 415.0, 176.3, 430.0, 176.3], [0, 430.0, 176.3, 430.0, 91.7], [0, 339.3, 0.0, 90.7, 0.0], [0, 89.0, 90.0, 87.0, 91.0], [0, 87.0, 91.0, 75.0, 91.0], [0, 75.0, 91.0, 17.0, 91.0], [0, 75.0, 88.0, 75.0, 19.0], [0, 75.0, 88.0, 89.0, 90.0], [0, 90.7, 12.54, 90.7, 0.0], [0, 90.7, 12.54, 90.674, 12.861], [0, 90.674, 12.861, 90.6, 13.167], [0, 90.6, 13.167, 90.479, 13.455], [0, 90.479, 13.455, 90.316, 13.719], [0, 90.316, 13.719, 90.115, 13.954], [0, 90.115, 13.954, 90.0, 14.052], [0, 90.0, 14.052, 89.877, 14.156], [0, 89.877, 14.156, 89.608, 14.319], [0, 89.608, 14.319, 89.31, 14.44], [0, 89.31, 14.44, 87.553, 15.0], [0, 87.553, 15.0, 81.276, 17.0], [0, 81.276, 17.0, 75.0, 19.0], [0, 17.0, 91.0, 16.5, 91.0], [0, 16.5, 91.0, 15.0, 91.7], [0, 15.0, 91.7, 0.0, 91.7], [0, 341.0, 90.0, 343.0, 91.0], [0, 343.0, 91.0, 355.0, 91.0], [0, 355.0, 91.0, 413.0, 91.0], [0, 355.0, 88.0, 355.0, 19.0], [0, 355.0, 88.0, 341.0, 90.0], [0, 339.3, 12.54, 339.3, 0.0], [0, 340.69, 14.44, 340.392, 14.319], [0, 340.392, 14.319, 340.123, 14.156], [0, 340.123, 14.156, 340.0, 14.052], [0, 340.0, 14.052, 339.885, 13.954], [0, 339.885, 13.954, 339.684, 13.719], [0, 339.684, 13.719, 339.521, 13.455], [0, 339.521, 13.455, 339.4, 13.167], [0, 339.4, 13.167, 339.326, 12.861], [0, 339.326, 12.861, 339.3, 12.54], [0, 340.69, 14.44, 342.447, 15.0], [0, 342.447, 15.0, 348.724, 17.0], [0, 348.724, 17.0, 355.0, 19.0], [0, 413.0, 91.0, 413.5, 91.0], [0, 413.5, 91.0, 415.0, 91.7], [0, 415.0, 91.7, 430.0, 91.7], [1, 89.0, 90.0, 90.0, 90.0], [1, 90.0, 90.0, 340.0, 90.0], [1, 340.0, 90.0, 341.0, 90.0], [1, 89.0, 178.0, 90.0, 178.0], [1, 90.0, 178.0, 340.0, 178.0], [1, 340.0, 178.0, 341.0, 178.0], [1, 90.0, 90.0, 90.0, 178.0], [1, 340.0, 90.0, 340.0, 178.0], [1, 17.0, 91.0, 17.0, 177.0], [1, 15.0, 91.7, 15.0, 176.3], [1, 413.0, 91.0, 413.0, 177.0], [1, 415.0, 91.7, 415.0, 176.3], [1, 81.276, 17.0, 90.0, 17.0], [1, 90.0, 17.0, 340.0, 17.0], [1, 340.0, 17.0, 348.724, 17.0], [1, 87.553, 15.0, 90.0, 15.0], [1, 90.0, 15.0, 340.0, 15.0], [1, 340.0, 15.0, 342.447, 15.0], [1, 81.276, 251.0, 90.0, 251.0], [1, 90.0, 251.0, 340.0, 251.0], [1, 340.0, 251.0, 348.724, 251.0], [1, 87.553, 253.0, 90.0, 253.0], [1, 90.0, 253.0, 340.0, 253.0], [1, 340.0, 253.0, 342.447, 253.0], [1, 90.0, 14.052, 90.0, 15.0], [1, 90.0, 15.0, 90.0, 17.0], [1, 90.0, 17.0, 90.0, 90.0], [1, 90.0, 178.0, 90.0, 251.0], [1, 90.0, 251.0, 90.0, 253.0], [1, 90.0, 253.0, 90.0, 253.948], [1, 340.0, 14.052, 340.0, 15.0], [1, 340.0, 15.0, 340.0, 17.0], [1, 340.0, 17.0, 340.0, 90.0], [1, 340.0, 178.0, 340.0, 251.0], [1, 340.0, 251.0, 340.0, 253.0], [1, 340.0, 253.0, 340.0, 253.948], [1, 75.0, 91.0, 75.0, 177.0], [1, 355.0, 91.0, 355.0, 177.0]], [[0, 346.96, 277.7, 92.66, 277.7], [0, 0.0, 184.0, 0.0, 93.7], [0, 91.0, 185.7, 89.0, 184.7], [0, 89.0, 184.7, 77.0, 184.7], [0, 77.0, 184.7, 17.0, 184.7], [0, 77.0, 187.7, 76.96, 258.7], [0, 77.0, 187.7, 91.0, 185.7], [0, 92.66, 265.16, 92.66, 277.7], [0, 91.27, 263.26, 91.568, 263.381], [0, 91.568, 263.381, 91.837, 263.544], [0, 91.837, 263.544, 92.0, 263.682], [0, 92.0, 263.682, 92.075, 263.746], [0, 92.075, 263.746, 92.276, 263.981], [0, 92.276, 263.981, 92.439, 264.245], [0, 92.439, 264.245, 92.56, 264.533], [0, 92.56, 264.533, 92.634, 264.839], [0, 92.634, 264.839, 92.66, 265.16], [0, 91.27, 263.26, 89.513, 262.7], [0, 89.513, 262.7, 83.236, 260.7], [0, 83.236, 260.7, 76.96, 258.7], [0, 17.0, 184.7, 16.5, 184.7], [0, 16.5, 184.7, 15.0, 184.0], [0, 15.0, 184.0, 0.0, 184.0], [0, 348.7, 185.7, 350.7, 184.7], [0, 350.7, 184.7, 362.7, 184.7], [0, 362.7, 184.7, 422.7, 184.7], [0, 362.7, 187.7, 362.66, 258.7], [0, 362.7, 187.7, 348.7, 185.7], [0, 346.96, 265.16, 346.96, 277.7], [0, 346.96, 265.16, 346.986, 264.839], [0, 346.986, 264.839, 347.06, 264.533], [0, 347.06, 264.533, 347.181, 264.245], [0, 347.181, 264.245, 347.344, 263.981], [0, 347.344, 263.981, 347.545, 263.746], [0, 347.545, 263.746, 347.7, 263.614], [0, 347.7, 263.614, 347.783, 263.544], [0, 347.783, 263.544, 348.052, 263.381], [0, 348.052, 263.381, 348.35, 263.26], [0, 348.35, 263.26, 350.107, 262.7], [0, 350.107, 262.7, 356.384, 260.7], [0, 356.384, 260.7, 362.66, 258.7], [0, 422.7, 184.7, 423.2, 184.7], [0, 423.2, 184.7, 424.7, 184.0], [0, 424.7, 184.0, 439.7, 184.0], [0, 439.7, 184.0, 439.7, 93.7], [0, 347.0, 0.0, 92.7, 0.0], [0, 91.0, 92.0, 89.0, 93.0], [0, 89.0, 93.0, 77.0, 93.0], [0, 77.0, 93.0, 17.0, 93.0], [0, 77.0, 90.0, 77.0, 19.0], [0, 77.0, 90.0, 91.0, 92.0], [0, 92.7, 12.54, 92.7, 0.0], [0, 92.7, 12.54, 92.674, 12.861], [0, 92.674, 12.861, 92.6, 13.167], [0, 92.6, 13.167, 92.479, 13.455], [0, 92.479, 13.455, 92.316, 13.719], [0, 92.316, 13.719, 92.115, 13.954], [0, 92.115, 13.954, 92.0, 14.052], [0, 92.0, 14.052, 91.877, 14.156], [0, 91.877, 14.156, 91.608, 14.319], [0, 91.608, 14.319, 91.31, 14.44], [0, 91.31, 14.44, 89.553, 15.0], [0, 89.553, 15.0, 83.276, 17.0], [0, 83.276, 17.0, 77.0, 19.0], [0, 17.0, 93.0, 16.5, 93.0], [0, 16.5, 93.0, 15.0, 93.7], [0, 15.0, 93.7, 0.0, 93.7], [0, 348.7, 92.0, 350.7, 93.0], [0, 350.7, 93.0, 362.7, 93.0], [0, 362.7, 93.0, 422.7, 93.0], [0, 362.7, 90.0, 362.7, 19.0], [0, 362.7, 90.0, 348.7, 92.0], [0, 347.0, 12.54, 347.0, 0.0], [0, 348.39, 14.44, 348.092, 14.319], [0, 348.092, 14.319, 347.823, 14.156], [0, 347.823, 14.156, 347.7, 14.052], [0, 347.7, 14.052, 347.585, 13.954], [0, 347.585, 13.954, 347.384, 13.719], [0, 347.384, 13.719, 347.221, 13.455], [0, 347.221, 13.455, 347.1, 13.167], [0, 347.1, 13.167, 347.026, 12.861], [0, 347.026, 12.861, 347.0, 12.54], [0, 348.39, 14.44, 350.147, 15.0], [0, 350.147, 15.0, 356.424, 17.0], [0, 356.424, 17.0, 362.7, 19.0], [0, 422.7, 93.0, 423.2, 93.0], [0, 423.2, 93.0, 424.7, 93.7], [0, 424.7, 93.7, 439.7, 93.7], [1, 91.0, 92.0, 92.0, 92.0], [1, 92.0, 92.0, 347.7, 92.0], [1, 347.7, 92.0, 348.7, 92.0], [1, 91.0, 185.7, 92.0, 185.7], [1, 92.0, 185.7, 347.7, 185.7], [1, 347.7, 185.7, 348.7, 185.7], [1, 92.0, 92.0, 92.0, 185.7], [1, 347.7, 92.0, 347.7, 185.7], [1, 17.0, 93.0, 17.0, 184.7], [1, 15.0, 93.7, 15.0, 184.0], [1, 422.7, 93.0, 422.7, 184.7], [1, 424.7, 93.7, 424.7, 184.0], [1, 83.276, 17.0, 92.0, 17.0], [1, 92.0, 17.0, 347.7, 17.0], [1, 347.7, 17.0, 356.424, 17.0], [1, 89.553, 15.0, 92.0, 15.0], [1, 92.0, 15.0, 347.7, 15.0], [1, 347.7, 15.0, 350.147, 15.0], [1, 83.236, 260.7, 92.0, 260.7], [1, 92.0, 260.7, 347.7, 260.7], [1, 347.7, 260.7, 356.384, 260.7], [1, 89.513, 262.7, 92.0, 262.7], [1, 92.0, 262.7, 347.7, 262.7], [1, 347.7, 262.7, 350.107, 262.7], [1, 92.0, 14.052, 92.0, 15.0], [1, 92.0, 15.0, 92.0, 17.0], [1, 92.0, 17.0, 92.0, 92.0], [1, 92.0, 185.7, 92.0, 260.7], [1, 92.0, 260.7, 92.0, 262.7], [1, 92.0, 262.7, 92.0, 263.682], [1, 347.7, 14.052, 347.7, 15.0], [1, 347.7, 15.0, 347.7, 17.0], [1, 347.7, 17.0, 347.7, 92.0], [1, 347.7, 185.7, 347.7, 260.7], [1, 347.7, 260.7, 347.7, 262.7], [1, 347.7, 262.7, 347.7, 263.614], [1, 77.0, 93.0, 77.0, 184.7], [1, 362.7, 93.0, 362.7, 184.7]]],$=s=>document.getElementById(s),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),dims=[[250,88,73,430,268],[255.7,93.7,75,439.7,277.7]]
+let data=template,part=0,flat=false,yaw=-.53,pitch=.53,scale=1,dx=0,dy=0,run=0,W,H
 const selected=()=>part?[part-1]:[0,1],pi=Math.PI,clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
 function draw(){
  W=cv.clientWidth;H=cv.clientHeight;let d=Math.min(devicePixelRatio,2)
@@ -20,9 +47,10 @@ function draw(){
  $('fo').textContent=Math.round(t*100)+'%';$('lo').textContent=Math.round(u*100)+'%'
  $('size').innerHTML=selected().map(i=>(i?'盖　':'底　')+(flat?dims[i].slice(3):dims[i].slice(0,3)).join(' × ')+' mm').join('<br>')
  if(flat){
- let wide=W/H>1.52, k=scale*Math.min((W-44)/(part?440:wide?915:440),(H-92)/(part||wide?308:622))
+ let mw=Math.max(...selected().map(i=>dims[i][3])),mh=Math.max(...selected().map(i=>dims[i][4]))
+ let wide=W/mw>(H-100)/mh,k=scale*Math.min((W-40-(wide&&!part?24:0))/(mw*(wide&&!part?2:1)),(H-112-(!wide&&!part?32:0))/(mh*(!wide&&!part?2:1)))
  for(let i of selected()){
- let [,,,w,h]=dims[i];ctx.save();ctx.translate(!part&&wide?(i?227:-227)*k:0,!part&&!wide?(i?155:-155)*k:0)
+ let [,,,w,h]=dims[i];ctx.save();ctx.translate(!part&&wide?(i?1:-1)*(mw*k/2+12):0,!part&&!wide?(i?1:-1)*(mh*k/2+16):0)
  ctx.fillStyle='#415675';ctx.textAlign='center';ctx.fillText(i?'盒盖':'底盒',0,-h*k/2-8)
  for(let [r,x,y,a,b] of data[i]){ctx.beginPath();ctx.strokeStyle=r?'#dc4960':'#2360d8';ctx.setLineDash(r?[4,3]:[]);ctx.lineWidth=1.25;ctx.moveTo((x-w/2)*k,(h/2-y)*k);ctx.lineTo((a-w/2)*k,(h/2-b)*k);ctx.stroke()}
  ctx.restore()
@@ -30,9 +58,9 @@ function draw(){
  let faces=[],c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch)
  function project([x,y,z]){let v=s*x+c*y;return [c*x-s*y,q*v-p*z,p*v+q*z]}
  for(let i of selected()){
- let [w,h,r]=dims[i],sign=i&&!part?-1:1,base=part?0:i?76+Math.max(u,Math.min(1,(1-t)*8))*160*Math.min(1,t*5):0
+ let [w,h,r]=dims[i],sign=i&&!part?-1:1,base=part?0:i?dims[1][2]+1+Math.max(u,Math.min(1,(1-t)*8))*Math.max(30,dims[1][2]*2.13)*Math.min(1,t*5):0
  function face(points,tone){
- let pts=points.map(([x,y,z])=>project([x,y+(part?0:(i?-155:155)*(1-t)),base+sign*z]))
+ let pts=points.map(([x,y,z])=>project([x,y+(part?0:(i?-1:1)*(dims[1][4]/2+12)*(1-t)),base+sign*z]))
  faces.push({pts,tone,i,orig:pts})}
  let a=w/2,b=h/2
  const phase=(start,end)=>pi/4*(1-Math.cos(pi*clamp((t-start)/(end-start),0,1)))
@@ -52,7 +80,7 @@ function draw(){
  face([flap(0,.25),flap(15,2),flap(15,r-2),flap(0,r-.3)],5)}
  }}
  let all=faces.flatMap(f=>f.pts),xs=all.map(a=>a[0]),ys=all.map(a=>a[1]),mid=a=>(Math.min(...a)+Math.max(...a))/2,span=a=>Math.max(...a)-Math.min(...a)
- let K=scale*Math.min((W-65)/span(xs),(H-106)/span(ys),Math.min(W,H)/160)*.92
+ let K=scale*Math.min((W-65)/span(xs),(H-106)/span(ys))*.92
  ctx.scale(K,K);ctx.translate(-mid(xs),-mid(ys))
  let mx=mid(xs),my=Math.max(...ys)+5
  ctx.save();ctx.translate(mx,my);ctx.scale(1,.12);let sh=ctx.createRadialGradient(0,0,0,0,0,140);sh.addColorStop(0,'#14234135');sh.addColorStop(1,'#14234100');ctx.fillStyle=sh;ctx.fillRect(-140,-140,280,280);ctx.restore()
@@ -86,20 +114,20 @@ function draw(){
  return [...order(behind),...same,...order(front)]
  }
  for(let {pts,tone,i,orig} of order(faces)){
- let cols=i?['#5079d6','#315cb7','#193e86','#9bb7f7','#284f9a','#4065af']:['#f5eee0','#ddd1ba','#bdad93','#fffaf0','#e8dcc9','#d2bfa0']
+ let cols=palettes[i]
  ctx.beginPath();pts.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()
  ctx.save()
  if(orig!==pts){ctx.clip();ctx.beginPath();orig.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
- let gr=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,cols[tone]);gr.addColorStop(1,"#"+cols[tone].slice(1).match(/../g).map(m=>Math.round(parseInt(m,16)*.89).toString(16).padStart(2,"0")).join(""));ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=.75/K;ctx.strokeStyle=i?'#0d337f88':'#88785f99';ctx.stroke();ctx.restore()
+ let gr=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,cols[tone]);gr.addColorStop(1,"#"+cols[tone].slice(1).match(/../g).map(m=>Math.round(parseInt(m,16)*.89).toString(16).padStart(2,"0")).join(""));ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=.75/K;ctx.strokeStyle=ink[i][3]>75?'#ffffff40':'#16253c55';ctx.stroke();ctx.restore()
  }}
 function reset(){scale=1;dx=dy=0;yaw=-.53;pitch=.53;draw()}
 let paused=0,elapsed=0;function stop(){paused=0;cancelAnimationFrame(run);run=0;$('play').textContent='▶ 折叠演示'}
 function update(){stop();$('bar').hidden=flat;$('lidctrl').hidden=$('closeBox').hidden=!!part
  $('hint').textContent=(flat?'拖动平移':'拖动旋转')+'　·　滚轮或双指缩放　·　双击复位'
  $('legend').innerHTML=flat?'<i></i>裁切线　<i></i>折痕线':'<span style="color:#ad8656">●</span> 底盒　<span style="color:#315cb7">●</span> 盒盖'
- $('note').textContent=flat?'V2 DXF · 展开尺寸':'折叠示意 · 面板尺寸，不含纸厚'
- reset()}
-for(let id of ['parts','modes'])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{for(let e of $(id).children)e.classList.toggle('on',e===b);if(id=='parts')part=i;else flat=!!i;update()})
+ $('note').textContent=flat?'展开尺寸 · mm':'折叠示意 · 面板尺寸，不含纸厚'
+ refresh();reset()}
+for(let id of ['parts','modes'])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{for(let e of $(id).children)e.classList.toggle('on',e===b);if(id=='parts')part=i;else flat=!!i;if(id=='parts'&&part)choose(part-1);update();apply()})
 for(let id of ['lift','fold'])$(id).oninput=()=>{stop();if(id=='lift')$('fold').value=100;draw()}
 $('closeBox').onclick=()=>{stop();$('lift').value=0;$('fold').value=100;draw()}
 $('play').onclick=()=>{if(run){cancelAnimationFrame(run);run=0;paused=elapsed; $("play").textContent="▶ 继续";return}let start=performance.now()-(paused||0);paused=0;$('play').textContent='Ⅱ 暂停'
@@ -112,5 +140,83 @@ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
 cv.onpointermove=e=>{let a=pts.get(e.pointerId);if(!a)return;let d=pts.size==2?distance():0;pts.set(e.pointerId,e);if(d)return zoom(distance()/d)
  let x=e.clientX-a.clientX,y=e.clientY-a.clientY;if(flat||e.shiftKey){dx+=x;dy+=y}else{yaw+=x*.009;pitch=clamp(pitch+y*.009,-1.56,1.56)}draw()}
 cv.onlostpointercapture=cv.onpointercancel=e=>pts.delete(e.pointerId)
+const defaults=[[0,3,9,4],[63,44,0,16]],round=x=>+x.toFixed(4)
+let ink=defaults.map(v=>v.slice()),active=1,palettes=[]
+function choose(i){
+ active=i
+ for(let j=0;j<2;j++){
+ let b=$('pick'+j);b.style.background=i===j?'#e8efff':'#f6f8fb';b.setAttribute('aria-pressed',String(i===j))}
+ ink[i].forEach((v,k)=>$('r'+k).value=$('n'+k).value=v)
+}
+function refresh(){
+ palettes=ink.map(([c,m,y,k],i)=>{
+ const rgb=[c,m,y].map(v=>255*(1-v/100)*(1-k/100))
+ $('sw'+i).style.background='rgb('+rgb.map(Math.round).join(',')+')'
+ const colors=[1,.88,.72,1.08,.81,.93].map((f,index)=>'#'+rgb.map(v=>Math.round(clamp(v*f+Math.max(0,f-1)*110+(1-v/255)*[19,11,5,23,9,14][index],0,255)).toString(16).padStart(2,'0')).join(''))
+ return colors})
+ if(!flat)$('legend').innerHTML=palettes.map((p,i)=>'<span style="color:'+p[0]+';text-shadow:0 0 1px #123">●</span> '+(i?'盒盖':'底盒')).join('　')
+ $('export').textContent='下载刀版 PDF · '+['组合 2 页','底盒','盒盖'][part]
+ $('cap').textContent='盒盖 '+dims[1].slice(0,3).join(' × ')+' mm'
+}
+function resizeBox(L,B,D){
+ data=template.map((lines,i)=>{
+ const orig=[250+5.7*i,88+5.7*i],rim=90+2*i,delta=D-73
+ const face=[round(L+i*5.7),round(B+i*5.7)]
+ dims[i]=[...face,round(D+2*i),...face.map(v=>round(v+2*(rim+delta)))].map(round)
+ // Move the corner details intact. Only the uninterrupted wall spans stretch.
+ function map(x,axis){
+ const old=orig[axis]+2*rim,far=x>old/2,s=far?old-x:x
+ const edge=s<=17?s:s>=rim-15.1?s+delta:17+(s-17)*(rim-32.1+delta)/(rim-32.1)
+ return round(far?dims[i][3+axis]-edge:edge)
+ }
+ return lines.map(([r,x,y,a,b])=>[r,map(x,0),map(y,1),map(a,0),map(b,1)])
+ })
+}
+function apply(){
+ const inputs=[0,1,2].map(j=>$('d'+j)),channels=[0,1,2,3].map(j=>$('n'+j))
+ let msg=inputs.some(e=>!e.validity.valid)?'长宽 35–1200 mm，高 20–500 mm，可填一位小数。':channels.some(e=>!e.validity.valid)?'CMYK 请输入 0–100 的整数。':''
+ $('err').textContent=msg;$('export').disabled=!!msg
+ if(msg)return false
+ resizeBox(...inputs.map(e=>+e.value))
+ ink[active]=channels.map(e=>+e.value)
+ refresh();draw();return true
+}
+for(let i=0;i<3;i++)$('d'+i).oninput=()=>{scale=1;dx=dy=0;apply()}
+for(let i=0;i<4;i++)for(let key of ['r','n'])$(key+i).oninput=e=>{
+ if(e.target.validity.valid)$(key==='r'?'n'+i:'r'+i).value=e.target.value
+ apply()
+}
+for(let i=0;i<2;i++)$('pick'+i).onclick=()=>{choose(i);if(part) $('parts').children[i+1].click();apply()}
+$('restore').onclick=()=>{[250,88,73].forEach((v,i)=>$('d'+i).value=v);ink=defaults.map(v=>v.slice());choose(active);apply();update()}
+function pdf(ids){
+ const unit=72/25.4,fmt=x=>(x*unit).toFixed(5)
+ const objects=['','<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'],pages=[]
+ for(const i of ids){
+ const [l,b,d,w,h]=dims[i],W=w+20,H=h+32
+ let stream='1 J 1 j 0.32 w\n'
+ for(const r of [0,1]){
+ stream+=r?'0 0.82 0.55 0 K [4 2] 0 d\n':'0.88 0.56 0 0 K [] 0 d\n'
+ for(const [kind,x,y,a,b] of data[i])if(kind===r)stream+=fmt(x+10)+' '+fmt(y+10)+' m '+fmt(a+10)+' '+fmt(b+10)+' l S\n'
+ }
+ const label=(y,t,size)=>'BT /F '+size+' Tf '+fmt(10)+' '+fmt(y)+' Td ('+t+') Tj ET\n'
+ stream+='0 0 0 1 k\n'+label(h+25,'V10   /   '+(i?'LID':'BASE')+'    '+[l,b,d].join(' x ')+' mm     /     1:1',10)
+ stream+=label(h+20,'Flat '+w+' x '+h+' mm    |    Blue: cut    Red: crease    |    Print at 100%',8)
+ stream+=label(h+15,'CMYK   '+ink[i].join(' / ')+'   %',8)
+ stream+=ink[i].map(v=>v/100).join(' ')+' k '+fmt(W-25)+' '+fmt(h+14)+' '+fmt(15)+' '+fmt(4)+' re f\n'
+ const id=objects.length;pages.push(id+' 0 R')
+ objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+fmt(W)+' '+fmt(H)+'] /Resources << /Font << /F 3 0 R >> >> /Contents '+(id+1)+' 0 R >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream')
+ }
+ objects[2]='<< /Type /Pages /Kids ['+pages.join(' ')+'] /Count '+ids.length+' >>'
+ let result='%PDF-1.4\n',xref='xref\n0 '+objects.length+'\n0000000000 65535 f \n'
+ for(let i=1;i<objects.length;i++){xref+=String(result.length).padStart(10,'0')+' 00000 n \n';result+=i+' 0 obj\n'+objects[i]+'\nendobj\n'}
+ return result+xref+'trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+result.length+'\n%%EOF\n'
+}
+$('export').onclick=()=>{
+ if(!apply())return
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([pdf(selected())],{type:'application/pdf'}))
+ a.href=url;a.download='V10-'+['Set','Base','Lid'][part]+'-'+dims[part===2?1:0].slice(0,3).join('x')+'mm.pdf'
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+choose(1);apply()
 window.onresize=draw;update()
 </script></html>
