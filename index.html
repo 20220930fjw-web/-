@@ -76,7 +76,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #flipTools button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dbe3f0;color:#25426b}
 #flipTools button[aria-pressed=true]{background:#e0ebff;border-color:#719cf2;color:#124ebc}
 #flipTools button:hover{border-color:#719cf2}
-</style>
+#shapes{padding:10px;background:#f4f7fc;border-radius:12px}#shapes summary{cursor:pointer;font-weight:600} .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}#shapes button{background:white;border:1px solid #d9e1ee;padding:7px 4px}#paint label{display:flex;flex-direction:row;align-items:center;gap:5px}#paint input{width:16px;margin:0}#paint input[type=color]{width:38px;height:28px;padding:1px}#pad{display:block;position:static;height:auto;width:100%;background:white;cursor:crosshair;border:1px solid #cad5e5;border-radius:8px}#shapes .row{margin:8px 0}#svgExport{background:#146a60;color:#fff;padding:12px;font-weight:600}#shapes [hidden]{display:none!important}</style>
 <header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V15　/　网页分享</small></header>
 <main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
@@ -98,18 +98,23 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <label>内粘口 / mm <input id=glue type=number required min=1 max=100 step=0.1 value=15></label>
 <label>粘口倒角 / mm <input id=bevel type=number required min=0 max=100 step=0.01 value=2.99></label>
 <div class=row hidden id=widthChoice><button id=dieline>按刀线宽 272</button><button id=caption>按标题宽 208</button></div></div><small id=cap></small></section>
-<section><div class=row><strong>图标贴图</strong><small id=count>0 个</small></div>
+<section><div class=row><strong>贴图与图形</strong><small id=count>0 个</small></div>
 <div id=printSide class=group><button class=on>外侧</button><button>内侧</button></div>
 <small id=faceHelp></small><div class=row><select id=piece aria-label="贴图部件"><option>地盒（底盒）</option><option selected>天盖（盒盖）</option></select><select id=panel aria-label="贴图位置"><option>主面</option><option>前侧</option><option>后侧</option><option>左侧</option><option>右侧</option></select></div>
 <input id=files hidden type=file multiple accept="image/png,image/jpeg,image/webp,image/svg+xml">
-<button id=upload>＋ 上传图标</button>
+<button id=upload>＋ 上传图标</button><details id=shapes open><summary>添加图形</summary>
+<div class=shapeGrid><button id=rectAdd>▭ 矩形</button><button id=circleAdd>○ 圆形</button><button id=triAdd>△ 三角形</button><button id=freeAdd>✎ 任意形状</button></div>
+<div id=freeBox hidden><small>点选顶点或按住手绘，完成后自动闭合。</small><canvas id=pad width=600 height=360></canvas><div class=row><button id=undoPt>撤一步</button><button id=clearPt>清空</button><button id=finishPt disabled>添加到盒面</button></div></div>
+<div class=row id=paint><label><input id=fillOn type=checkbox checked>填充<input type=color id=fillCol value="#2874db"></label><label><input id=edgeOn type=checkbox>描边<input type=color id=edgeCol value="#193367"></label></div>
+<div class=row><label>描边粗细 / 短边 %<input id=edgeSize type=number min=0.1 max=35 step=0.1 value=3></label><label id=ratioLabel>矩形宽高比<input id=rectRatio type=number min=0.1 max=10 step=0.1 value=1.6></label></div>
+<small id=shapeNote>图形放在当前贴图面，可拖动、旋转、缩放。选中图形可修改样式。</small></details>
 <label style="flex-direction:row;align-items:center;font-size:13px"><input type=checkbox id=across style="width:auto">允许跨面拖动</label><small>直接拖动图标调整位置，拖空白处调整视角。跨面时可在同一部件的可贴图面之间移动。</small>
 <small>支持 PNG、JPG、WebP、SVG。选中图标后可切换贴图面。贴图自动保存在当前浏览器。分享当前盒型时会包含该款的全部贴图。</small>
 <small id=artmsg role=status></small>
-<div id=artcontrols hidden><select id=layers aria-label="切换图标"></select>
+<div id=artcontrols hidden><select id=layers aria-label="切换图层"></select>
 <div class=row><small id=physical></small><button id=turn>旋转 90°</button></div>
 <div class=row id=flipTools><button id=flipX aria-pressed=false><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"><path d="M10 1V19" stroke-dasharray="2 2"/><path d="M7 4V16H1Z" fill="currentColor" fill-opacity=".25"/><path d="M13 4V16H19Z"/></svg>水平翻转</button><button id=flipY aria-pressed=false><svg style="transform:rotate(90deg)" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"><path d="M10 1V19" stroke-dasharray="2 2"/><path d="M7 4V16H1Z" fill="currentColor" fill-opacity=".25"/><path d="M13 4V16H19Z"/></svg>垂直翻转</button></div>
-<div class=row><label for=mm style="display:block">图标宽度 / mm</label><input style="width:98px" id=mm type=number step=any min=0.001></div>
+<div class=row><label for=mm style="display:block">图层宽度 / mm</label><input style="width:98px" id=mm type=number step=any min=0.001></div>
 <label>大小<input id=mag type=range min=0.01 step=0.01 max=100><output id=magout></output></label>
 <label>水平<input id=px type=range min=-100 max=100><output id=pxout></output></label>
 <label>垂直<input id=py type=range min=-100 max=100><output id=pyout></output></label>
@@ -122,14 +127,14 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <div id=inks><div class=ink style="margin:6px 0"><span style="color:#007da8">C</span><input aria-label="C 滑块" style="accent-color:#04aada" id=r0 type=range><input aria-label="C 百分比" id=n0 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#bc2978">M</span><input aria-label="M 滑块" style="accent-color:#d53384" id=r1 type=range><input aria-label="M 百分比" id=n1 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#956700">Y</span><input aria-label="Y 滑块" style="accent-color:#e8b31b" id=r2 type=range><input aria-label="Y 百分比" id=n2 type=number required min=0 max=100 step=1></div><div class=ink style="margin:6px 0"><span style="color:#233249">K</span><input aria-label="K 滑块" style="accent-color:#233249" id=r3 type=range><input aria-label="K 百分比" id=n3 type=number required min=0 max=100 step=1></div></div>
 <small>屏幕为近似色，印刷请以打样为准。</small></section>
 <div id=err role=alert></div>
-<label id=prooflabel><input type=checkbox checked id=proof>PDF 包含尺寸标注与边界辅助线</label><small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，图标以 RGB 位图嵌入，纸色仅预览。生产前请核对纸厚、出血和套合间隙。</small>
-<button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含天地盒、三款围箱及五款常规盒型。有内侧图标的部件会另加内侧页。各款独立保存编辑设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
+<label id=prooflabel><input type=checkbox checked id=proof>PDF / SVG 包含尺寸标注与边界辅助线</label><small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，图形保留矢量。SVG 内嵌贴图，PDF 中上传的贴图按位图输出。纸色仅预览。生产前请核对纸厚、出血和套合间隙。</small>
+<button id=svgExport>下载刀版 SVG · 含贴图</button><small>组合导出时各刀版上下排列。单独选底盒或盒盖可分别导出。内侧有贴图时另附内侧刀版。</small><button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含天地盒、三款围箱及五款常规盒型。有内侧图标的部件会另加内侧页。各款独立保存编辑设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
 <dialog id=board><div class=tools10><h3>多盒摆放</h3><button id=moreBox>＋ 继续添加</button><button id=publishBoard>分享摆放</button><button id=portableBoard>下载带图网页</button><button id=saveBoard>导出 PNG</button><button id=backEdit>返回编辑</button></div>
 <canvas width=1920 height=1080 id=stage10></canvas>
 <div class=tools10><select aria-label="选中盒子" id=boxItems></select><button id=arrange>自动排列</button><button id=upBox>置顶</button><button id=dupBox>复制</button><button id=delBox>移除</button>
 <label>旋转<input id=spin type=range min=-180 max=180><output id=angle10></output></label><label>大小<input id=ratio type=range min=10 max=160><output id=ratio10></output></label></div>
 <small>拖动盒子移动位置，滚轮缩放。加入时保存当前款式和贴图，后续编辑不影响已摆放的盒子。画面为自由比例示意。</small></dialog>
-<dialog id=sharePop><strong>分享设计</strong><p id=shareMsg></p><input id=shareAddress aria-label="设计链接" readonly hidden><button id=copyURL hidden>复制链接</button><button id=previewLink hidden>试开链接</button><button id=dismiss>关闭</button></dialog>
+<dialog id=svgPicker style="border:0;border-radius:16px;padding:20px;max-width:min(94vw,430px);color:#173666"><strong>下载刀版 SVG</strong><p>单张画板按上机尺寸 1:1 导出，含贴图和出血。组合文件上下排列，间隔 10 mm。</p><div id=svgChoices style="display:grid;gap:8px"></div><button id=cancelSvg>取消</button></dialog><dialog id=sharePop><strong>分享设计</strong><p id=shareMsg></p><input id=shareAddress aria-label="设计链接" readonly hidden><button id=copyURL hidden>复制链接</button><button id=previewLink hidden>试开链接</button><button id=dismiss>关闭</button></dialog>
 <script id="v12data" type="application/json">{}</script>
 <script>
 const embedded=document.getElementById('v12data')
@@ -592,7 +597,7 @@ function apply(){
  else if(!$('bevel').validity.valid||+$('bevel').value*2>=+inputs[2].value)msg='倒角需为 0–100 mm，且小于高度的一半。'
  else if(2*(+inputs[0].value + +inputs[1].value) + +$('glue').value + 2*+$('margin').value>5080)msg='上机宽度超过 5080 mm，请减小尺寸或出血。'
  }
- $('err').textContent=msg;$('collection').disabled=$('export').disabled=!!msg
+ $('err').textContent=msg;$('collection').disabled=$('export').disabled=$('svgExport').disabled=!!msg
  if(msg)return false
  bleed=+$("margin").value
  if(model){glue=+$('glue').value;bevel=+$('bevel').value}
@@ -707,8 +712,84 @@ function showSide(inner){
 $('printSide').children[0].onclick=()=>showSide(false)
 $('printSide').children[1].onclick=()=>showSide(true)
 $('moveSide').onclick=()=>{if(art[chosen]){art[chosen].inner=!art[chosen].inner;focusArt(chosen)}}
+const shapeNames=['矩形','圆形','三角形','任意形状']
+function validShape(s){
+ return s&&Number.isInteger(s.kind)&&s.kind>=0&&s.kind<4&&[s.fill,s.stroke].every(c=>typeof c==='string'&&/^(none|#[0-9a-f]{6})$/i.test(c))&&Number.isFinite(s.pen)&&s.pen>=.1&&s.pen<=35&&Number.isFinite(s.ratio)&&s.ratio>=.05&&s.ratio<=20&&(s.kind!==3||Array.isArray(s.points)&&s.points.length>=3&&s.points.length<=1200&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isFinite(x)&&x>=0&&x<=1)))
+}
+function shapeGeometry(s){
+ if(!validShape(s))throw Error('图形数据无效')
+ const w=Math.round(640*Math.min(1,s.ratio)),h=Math.round(640*Math.min(1,1/s.ratio))
+ const pen=Math.min(w,h)*s.pen/100,p=s.stroke==='none'?0:pen/2
+ const vertices=s.kind===3?s.points:s.kind===2?[[.5,0],[1,1],[0,1]]:[[0,0],[1,0],[1,1],[0,1]]
+ const points=vertices.map(([x,y])=>[round(p+x*(w-2*p)),round(p+y*(h-2*p))])
+ return {w,h,pen,p,points}
+}
+function shapeCanvas(s){
+ const {w,h,pen,p,points}=shapeGeometry(s),im=document.createElement('canvas')
+ im.width=w;im.height=h
+ const g=im.getContext('2d');g.beginPath()
+ if(s.kind===1)g.arc(w/2,h/2,w/2-p,0,Math.PI*2)
+ else points.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y))
+ g.closePath();g.lineJoin='round';g.lineWidth=pen
+ if(s.fill!=='none'){g.fillStyle=s.fill;g.fill()}
+ if(s.stroke!=='none'){g.strokeStyle=s.stroke;g.stroke()}
+ return im
+}
+function styleShape(kind,ratio,points){
+ if(!$('fillOn').checked&&!$('edgeOn').checked)$('fillOn').checked=true
+ return {kind,points,ratio:kind===0?clamp(+$('rectRatio').value||1,.1,10):ratio,pen:clamp(+$('edgeSize').value||.1,.1,35),fill:$('fillOn').checked?$('fillCol').value:'none',stroke:$('edgeOn').checked?$('edgeCol').value:'none'}
+}
+function addShape(kind,ratio=1,points){
+ const shape=styleShape(kind,ratio,points),i=model?0:$('piece').selectedIndex,f=$('panel').selectedIndex
+ if(i<0||f<0)return
+ art.push({i,f,inner:!model&&inside,shape,image:shapeCanvas(shape),name:shapeNames[kind],mag:45,rot:0,px:0,py:0})
+ focusArt(art.length-1);saveDraft()
+}
+function syncShape(s){
+ $('shapeNote').textContent=s?'正在编辑「'+shapeNames[s.kind]+'」，可在下方调整尺寸和位置。':'图形放在当前贴图面，可拖动、旋转、缩放。选中图形可修改样式。'
+ if(!s)return
+ for(const [k,c] of [['fill',s.fill],['edge',s.stroke]]){
+ $(k+'On').checked=c!=='none'
+ if(c!=='none')$(k+'Col').value=c
+ }
+ if(document.activeElement!==$('edgeSize'))$('edgeSize').value=s.pen
+ if(!s.kind&&document.activeElement!==$('rectRatio'))$('rectRatio').value=s.ratio
+}
+for(const id of ['fillOn','edgeOn','fillCol','edgeCol','edgeSize','rectRatio'])$(id).oninput=()=>{
+ if(id==='fillCol')$('fillOn').checked=true
+ if(id==='edgeCol'||id==='edgeSize')$('edgeOn').checked=true
+ if(!$('fillOn').checked&&!$('edgeOn').checked)$(id==='fillOn'?'edgeOn':'fillOn').checked=true
+ const a=art[chosen],s=a?.shape
+ if(!s)return
+ a.shape=styleShape(s.kind,s.ratio,s.points);a.image=shapeCanvas(a.shape);sync();draw()
+}
+;['rectAdd','circleAdd','triAdd'].forEach((id,k)=>$(id).onclick=()=>addShape(k))
+const pad=$('pad'),trace=[],steps=[]
+function showPath(){
+ const g=pad.getContext('2d');g.clearRect(0,0,600,360);g.beginPath()
+ trace.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y))
+ g.strokeStyle='#2359bf';g.lineWidth=3;g.stroke();g.fillStyle='#2359bf24';g.fill()
+ g.fillStyle='#2359bf';for(const [x,y] of trace)g.fillRect(x-4,y-4,8,8)
+ $('finishPt').disabled=trace.length<3
+}
+$('freeAdd').onclick=()=>{$('freeBox').hidden=!$('freeBox').hidden;showPath()}
+function addPoint(e){
+ const r=pad.getBoundingClientRect(),x=clamp((e.clientX-r.left)*600/r.width,0,600),y=clamp((e.clientY-r.top)*360/r.height,0,360),last=trace.at(-1)
+ if(trace.length>=1200||last&&Math.hypot(x-last[0],y-last[1])<3)return
+ trace.push([x,y]);showPath()
+}
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);steps.push(trace.length);addPoint(e)}
+pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))addPoint(e)}
+$('undoPt').onclick=()=>{trace.length=steps.pop()||0;showPath()}
+$('clearPt').onclick=()=>{trace.length=steps.length=0;showPath()}
+$('finishPt').onclick=()=>{
+ const xs=trace.map(p=>p[0]),ys=trace.map(p=>p[1]),l=Math.min(...xs),t=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-t
+ if(w<2||h<2||w/h<.05||w/h>20){$('shapeNote').textContent='请绘制有宽度和高度的图形。';return}
+ addShape(3,w/h,trace.map(([x,y])=>[round((x-l)/w),round((y-t)/h)]))
+ $('clearPt').click();$('freeBox').hidden=true
+}
 function sync(){
- faceUI()
+ faceUI();syncShape(art[chosen]?.shape)
  const a=art[chosen];$('count').textContent=art.length+' 个';$('artcontrols').hidden=!a
  if(!a)return
  const {bw,bh}=layout(a)
@@ -779,7 +860,9 @@ $('files').onchange=async e=>{
  image.width=Math.max(1,Math.round(im.naturalWidth*factor));image.height=Math.max(1,Math.round(im.naturalHeight*factor))
  const g=image.getContext('2d');g.drawImage(im,0,0,image.width,image.height);g.getImageData(0,0,1,1)
  const n=targetArt.filter(a=>a.i===i&&a.f===f&&!!a.inner===inner).length
- targetArt.push({i,f,inner,image,name:file.name,mag:files.length>1?Math.min(42,90/files.length):45,rot:0,px:files.length>1?Math.round(-90+180*added/(files.length-1)):n?((n*37)%160)-80:0,py:0})
+ let vector
+ if(file.type==='image/svg+xml')vector=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})
+ targetArt.push({i,f,inner,image,vector,name:file.name,mag:files.length>1?Math.min(42,90/files.length):45,rot:0,px:files.length>1?Math.round(-90+180*added/(files.length-1)):n?((n*37)%160)-80:0,py:0})
  added++
  }catch{bad++}finally{URL.revokeObjectURL(url)}
  }
@@ -843,13 +926,14 @@ function sheets(all){
  for(const m of all?presets.map((_,i)=>i):[model]){
  const design=designs[m]
  model=m;art=design.art;glue=design.glue;bevel=design.bevel;bleed=design.bleed
- resizeBox(...design.size,design.lidSize)
+ if(m!==original.model)resizeBox(...design.size,design.lidSize)
+ else{data=original.data;dims.splice(0,dims.length,...original.dims)}
  for(const i of all?(m?[0]:[0,1]):selected()){
  for(const inner of [false,true]){
  const marks=art.filter(a=>a.i===i&&!!a.inner===inner)
  if(inner&&(m||!marks.length))continue
  pages.push({title:m?titles[m]:'天地盒 · '+(i?'天盖':'地盒')+(inner?'内侧':'外侧'),isCase:!!m,dim:dims[i],sheet:press(i),lines:pathsFor(i,inner),bleed,
- marks:marks.map(a=>({image:a.image,m:matrix(a,plane(a))}))})
+ marks:marks.map(a=>({image:a.image,shape:a.shape,vector:a.vector,m:matrix(a,plane(a))}))})
  }
  }
  }
@@ -885,16 +969,32 @@ function pdf(all=false){
  const id=bitmap(canvas);resources.add('/I'+id+' '+id+' 0 R')
  content+='q '+[A,-B,-C,D,E+C,H-F-D].map(fmt).join(' ')+' cm /I'+id+' Do Q\n'
  }
- for(const {image,m} of marks){
- m[4]+=bleed;m[5]+=bleed;put(image,m)
+ function printShape(s,[A,B,C,D,E,F]){
+ const {w,h,p,points,pen}=shapeGeometry(s)
+ const rgb=c=>c.slice(1).match(/../g).map(v=>(parseInt(v,16)/255).toFixed(5)).join(' ')
+ const xy=([x,y])=>[x,y].map(v=>v.toFixed(5)).join(' ')
+ // Native shape coordinates use the same top-left frame as the SVG.
+ content+='q '+[A/w,-B/w,C/h,-D/h,E,H-F].map(fmt).join(' ')+' cm 1 j '+pen.toFixed(4)+' w [] 0 d\n'
+ if(s.fill!=='none')content+=rgb(s.fill)+' rg\n'
+ if(s.stroke!=='none')content+=rgb(s.stroke)+' RG\n'
+ if(s.kind===1){
+ const c=w/2,r=c-p,k=r*.5522847498
+ content+=xy([c+r,c])+' m\n'
+ for(const [x,y] of [[1,0],[0,1],[-1,0],[0,-1]])content+=[[c+x*r-y*k,c+y*r+x*k],[c-y*r+x*k,c+x*r+y*k],[c-y*r,c+x*r]].map(xy).join(' ')+' c\n'
+ }else points.forEach((v,i)=>content+=xy(v)+(i?' l\n':' m\n'))
+ content+='h '+(s.stroke==='none'?'f':s.fill==='none'?'S':'B')+' Q\n'
+ }
+ for(const {image,m,shape} of marks){
+ m[4]+=bleed;m[5]+=bleed
+ if(shape)printShape(shape,m);else put(image,m)
  }
  if($('proof').checked){
  const rect=(off,x,y)=>[off,off,x,y].map(fmt).join(' ')+' re S\n'
  content+='q 0.83 0.1 0.55 0.2 K '+rect(.1,W-.2,H-.2)+'0 0 0 0.42 K [3 3] 0 d '+rect(bleed,w,h)+'Q\n'
  const label=document.createElement('canvas'),long=bleed>=5||(isCase&&bleed>=2)
- const lines=long?[title+'    尽刀尺寸 '+sizeText([w,h])+'     /     上机尺寸 '+sizeText([W,H])+'     /     单边出血 '+bleed+' mm     /     1:1']:
- [title+'   1:1   单边出血 '+bleed+' mm','尽刀尺寸 '+sizeText([w,h]),'上机尺寸 '+sizeText([W,H])]
- const width=long?Math.min(170,W-6):isCase?Math.min(74,W-4):Math.min(54,d+14)
+ const lines=long?[title+' '+sizeText([l,b,d])+'    尽刀尺寸 '+sizeText([w,h])+'     /     上机尺寸 '+sizeText([W,H])+'     /     单边出血 '+bleed+' mm     /     1:1']:
+ [title+' '+sizeText([l,b,d])+'   1:1   单边出血 '+bleed+' mm','尽刀尺寸 '+sizeText([w,h]),'上机尺寸 '+sizeText([W,H])]
+ const width=long?Math.min(225,W-6):isCase?Math.min(74,W-4):Math.min(54,d+14)
  const height=long?Math.min(4,bleed*.8):10
  label.width=Math.ceil(width*20);label.height=Math.ceil(height*20)
  const g=label.getContext('2d'),lh=label.height/lines.length
@@ -919,10 +1019,68 @@ function pdf(all=false){
  chunks.push(xref+'trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+length+'\n%%EOF\n')
  return new Blob(chunks,{type:'application/pdf'})
 }
+function svgArt({image,m,shape,vector}){
+ if(!m.every(Number.isFinite))throw Error('贴图位置异常')
+ const transform='matrix('+m.map(v=>+v.toFixed(9)).join(' ')+')'
+ if(shape){
+ const {w,h,p,pen,points}=shapeGeometry(shape)
+ const node=shape.kind===1?'<circle cx="'+w/2+'" cy="'+h/2+'" r="'+(w/2-p)+'"':shape.kind===0?'<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'"':'<polygon points="'+points.map(v=>v.join(',')).join(' ')+'"'
+ return '<g transform="'+transform+' scale('+1/w+' '+1/h+')">'+node+' fill="'+shape.fill+'" stroke="'+shape.stroke+'" stroke-width="'+pen+'" stroke-linejoin="round"/></g>'
+ }
+ const src=typeof vector==='string'&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+/]+=*$/.test(vector)?vector:image.toDataURL('image/png')
+ return '<image width="1" height="1" preserveAspectRatio="none" transform="'+transform+'" xlink:href="'+src+'"/>'
+}
+function svgDocument(pages){
+ const width=Math.max(...pages.map(p=>p.sheet[0])),height=round(pages.reduce((n,p)=>n+p.sheet[1]+10,-10))
+ let offset=0
+ const groups=pages.map(({title,dim,sheet,lines,marks,bleed},j)=>{
+ const [l,b,d,w,h]=dim,[W,H]=sheet
+ const label=title+' '+sizeText([l,b,d])+' · 尽刀 '+sizeText([w,h])+' · 上机 '+sizeText(sheet)
+ let g='<g id="sheet-'+j+'" transform="translate(0 '+offset+')"><title>'+label+'</title>'
+ if($('proof').checked){
+ g+='<g id="dimensions-'+j+'"><rect width="'+W+'" height="'+H+'" fill="none" stroke="#159477" stroke-width=".12"/><rect x="'+bleed+'" y="'+bleed+'" width="'+w+'" height="'+h+'" fill="none" stroke="#8b9bb0" stroke-width=".1" stroke-dasharray="1 1"/>'
+ g+='<text x="'+W/2+'" y="'+(bleed>=4?bleed*.68:4)+'" text-anchor="middle" fill="#173b67" font-size="'+Math.min(3,W/(label.length+2),bleed>=4?bleed*.6:3)+'">'+label+'</text></g>'
+ }
+ g+='<g transform="translate('+bleed+' '+bleed+')"><g id="artwork-'+j+'">'+marks.map(svgArt).join('')+'</g>'
+ for(const r of [0,1]){
+ const path=lines.filter(v=>v[0]===r).map(([,x,y,a,b])=>'M'+x+' '+round(h-y)+'L'+a+' '+round(h-b)).join('')
+ g+='<path id="'+(r?'crease':'cut')+'-'+j+'" fill="none" stroke="'+(r?'#dc4960':'#2360d8')+'" stroke-width="0.113" '+(r?'stroke-dasharray="1.41 .706"':'')+' d="'+path+'"/>'
+ }
+ offset=round(offset+H+10)
+ return g+'</g></g>'
+ })
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+width+'mm" height="'+height+'mm" viewBox="0 0 '+width+' '+height+'">'+groups.join('')+'</svg>'
+}
+function fileDims(){
+ return selected().map(i=>(model?'':i?'Lid-':'Base-')+dims[i].slice(0,3).join('x')+'mm').join('_')
+}
+$('svgExport').onclick=()=>{
+ if(!apply())return
+ const pages=sheets(false)
+ if(pages.length===1)return saveSvg(pages)
+ const box=$('svgPicker'),choices=$('svgChoices')
+ choices.replaceChildren()
+ function choice(label,list){
+ const button=document.createElement('button')
+ button.textContent=label;button.style.cssText='background:#eaf1ff;color:#174dc3;padding:12px'
+ button.onclick=()=>{saveSvg(list);box.close()}
+ choices.appendChild(button)
+ }
+ for(const p of pages)choice(p.title+' · '+sizeText(p.sheet),[p])
+ choice('合并为一张 SVG · 共 '+pages.length+' 张刀版',pages)
+ box.showModal()
+}
+$('cancelSvg').onclick=()=>$('svgPicker').close()
+function saveSvg(pages){
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(new Blob([svgDocument(pages)],{type:'image/svg+xml;charset=utf-8'}))
+ a.href=url;a.download='V15-'+(pages.length===1?pages[0].title+'-'+pages[0].dim.slice(0,3).join('x')+'mm':titles[model]+'-'+fileDims())+'.svg'
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
 function download(all){
  if(!apply())return
  const a=document.createElement('a'),url=URL.createObjectURL(pdf(all))
- a.href=url;a.download=all?'V10-All.pdf':'V10-'+(model?['','Case-10','Case-20H','Case-20V','0201','0200','StraightTuck','ReverseTuck','SealEnd'][model]:['Set','Base','Lid'][part])+'-'+dims[part===2?1:0].slice(0,3).join('x')+'mm.pdf'
+ a.href=url;a.download=all?'V10-All.pdf':'V10-'+(model?['','Case-10','Case-20H','Case-20V','0201','0200','StraightTuck','ReverseTuck','SealEnd'][model]:['Set','Base','Lid'][part])+'-'+fileDims()+'.pdf'
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 $('export').onclick=()=>download(false)
@@ -1068,7 +1226,7 @@ async function readLink(code){
  function check(d,m){
  if(!ok(m,8)||!ok(d.part,2)||!Array.isArray(d.art)||d.art.length>250||!Array.isArray(d.ink)||d.ink.length!==2||!d.ink.every(c=>nums(c,4)))throw Error('盒型数据异常')
  for(const a of d.art){
- if(!ok(a.i,m?0:1)||!ok(a.f,m?3:4)||!ok(a.rot,3)||!ok(a.image,p.images.length-1)||!nums([a.mag,a.px,a.py],3)||typeof a.name!=='string')throw Error('贴图数据异常')
+ if(!ok(a.i,m?0:1)||!ok(a.f,m?3:4)||!ok(a.rot,3)||(a.shape?!validShape(a.shape):!ok(a.image,p.images.length-1))||!nums([a.mag,a.px,a.py],3)||typeof a.name!=='string')throw Error('贴图数据异常')
  }
  }
  p.models.forEach((d,m)=>{if(d){check(d,m);if((d.lidSize!==undefined&&(!nums(d.lidSize,3)||d.lidSize.some((x,i)=>x<(i===2?20:35)||x>(i===2?502:1205.7))))||!nums(d.size,3)||d.size.some(x=>x<=0)||!ok(d.active,1))throw Error('尺寸数据异常')}})
@@ -1097,6 +1255,7 @@ function pack(scope){
  remember()
  const images=[],refs=new Map()
  function encode(a){
+ if(a.shape)return {...a,image:null}
  if(!refs.has(a.image)){
  let png=imageCache.get(a.image)
  if(!png){png=a.image.toDataURL('image/png');imageCache.set(a.image,png)}
@@ -1119,7 +1278,7 @@ async function unpack(p){
  canvas.getContext('2d').drawImage(img,0,0)
  imageCache.set(canvas,png);images.push(canvas)
  }
- const decode=a=>{if(!images[a.image])throw Error('贴图缺失');return {...a,image:images[a.image]}}
+ const decode=a=>{if(a.shape)return {...a,image:shapeCanvas(a.shape)};if(!images[a.image])throw Error('贴图缺失');return {...a,image:images[a.image]}}
  p.models.forEach((d,m)=>{if(d)designs[m]={...d,art:d.art.map(decode)}})
  items.splice(0,items.length,...p.boxes.map(it=>({...it,art:it.art.map(decode)})))
  current=items.length?clamp(p.current,0,items.length-1):-1
@@ -1179,7 +1338,8 @@ $('copyURL').onclick=async()=>{
 let shareResult=''
 async function makeLink(p){
  message('正在生成带贴图的分享链接…')
- const compact={...p,images:p.images.slice()}
+ const simplified=d=>d&&({...d,art:d.art.map(({vector,...a})=>a)})
+ const compact={...p,models:p.models.map(simplified),boxes:p.boxes.map(simplified),images:p.images.slice()}
  let code=await encodeLink(p),preview=false
  if(!code||code.length>12000){
  const originals=await Promise.all(p.images.map(async src=>{const img=new Image();img.src=src;await img.decode();return img}))
@@ -1202,13 +1362,13 @@ async function makeLink(p){
  const link=location.origin+location.pathname+fragmentPrefix+code
  message((p.scope==='board'?'整组摆放':'当前盒型')+'已打包。任何获得链接的人都能查看这份副本。'+(preview?'链接中的贴图已压缩，仅供预览。':'')+(link.length>2000?' 链接较长，聊天软件可能截断。可先试开，或发送带图网页。':''),link)
 }
-function previousDraft(older=false){
+function previousDraft(older=0){
  if(!db||shared||snapshotPath||location.protocol==='file:')return
- const path=older?'/20220930fjw-web/-/ee1cf4b71583bb36a7c1d696351ebab824800a36/index.html':'/20220930fjw-web/-/3c73bfca7292a66d1a6d5dbd47403f8ef63b219d/index.html'
+ const path=older===0?'/20220930fjw-web/-/04943ee090b2bc5e2c453f70ff121e20b7e38084/index.html':older===2?'/20220930fjw-web/-/ee1cf4b71583bb36a7c1d696351ebab824800a36/index.html':'/20220930fjw-web/-/3c73bfca7292a66d1a6d5dbd47403f8ef63b219d/index.html'
  if(location.pathname===path)return
  const q=db.transaction('drafts').objectStore('drafts').get(path)
  q.onsuccess=()=>{
- if(!q.result){if(!older)previousDraft(true);return}
+ if(!q.result){if(older<2)previousDraft(older+1);return}
  $('oldDraft').hidden=false
  $('oldDraft').onclick=async()=>{
  if(!confirm('读取原 V15 最近保存的设计并替换当前工作区？原 V15 草稿会保留。'))return
