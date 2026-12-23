@@ -76,9 +76,9 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #flipTools button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dbe3f0;color:#25426b}
 #flipTools button[aria-pressed=true]{background:#e0ebff;border-color:#719cf2;color:#124ebc}
 #flipTools button:hover{border-color:#719cf2}
-#shapes{padding:10px;background:#f4f7fc;border-radius:12px}#shapes summary{cursor:pointer;font-weight:600} .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}#shapes button{background:white;border:1px solid #d9e1ee;padding:7px 4px}#paint label{display:flex;flex-direction:row;align-items:center;gap:5px}#paint input{width:16px;margin:0}#paint input[type=color]{width:38px;height:28px;padding:1px}#pad{display:block;position:static;height:auto;width:100%;background:white;cursor:crosshair;border:1px solid #cad5e5;border-radius:8px}#shapes .row{margin:8px 0}#svgExport{background:#146a60;color:#fff;padding:12px;font-weight:600}#shapes [hidden]{display:none!important}</style>
+#shapes{padding:10px;background:#f4f7fc;border-radius:12px}#shapes summary{cursor:pointer;font-weight:600} .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}#shapes button{background:white;border:1px solid #d9e1ee;padding:7px 4px}#paint label{display:flex;flex-direction:row;align-items:center;gap:5px}#paint input{width:16px;margin:0}#paint input[type=color]{width:38px;height:28px;padding:1px}#pad{display:block;position:static;height:auto;width:100%;background:white;cursor:crosshair;border:1px solid #cad5e5;border-radius:8px}#shapes .row{margin:8px 0}#svgExport{background:#146a60;color:#fff;padding:12px;font-weight:600}#shapes [hidden]{display:none!important}#artcontrols #layerDims label{display:flex;flex:1;min-width:0;flex-direction:column}#layerDims input{width:100%}#shapes label:has(#edgeSize){flex:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between}#edgeSize{width:38%}</style>
 <header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V15　/　网页分享</small></header>
-<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图网页</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=importDesign>从分享链接导入</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
 <div id=poseBody><div id=orient><svg viewBox="-38 -38 76 76" aria-label="三维坐标方向" width="69" height="69"><g color="#dc4560"><line id="axis0" stroke="currentColor" stroke-width="2"/><g id="tip0"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">X</text></g></g><g color="#229b68"><line id="axis1" stroke="currentColor" stroke-width="2"/><g id="tip1"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Y</text></g></g><g color="#235dce"><line id="axis2" stroke="currentColor" stroke-width="2"/><g id="tip2"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Z</text></g></g><circle r="2.5" fill="#29405f"/></svg><small>拖动旋转<br>Shift + 拖动平移</small></div>
@@ -106,7 +106,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <div class=shapeGrid><button id=rectAdd>▭ 矩形</button><button id=circleAdd>○ 圆形</button><button id=triAdd>△ 三角形</button><button id=freeAdd>✎ 任意形状</button></div>
 <div id=freeBox hidden><small>点选顶点或按住手绘，完成后自动闭合。</small><canvas id=pad width=600 height=360></canvas><div class=row><button id=undoPt>撤一步</button><button id=clearPt>清空</button><button id=finishPt disabled>添加到盒面</button></div></div>
 <div class=row id=paint><label><input id=fillOn type=checkbox checked>填充<input type=color id=fillCol value="#2874db"></label><label><input id=edgeOn type=checkbox>描边<input type=color id=edgeCol value="#193367"></label></div>
-<div class=row><label>描边粗细 / 短边 %<input id=edgeSize type=number min=0.1 max=35 step=0.1 value=3></label><label id=ratioLabel>矩形宽高比<input id=rectRatio type=number min=0.1 max=10 step=0.1 value=1.6></label></div>
+<div class=row><label>描边粗细 / 短边 %<input id=edgeSize type=number min=0.1 max=35 step=0.1 value=3></label></div>
 <small id=shapeNote>图形放在当前贴图面，可拖动、旋转、缩放。选中图形可修改样式。</small></details>
 <label style="flex-direction:row;align-items:center;font-size:13px"><input type=checkbox id=across style="width:auto">允许跨面拖动</label><small>直接拖动图标调整位置，拖空白处调整视角。跨面时可在同一部件的可贴图面之间移动。</small>
 <small>支持 PNG、JPG、WebP、SVG。选中图标后可切换贴图面。贴图自动保存在当前浏览器。分享当前盒型时会包含该款的全部贴图。</small>
@@ -114,7 +114,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <div id=artcontrols hidden><select id=layers aria-label="切换图层"></select>
 <div class=row><small id=physical></small><button id=turn>旋转 90°</button></div>
 <div class=row id=flipTools><button id=flipX aria-pressed=false><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"><path d="M10 1V19" stroke-dasharray="2 2"/><path d="M7 4V16H1Z" fill="currentColor" fill-opacity=".25"/><path d="M13 4V16H19Z"/></svg>水平翻转</button><button id=flipY aria-pressed=false><svg style="transform:rotate(90deg)" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"><path d="M10 1V19" stroke-dasharray="2 2"/><path d="M7 4V16H1Z" fill="currentColor" fill-opacity=".25"/><path d="M13 4V16H19Z"/></svg>垂直翻转</button></div>
-<div class=row><label for=mm style="display:block">图层宽度 / mm</label><input style="width:98px" id=mm type=number step=any min=0.001></div>
+<div id=layerDims class=row><label>宽度 / mm<input id=mm type=number step=any min=0.001></label><label>高度 / mm<input id=mmH type=number step=any min=0.001></label></div><small id=layerHint>宽、高可单独修改。拖动大小滑块可等比缩放。</small>
 <label>大小<input id=mag type=range min=0.01 step=0.01 max=100><output id=magout></output></label>
 <label>水平<input id=px type=range min=-100 max=100><output id=pxout></output></label>
 <label>垂直<input id=py type=range min=-100 max=100><output id=pyout></output></label>
@@ -629,8 +629,9 @@ function measure(){
 function layout(a){
  const [w,h,r]=dims[a.i],f=a.f,swapped=a.rot%2
  const pw=model?(f%2?h:w):f>=3?h:w,ph=model?r:f?r:h
- const ratio=a.image.width/a.image.height,aspect=swapped?1/ratio:ratio
- const bw=Math.min(pw,ph*aspect)*a.mag/100,bh=bw/aspect
+ const ratio=a.mmSize?a.mmSize[0]/a.mmSize[1]:a.image.width/a.image.height,aspect=swapped?1/ratio:ratio
+ const maxWidth=Math.min(pw,ph*aspect)
+ const bw=a.mmSize?Math.min(maxWidth,a.mmSize[swapped?1:0]):maxWidth*a.mag/100,bh=bw/aspect
  const x=pw/2+(pw-bw)*a.px/200,y=ph/2+(ph-bh)*a.py/200
  return {pw,ph,x,y,bw,bh,u:swapped?bh:bw,v:swapped?bw:bh}
 }
@@ -738,9 +739,9 @@ function shapeCanvas(s){
 }
 function styleShape(kind,ratio,points){
  if(!$('fillOn').checked&&!$('edgeOn').checked)$('fillOn').checked=true
- return {kind,points,ratio:kind===0?clamp(+$('rectRatio').value||1,.1,10):ratio,pen:clamp(+$('edgeSize').value||.1,.1,35),fill:$('fillOn').checked?$('fillCol').value:'none',stroke:$('edgeOn').checked?$('edgeCol').value:'none'}
+ return {kind,points,ratio,pen:clamp(+$('edgeSize').value||.1,.1,35),fill:$('fillOn').checked?$('fillCol').value:'none',stroke:$('edgeOn').checked?$('edgeCol').value:'none'}
 }
-function addShape(kind,ratio=1,points){
+function addShape(kind,ratio=kind===0?1.6:1,points){
  const shape=styleShape(kind,ratio,points),i=model?0:$('piece').selectedIndex,f=$('panel').selectedIndex
  if(i<0||f<0)return
  art.push({i,f,inner:!model&&inside,shape,image:shapeCanvas(shape),name:shapeNames[kind],mag:45,rot:0,px:0,py:0})
@@ -754,9 +755,9 @@ function syncShape(s){
  if(c!=='none')$(k+'Col').value=c
  }
  if(document.activeElement!==$('edgeSize'))$('edgeSize').value=s.pen
- if(!s.kind&&document.activeElement!==$('rectRatio'))$('rectRatio').value=s.ratio
+
 }
-for(const id of ['fillOn','edgeOn','fillCol','edgeCol','edgeSize','rectRatio'])$(id).oninput=()=>{
+for(const id of ['fillOn','edgeOn','fillCol','edgeCol','edgeSize'])$(id).oninput=()=>{
  if(id==='fillCol')$('fillOn').checked=true
  if(id==='edgeCol'||id==='edgeSize')$('edgeOn').checked=true
  if(!$('fillOn').checked&&!$('edgeOn').checked)$(id==='fillOn'?'edgeOn':'fillOn').checked=true
@@ -793,12 +794,15 @@ function sync(){
  faceUI();syncShape(art[chosen]?.shape)
  const a=art[chosen];$('count').textContent=art.length+' 个';$('artcontrols').hidden=!a
  if(!a)return
- const {bw,bh}=layout(a)
- if(document.activeElement!==$('mm'))$('mm').value=round(bw)
- $('mm').max=round(layout({...a,mag:100}).bw)
+ const {bw,bh,pw,ph}=layout(a)
+ for(const [id,v,limit] of [['mm',bw,pw],['mmH',bh,ph]]){
+ if(document.activeElement!==$(id))$(id).value=round(v)
+ $(id).max=round(limit)
+ }
+ const mag=Math.max(bw/pw,bh/ph)*100
  for(const key of ['flipX','flipY'])$(key).setAttribute('aria-pressed',String(!!a[key]))
  $('physical').textContent=sizeText([+bw.toFixed(2),+bh.toFixed(2)])
- for(const k of ['mag','px','py']){$(k).value=a[k];$(k+'out').textContent=+a[k].toFixed(1)+'%'}
+ for(const k of ['mag','px','py']){const v=k==='mag'?mag:a[k];$(k).value=v;$(k+'out').textContent=+v.toFixed(1)+'%'}
 }
 function focusArt(index){
  chosen=index
@@ -823,16 +827,34 @@ $('piece').onchange=$('panel').onchange=()=>{
  return}
  a.i=$('piece').selectedIndex;a.f=$('panel').selectedIndex;focusArt(chosen)
 }
-for(const k of ['mag','px','py'])$(k).oninput=()=>{const a=art[chosen];if(a){a[k]=+$(k).value;sync();draw()}}
-$('mm').oninput=()=>{
- const a=art[chosen],w=+$('mm').value
- if(!a||!(w>0))return
- const max=layout({...a,mag:100}).bw
- a.mag=clamp(w/max*100,.01,100)
- $('artmsg').textContent=w>max+.0001?'当前贴图面最大可用宽度为 '+round(max)+' mm，已等比缩小。':''
+function setLayerSize(a,w,h){
+ const {pw,ph}=layout(a)
+ a.mmSize=a.rot%2?[h,w]:[w,h]
+ a.mag=100*Math.max(w/pw,h/ph)
+ if(a.shape&&a.shape.kind!==1){
+ const ratio=clamp(a.mmSize[0]/a.mmSize[1],.05,20)
+ if(a.shape.ratio!==ratio){a.shape={...a.shape,ratio};a.image=shapeCanvas(a.shape)}
+ }
  sync();draw()
 }
-$('mm').onblur=()=>{if(art[chosen])$('mm').value=round(layout(art[chosen]).bw)}
+for(const k of ['px','py'])$(k).oninput=()=>{const a=art[chosen];if(a){a[k]=+$(k).value;sync();draw()}}
+$('mag').oninput=()=>{
+ const a=art[chosen];if(!a)return
+ if(!a.mmSize){a.mag=+$('mag').value;sync();draw();return}
+ const {pw,ph,bw,bh}=layout(a),factor=+$('mag').value/100/Math.max(bw/pw,bh/ph)
+ setLayerSize(a,bw*factor,bh*factor)
+}
+for(const id of ['mm','mmH']){
+ const el=$(id)
+ el.oninput=()=>{
+ const a=art[chosen],v=+el.value
+ if(!a||!Number.isFinite(v)||v<.001)return
+ const {bw,bh,pw,ph}=layout(a),width=id==='mm',limit=width?pw:ph
+ $('layerHint').textContent=v>limit?'超出当前盒面，已限制为 '+round(limit)+' mm。':'宽、高可单独修改。拖动大小滑块可等比缩放。'
+ setLayerSize(a,width?Math.min(v,pw):bw,width?bh:Math.min(v,ph))
+ }
+ el.onblur=()=>{if(art[chosen])el.value=round(layout(art[chosen])[id==='mm'?'bw':'bh'])}
+}
 $('center').onclick=()=>{const a=art[chosen];a.px=a.py=0;sync();draw()}
 for(const key of ['flipX','flipY'])$(key).onclick=()=>{
  const a=art[chosen];if(!a)return
@@ -1227,7 +1249,7 @@ async function readLink(code){
  function check(d,m){
  if(!ok(m,8)||!ok(d.part,2)||!Array.isArray(d.art)||d.art.length>250||!Array.isArray(d.ink)||d.ink.length!==2||!d.ink.every(c=>nums(c,4)))throw Error('盒型数据异常')
  for(const a of d.art){
- if(!ok(a.i,m?0:1)||!ok(a.f,m?3:4)||!ok(a.rot,3)||(a.shape?!validShape(a.shape):!ok(a.image,p.images.length-1))||!nums([a.mag,a.px,a.py],3)||typeof a.name!=='string')throw Error('贴图数据异常')
+ if(!ok(a.i,m?0:1)||!ok(a.f,m?3:4)||!ok(a.rot,3)||(a.mmSize!==undefined&&(!nums(a.mmSize,2)||a.mmSize.some(n=>n<=0||n>2000)))||(a.shape?!validShape(a.shape):!ok(a.image,p.images.length-1))||!nums([a.mag,a.px,a.py],3)||typeof a.name!=='string')throw Error('贴图数据异常')
  }
  }
  p.models.forEach((d,m)=>{if(d){check(d,m);if((d.lidSize!==undefined&&(!nums(d.lidSize,3)||d.lidSize.some((x,i)=>x<(i===2?20:35)||x>(i===2?502:1205.7))))||!nums(d.size,3)||d.size.some(x=>x<=0)||!ok(d.active,1))throw Error('尺寸数据异常')}})
@@ -1250,7 +1272,8 @@ async function readLink(code){
  return p
 }
 
-const draftKey=shared?'shared:'+location.hash:snapshotPath?location.pathname:location.protocol==='file:'?location.pathname+embedded.textContent.slice(0,75):location.pathname
+const editorDraft=!shared&&!snapshotPath&&location.protocol!=='file:'&&embedded.textContent.trim().length<=2
+const draftKey=editorDraft?'20220930fjw-web/-/V15/editor':shared?'shared:'+location.hash:snapshotPath?location.pathname:location.protocol==='file:'?location.pathname+embedded.textContent.slice(0,75):location.pathname
 let ready=false,db=null,saveTimer=0,revision=0
 function pack(scope){
  remember()
@@ -1363,18 +1386,50 @@ async function makeLink(p){
  const link=location.origin+location.pathname+fragmentPrefix+code
  message((p.scope==='board'?'整组摆放':'当前盒型')+'已打包。任何获得链接的人都能查看这份副本。'+(preview?'链接中的贴图已压缩，仅供预览。':'')+(link.length>2000?' 链接较长，聊天软件可能截断。可先试开，或发送带图网页。':''),link)
 }
-function previousDraft(older=0){
- if(!db||shared||snapshotPath||location.protocol==='file:')return
- const path=older===0?'/20220930fjw-web/-/733cce3d4e0bc9577af727f0e0ffdf7f8e963ebd/index.html':older===1?'/20220930fjw-web/-/04943ee090b2bc5e2c453f70ff121e20b7e38084/index.html':older===3?'/20220930fjw-web/-/ee1cf4b71583bb36a7c1d696351ebab824800a36/index.html':'/20220930fjw-web/-/3c73bfca7292a66d1a6d5dbd47403f8ef63b219d/index.html'
- if(location.pathname===path)return
- const q=db.transaction('drafts').objectStore('drafts').get(path)
- q.onsuccess=()=>{
- if(!q.result){if(older<3)previousDraft(older+1);return}
+const priorPaths=["47fe52342983b151bef38ed84f7dba42df5348ff","733cce3d4e0bc9577af727f0e0ffdf7f8e963ebd","04943ee090b2bc5e2c453f70ff121e20b7e38084","ee1cf4b71583bb36a7c1d696351ebab824800a36","3c73bfca7292a66d1a6d5dbd47403f8ef63b219d"].map(id=>'/20220930fjw-web/-/'+id+'/index.html')
+async function findLegacy(){
+ if(!db||!editorDraft)return null
+ let fallback=null
+ for(const key of [...new Set([location.pathname,...priorPaths])]){
+ const d=await new Promise(resolve=>{
+ const q=db.transaction('drafts').objectStore('drafts').get(key)
+ q.onsuccess=()=>resolve(q.result);q.onerror=()=>resolve(null)
+ })
+ if(d?.version!==12||!Array.isArray(d.models)||!Array.isArray(d.boxes))continue
+ if(d.images?.length||d.models.some(m=>m?.art?.length)||d.boxes.length)return d
+ fallback??=d
+ }
+ return fallback
+}
+$('importDesign').onclick=async()=>{
+ const value=prompt('粘贴 V15 的「分享当前设计」或「分享摆放」链接，导入时不会访问链接地址。')
+ if(!value)return
+ try{
+ const hash=new URL(value.trim()).hash
+ if(!hash.startsWith(fragmentPrefix))throw Error()
+ const p=await readLink(hash.slice(fragmentPrefix.length))
+ if(!confirm('导入将替换对应的盒型设计或整组摆放，继续吗？'))return
+ stop()
+ const before=pack('draft')
+ try{
+ if(p.scope==='one'){
+ const board=pack('board'),offset=p.images.length
+ p.boxes=board.boxes.map(b=>({...b,art:b.art.map(a=>a.shape?a:{...a,image:a.image+offset})}))
+ p.images.push(...board.images);p.current=board.current
+ }
+ await unpack(p);saveDraft()
+ }catch(e){await unpack(before);throw e}
+ }catch{message('无法导入，请复制旧网页中生成的完整设计分享链接，普通网页地址不含贴图。')}
+}
+function previousDraft(){
+ $('importDesign').hidden=!editorDraft
+ if(!db||!editorDraft)return
  $('oldDraft').hidden=false
  $('oldDraft').onclick=async()=>{
- if(!confirm('读取原 V15 最近保存的设计并替换当前工作区？原 V15 草稿会保留。'))return
- try{stop();await unpack(q.result);saveDraft()}catch{message('读取失败，请在原版下载带图网页。')}
- }
+ const d=await findLegacy()
+ if(!d)return message('当前浏览器未找到旧版草稿。请使用上传贴图时的浏览器和用户配置。')
+ if(!confirm('读取旧版设计并替换当前工作区？旧版原稿会保留。'))return
+ try{stop();await unpack(d);saveDraft()}catch{message('读取失败，请在原版下载带图网页。')}
  }
 }
 
@@ -1409,7 +1464,8 @@ $('portableBoard').onclick=()=>shareDesign('board',true)
 async function startDesign(){
  document.body.inert=true
  try{
- const draft=await drafts().catch(()=>null)
+ const stored=await drafts().catch(()=>null)
+ const draft=stored||await findLegacy().catch(()=>null)
  let p=draft
  if(!p&&shared)p=await readLink(location.hash.slice(fragmentPrefix.length))
  else if(!p&&snapshotPath){
@@ -1428,6 +1484,10 @@ async function startDesign(){
  }
  $('persist').textContent=!db?'无法自动保存，请下载备份':draft?(ordinary?'已恢复草稿，天地盒使用默认尺寸':'已恢复本机副本'):p?'已载入分享设计，编辑仅影响本机':'自动保存已启用'
  ready=true;previousDraft()
+ if(editorDraft&&draft&&!stored){
+ $('persist').textContent='已载入旧版设计，正在保存到本机'
+ saveDraft()
+ }
  }catch(e){message('未能载入设计，请确认链接完整或索取带图网页。'+e.message)}
  finally{document.body.inert=false}
 }
