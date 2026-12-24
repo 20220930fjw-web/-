@@ -78,7 +78,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 #flipTools button:hover{border-color:#719cf2}
 #shapes{padding:10px;background:#f4f7fc;border-radius:12px}#shapes summary{cursor:pointer;font-weight:600} .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}#shapes button{background:white;border:1px solid #d9e1ee;padding:7px 4px}#paint label{display:flex;flex-direction:row;align-items:center;gap:5px}#paint input{width:16px;margin:0}#paint input[type=color]{width:38px;height:28px;padding:1px}#pad{display:block;position:static;height:auto;width:100%;background:white;cursor:crosshair;border:1px solid #cad5e5;border-radius:8px}#shapes .row{margin:8px 0}#svgExport{background:#146a60;color:#fff;padding:12px;font-weight:600}#shapes [hidden]{display:none!important}#artcontrols #layerDims label,#shapes #layerDims label{display:flex;flex:1;min-width:0;flex-direction:column}#layerDims input{width:100%}#shapes label:has(#edgeSize){flex:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between}#edgeSize{width:38%}#layerDims{align-items:flex-end}#sizeEditor{min-width:0}#sizeEditor[hidden],#swapDims[hidden],#imageSizeSlot:empty,#shapeSizeSlot:empty{display:none!important}#shapes #swapDims{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;height:37px;padding:1px 5px;font-size:18px;line-height:1;color:#174dc3;background:#e7efff;border-color:#c3d6fa}#shapes #swapDims:hover{background:#dce8ff}#swapDims span{font-size:10px;line-height:1.25}#layerHint{display:block;margin-top:5px}#selectTools{background:#f3f7fd;border-radius:10px;padding:10px;min-width:0}#selectTools strong{font-size:12px;margin-right:auto;color:#2453a1}#selectTools button{padding:6px;background:white;color:#174dc3;font-size:12px}#selectTools button:disabled{opacity:.45}#selectTools summary{cursor:pointer;color:#36527c;font-size:12px;margin-top:6px}#faceChecks{max-height:146px;overflow:auto}#faceChecks label{flex-direction:row;align-items:center;padding:5px;cursor:pointer}#faceChecks input{width:15px;margin:0;flex-shrink:0}#faceChecks span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#faceChecks label:has(:checked){background:#dfebff}#faceOps{margin-top:6px}#faceOps button{flex:1}#selectTools #deleteFace{color:#bd3545}#selectTools [hidden]{display:none!important}#selectTools small{display:block;margin-top:5px}#stage>canvas:focus{outline:none}#artActions button{flex:1;padding:10px 3px}#replaceBtn{background:#174dc3;color:white;font-weight:600}#replaceBtn:disabled{opacity:.42;cursor:default}#replaceLabel{flex-direction:row;align-items:center;font-size:13px}#clickReplace{width:auto;accent-color:#174dc3}#filePanel{margin:10px 0 14px;padding:13px;background:#f2f6fc;border:1px solid #dbe5f4;border-radius:12px}#fileInfo{font-weight:600;overflow-wrap:anywhere;margin-bottom:9px}#sharePop #downloadDesign{background:#174dc3;color:white;margin-left:0}#sharePop #sendDesign{background:#146a60;color:white}#filePanel small{display:block;line-height:1.6;margin-top:7px}#sharePop [hidden]{display:none!important}#linkNote{color:#166657}#shareAddress{width:100%}</style>
 <header><b>V10</b><strong>包装设计</strong><div id="family" class="group"><button class=on>天地盒</button><button>防爆箱</button><button>对口箱</button><button>半开槽箱</button><button>同向插盒</button><button>反向插盒</button><button>封口盒</button></div><small>V15　/　网页分享</small></header>
-<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish>分享当前设计</button><button id=portable>下载带图 HTML</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=importDesign>从分享链接导入</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
+<main><div class=workspace><div class=editor><nav><div class=group id=modes><button class=on>3D 预览</button><button>刀版展开图</button></div><div class=group id=parts><button class=on>组合</button><button>底盒</button><button>盒盖</button></div><div class=group id=variants hidden><button>10 台装</button><button>20 台装 · 横</button><button>20 台装 · 竖</button></div></nav><div id=sceneTools><button id=publish title="直接下载含贴图的独立 HTML 文件">分享当前设计 · HTML</button><button id=portable>更多分享方式</button><button id=addBox>＋ 加入摆放</button><button id=openBoard>多盒摆放（0）</button><button id=importDesign>从分享链接导入</button><button id=oldDraft hidden>读取旧版草稿</button><small id=persist role=status></small><small id=sceneNote role=status>先添加当前盒型，再切换其他款式</small></div>
 <div id=stage><canvas tabindex="0" aria-label="包装预览，Ctrl+A 全选当前面的贴图"></canvas><div id=size></div><div id=transformBox>
 <button id=togglePose aria-expanded=true aria-controls=poseBody><span>变换</span><span id=arrow>⌃</span></button>
 <div id=poseBody><div id=orient><svg viewBox="-38 -38 76 76" aria-label="三维坐标方向" width="69" height="69"><g color="#dc4560"><line id="axis0" stroke="currentColor" stroke-width="2"/><g id="tip0"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">X</text></g></g><g color="#229b68"><line id="axis1" stroke="currentColor" stroke-width="2"/><g id="tip1"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Y</text></g></g><g color="#235dce"><line id="axis2" stroke="currentColor" stroke-width="2"/><g id="tip2"><circle r="8" fill="currentColor"/><text fill="white" font-size="10" y="3.5" text-anchor="middle">Z</text></g></g><circle r="2.5" fill="#29405f"/></svg><small>拖动旋转<br>Shift + 拖动平移</small></div>
@@ -137,7 +137,7 @@ header{flex-wrap:wrap;height:auto;min-height:66px;padding-block:10px;gap:10px}#f
 <div id=err role=alert></div>
 <label id=prooflabel><input type=checkbox checked id=proof>PDF / SVG 包含尺寸标注与边界辅助线</label><small>刀版按 1:1 导出，蓝实线裁切，红虚线压痕。打印请选择实际大小，图形保留矢量。SVG 内嵌贴图，PDF 中上传的贴图按位图输出。纸色仅预览。生产前请核对纸厚、出血和套合间隙。</small>
 <button id=svgExport>下载刀版 SVG · 含贴图</button><small>组合导出时各刀版上下排列。单独选底盒或盒盖可分别导出。内侧有贴图时另附内侧刀版。</small><button id=export>下载刀版 PDF</button><button id=collection>合并下载全部刀版 PDF</button><small>包含天地盒、三款围箱及五款常规盒型。有内侧图标的部件会另加内侧页。各款独立保存编辑设置，未编辑的款式使用原始尺寸。</small></aside></div></main>
-<dialog id=board><div class=tools10><h3>多盒摆放</h3><button id=moreBox>＋ 继续添加</button><button id=publishBoard>分享摆放</button><button id=portableBoard>下载带图 HTML</button><button id=saveBoard>导出 PNG</button><button id=backEdit>返回编辑</button></div>
+<dialog id=board><div class=tools10><h3>多盒摆放</h3><button id=moreBox>＋ 继续添加</button><button id=publishBoard title="直接下载整组摆放和贴图">分享摆放 · HTML</button><button id=portableBoard>更多分享方式</button><button id=saveBoard>导出 PNG</button><button id=backEdit>返回编辑</button></div>
 <canvas width=1920 height=1080 id=stage10></canvas>
 <div class=tools10><select aria-label="选中盒子" id=boxItems></select><button id=arrange>自动排列</button><button id=upBox>置顶</button><button id=dupBox>复制</button><button id=delBox>移除</button>
 <label>旋转<input id=spin type=range min=-180 max=180><output id=angle10></output></label><label>大小<input id=ratio type=range min=10 max=160><output id=ratio10></output></label></div>
@@ -1565,7 +1565,7 @@ function portableDesign(p){
  const end=originalPage.indexOf('</scr'+'ipt>',start)
  if(at<0||!start||end<start)throw Error('无法生成离线文件')
  const json=JSON.stringify(p).replace(/</g,'\\u003c')
- const name='V15-'+(p.scope==='board'?'多盒摆放':titles[p.model])+'-'+p.stamp+'.html'
+ const name='V10-'+p.scope+'-'+p.stamp+'.html'
  const blob=new Blob([originalPage.slice(0,start),json,originalPage.slice(end)],{type:'text/html;charset=utf-8'})
  return {name,blob}
 }
@@ -1670,12 +1670,12 @@ async function shareDesign(scope,offline){
  const url=await response.text()
  if(!response.ok)throw Error(url)
  message('链接已包含'+(scope==='one'?'当前盒型':'当前摆放')+'和贴图。持链接者均可查看。关闭本机服务后链接失效，后续修改请重新分享。',url)
- }catch(error){message('分享失败。'+error.message+' 可下载带图 HTML。')}
+ }catch(error){message('分享失败。'+error.message+' 可点击分享按钮下载 HTML。')}
 }
-$('publish').onclick=()=>shareDesign('one',false)
-$('portable').onclick=()=>shareDesign('one',true)
-$('publishBoard').onclick=()=>shareDesign('board',false)
-$('portableBoard').onclick=()=>shareDesign('board',true)
+$('publish').onclick=()=>shareDesign('one',true)
+$('portable').onclick=()=>shareDesign('one',false)
+$('publishBoard').onclick=()=>shareDesign('board',true)
+$('portableBoard').onclick=()=>shareDesign('board',false)
 async function startDesign(){
  document.body.inert=true
  try{
